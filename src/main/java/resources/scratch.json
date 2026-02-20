@@ -1,0 +1,50 @@
+{
+  "rooms": [
+    {
+      "roomName": "start",
+      "roomDescription": "You are in a dark room.",
+      "roomItems": [
+        {
+          "itemName": "lamp",
+          "itemWeight": "2",
+          "itemDescription": "There is an old rusty lamp here."
+        },
+        {
+          "itemName": "key",
+          "itemWeight": "1",
+          "itemDescription": "There is a shiny key on the ground here."
+        }
+      ],
+      "roomExits": {
+        "north": "hall"
+      }
+    },
+    {
+      "roomName": "hall",
+      "roomDescription": "You are in a dark hallway with flickering torches.",
+      "roomItems": [
+        {
+          "itemName": "sword",
+          "itemWeight": "4",
+          "itemDescription": "A dull sword is nearby."
+        }
+      ],
+      "roomExits": {
+        "south": "start",
+        "east": "treasure"
+      }
+    },
+    {
+      "roomName": "treasure",
+      "roomDescription": "You found the treasure! You win!",
+      "roomItems": [
+      ],
+      "roomExits": {
+        "west": "hall"
+      }
+    }
+  ]
+}
+
+
+

@@ -1,0 +1,32 @@
+package handlers;
+
+import controller.Command;
+import model.Player;
+
+public class HandlerChain {
+
+    private final CommandHandler chainHead;
+
+    public HandlerChain( Player player ) {
+
+        CommandHandler move = new MoveHandler( player );
+        CommandHandler take = new TakeHandler( player );
+        CommandHandler inv = new InventoryHandler( player );
+        CommandHandler unknown = new UnknownHandler();
+
+
+        move.setNext( take );
+        take.setNext( inv );
+        inv.setNext( unknown );
+
+        this.chainHead = move;
+
+    }
+
+
+    public Command parse( String input ) {
+        return chainHead.tryParse( input );
+    }
+
+
+}
