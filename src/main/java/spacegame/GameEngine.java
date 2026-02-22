@@ -66,7 +66,10 @@ public enum GameEngine {
             Command cmd = controller.parseInput( input );
 
             //maybe this is bad
-            controller.invokeCommand( cmd );
+            String result = controller.invokeCommand( cmd );
+            if ( result != null ) {
+                view.printMessage( result );
+            }
 
             if ( cmd != null ) {
                 controller.printRoomDescription();

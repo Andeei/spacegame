@@ -28,9 +28,9 @@ public class GameController {
         return chain.parse( input );
     }
 
-    public void invokeCommand( Command cmd ) {
+    public String invokeCommand( Command cmd ) {
 
-        view.printMessage( cmd.execute() );
+        return ( cmd.execute() );
 
     }
 
