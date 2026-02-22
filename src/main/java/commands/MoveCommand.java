@@ -26,4 +26,22 @@ public class MoveCommand extends Command {
         }
     }
 
+    public String undo(){
+        String goBack = swapDirection(direction);
+        player.setCurrentRoom( room.getRoomExits().get( goBack ) );
+        return "You moved back to the " + goBack + " room.";
+    }
+
+    // used to undo a move command by swapping directions
+    private String swapDirection(String dir){
+        return switch ( dir ) {
+            case "north" -> "south";
+            case "south" -> "north";
+            case "east" -> "west";
+            case "west" -> "east";
+            default -> dir;
+        };
+
+    }
+
 }

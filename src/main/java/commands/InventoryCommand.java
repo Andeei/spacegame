@@ -26,6 +26,11 @@ public class InventoryCommand extends Command {
 
     }
 
+    public String undo(){
+        // just displays room info again
+        return player.getCurrentRoom().printRoomInfo();
+    }
+
 }
 
 

@@ -16,9 +16,17 @@ public class TakeCommand extends Command {
 
         if( player.takeItem( input ) ) {
             // we took an item from the room
-            return "Ok.";
+            return input + " added to your inventory.";
         } else {
             return "I don't see that here.";
+        }
+    }
+
+    public String undo(){
+        if(player.removeItem(input) ) {
+            return input + " removed from inventory.";
+        } else {
+            return "You don't have this item in your inventory.";
         }
     }
 

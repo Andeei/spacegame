@@ -23,6 +23,9 @@ public class GameController {
         return chain.parse( input );
     }
 
+    // TODO: add a check to see if it is an undo command object, then call cmd.undo() instead
+    //TODO: create UndoCommand
+    //TODO: create UndoHandler
     public String invokeCommand( Command cmd ) {
         return cmd.execute();
     }

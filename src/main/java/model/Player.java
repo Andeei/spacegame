@@ -56,8 +56,29 @@ public class Player extends GameModel {
         return false;
     }
 
+    // used to undo takeItem and to remove item from inventory when used
+    public boolean removeItem(String item) {
+        Item itemToRemove = this.stringToItem(item);
+        if (this.hasItem(itemToRemove)) {
+            inventory.remove(itemToRemove);
+            return true;
+        } else {
+            return false;
+        }
+    }
+
     public boolean hasItem( Item item ) {
         return inventory.contains( item );
+    }
+
+    // get item from inventory based on string input
+    public Item stringToItem(String item){
+        for (Item jeff : inventory){
+            if( jeff.getItemName().equals(item) ) {
+                return jeff;
+            }
+        }
+        return null;
     }
 
 }
