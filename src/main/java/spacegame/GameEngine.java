@@ -47,11 +47,11 @@ public enum GameEngine {
             Room currentRoom = player.getCurrentRoom();
 
             // print room description
-            System.out.println( currentRoom.getRoomDescription() );
+            view.printMessage( currentRoom.getRoomDescription() );
 
             // describe items in room
             for ( Item item : currentRoom.getRoomItems() ) {
-                System.out.println( item.getDescription() );
+                view.printMessage( item.getDescription() );
             }
 
             view.showPrompt();
