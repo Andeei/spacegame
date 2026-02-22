@@ -71,6 +71,7 @@ public enum GameEngine {
                 view.printMessage( result );
             }
 
+            // i think this is wrong
             if ( cmd != null ) {
                 controller.printRoomDescription();
             }
