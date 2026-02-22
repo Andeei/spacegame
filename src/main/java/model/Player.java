@@ -4,6 +4,8 @@ package model;
  */
 
 
+import model.items.Item;
+
 import java.util.HashSet;
 import java.util.Set;
 
@@ -43,13 +45,13 @@ public class Player extends GameModel {
 
 
     // put item in inventory, remove item from room
-    public boolean takeItem( String item ) {
-        for ( Item jeff : currentRoom.getRoomItems() ) {
-            if( jeff.getItemName().equals( item ) ) {
+    public boolean takeItem( String itemInput ) {
+        for ( Item item : currentRoom.getRoomItems() ) {
+            if( item.getName().equals( itemInput ) ) {
                 // room has item
-                inventory.add( jeff );
+                inventory.add( item );
                 // remove from room
-                currentRoom.getRoomItems().remove( jeff );
+                currentRoom.getRoomItems().remove( item );
                 return true;
             }
         }

@@ -1,6 +1,7 @@
 package model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import model.items.Item;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -15,7 +16,7 @@ public class Room {
     @JsonProperty( "roomItems" )
     private List<Item> roomItems = new ArrayList<>();
     @JsonProperty( "roomExits" )
-    private Map<String, String> roomExits = new HashMap<>();
+    private Map<String, Exit> roomExits = new HashMap<>();
 
     /**************************************************
      *  [Room]
@@ -55,7 +56,7 @@ public class Room {
         this.roomItems = roomItems;
     }
 
-    public Map<String, String> getRoomExits() {
+    public Map<String, Exit> getRoomExits() {
         return roomExits;
     }
 
@@ -71,7 +72,7 @@ public class Room {
 
     public Item getItem( String itemName ) {
         for ( Item item : roomItems ) {
-            if( item.getItemName().equals( itemName ) ) {
+            if( item.getName().equals( itemName ) ) {
                 return item;
             } else {
                 return null;
@@ -83,7 +84,7 @@ public class Room {
 
     public boolean hasItem( String itemName ) {
         for ( Item item : roomItems ) {
-            return item.getItemName().equals( itemName );
+            return item.getName().equals( itemName );
         }
         return false;
     }

@@ -19,7 +19,7 @@ public class MoveCommand extends Command {
 
         // check if valid direction
         if( room.getRoomExits().containsKey( direction ) ) {
-            player.setCurrentRoom( room.getRoomExits().get( direction ) );
+            player.setCurrentRoom( room.getRoomExits().get( direction ).getTarget() );
             return "You moved " + direction + ".";
         } else {
             return "You can't move " + direction + " from here.";

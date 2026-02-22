@@ -5,18 +5,25 @@
       "roomDescription": "You are in a dark room.",
       "roomItems": [
         {
-          "itemName": "lamp",
-          "itemWeight": "2",
-          "itemDescription": "There is an old rusty lamp here."
+          "type": "misc",
+          "name": "lamp",
+          "weight": 2.0,
+          "description": "There is an old rusty lamp here.",
+          "heldDescription": "It sounds like there is some oil left"
         },
         {
-          "itemName": "key",
-          "itemWeight": "1",
-          "itemDescription": "There is a shiny key on the ground here."
+          "type": "key",
+          "name": "key",
+          "weight": 1.0,
+          "description": "There is a shiny key on the ground here.",
+          "heldDescription": "A small gold key",
+          "keyId": "treasureKey"
         }
       ],
       "roomExits": {
-        "north": "hall"
+        "north": {
+          "target": "hall"
+        }
       }
     },
     {
@@ -24,14 +31,22 @@
       "roomDescription": "You are in a dark hallway with flickering torches.",
       "roomItems": [
         {
-          "itemName": "sword",
-          "itemWeight": "4",
-          "itemDescription": "A dull sword is nearby."
+          "type": "weapon",
+          "name": "sword",
+          "weight": 4.0,
+          "description": "A dull sword is nearby.",
+          "heldDescription": "Not that sharp"
         }
       ],
       "roomExits": {
-        "south": "start",
-        "east": "treasure"
+        "south": {
+          "target": "start"
+        },
+        "east": {
+          "target": "treasure",
+          "locked": true,
+          "exitKeyId": "treasureKey"
+        }
       }
     },
     {
@@ -40,7 +55,11 @@
       "roomItems": [
       ],
       "roomExits": {
-        "west": "hall"
+        "west": {
+          "target": "hall",
+          "locked": true,
+          "exitKeyId": "treasureKey"
+        }
       }
     }
   ]

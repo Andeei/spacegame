@@ -1,7 +1,7 @@
 package commands;
 
 import controller.Command;
-import model.Item;
+import model.items.Item;
 import model.Player;
 
 public class InventoryCommand extends Command {
@@ -11,13 +11,14 @@ public class InventoryCommand extends Command {
         this.player = player;
     }
 
+    // return the player's inventory one item per line
     public String execute() {
 
         if( !player.getInventory().isEmpty() ) {
             String itemString = "";
             for ( Item item : player.getInventory() ) {
                 //list all items
-                itemString += ( item.getItemName() + "\n" );
+                itemString += ( item.getName() + "\n" );
             }
             return itemString;
         }

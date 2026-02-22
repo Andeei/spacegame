@@ -1,7 +1,9 @@
 package spacegame;
+
 import controller.Command;
 import controller.GameController;
 import model.*;
+import model.items.Item;
 import view.GameView;
 
 import java.io.IOException;
@@ -49,7 +51,7 @@ public enum GameEngine {
 
             // describe items in room
             for ( Item item : currentRoom.getRoomItems() ) {
-                System.out.println( item.getItemDescription() );
+                System.out.println( item.getDescription() );
             }
 
             view.showPrompt();

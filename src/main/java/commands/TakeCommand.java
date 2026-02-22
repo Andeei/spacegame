@@ -12,8 +12,10 @@ public class TakeCommand extends Command {
         this.player = player;
     }
 
+    // attempt to take an item from the room
     public String execute() {
 
+        // takeItem returns true if the item is in the room
         if( player.takeItem( input ) ) {
             // we took an item from the room
             return "Ok.";
