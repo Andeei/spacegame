@@ -23,7 +23,7 @@ public enum GameEngine {
         this.view = new GameView();
         this.model = new GameModel( view );
         this.player = new Player( model );
-        this.controller = new GameController( player );
+        this.controller = new GameController( player, view );
     }
 
     public void run() throws IOException {
@@ -31,6 +31,9 @@ public enum GameEngine {
 
         model.loadFromJSON();
         player.setCurrentRoom( "start" );
+
+        Room currentRoom = player.getCurrentRoom();
+        view.welcomeMessage( currentRoom.getRoomDescription(), currentRoom.printItemDescriptions() );
 
 
         // int turns = 0;
@@ -44,15 +47,16 @@ public enum GameEngine {
             // System.out.println("Turn: " + turns);
 
             // get the current room
-            Room currentRoom = player.getCurrentRoom();
+            currentRoom = player.getCurrentRoom();
 
             // print room description
-            view.printMessage( currentRoom.getRoomDescription() );
+            // view.printMessage( currentRoom.getRoomDescription() );
+
 
             // describe items in room
-            for ( Item item : currentRoom.getRoomItems() ) {
-                view.printMessage( item.getDescription() );
-            }
+            // for ( Item item : currentRoom.getRoomItems() ) {
+            //    view.printMessage( item.getDescription() );
+            // }
 
             view.showPrompt();
             // get input:
@@ -61,7 +65,13 @@ public enum GameEngine {
             // execute command & show output
             Command cmd = controller.parseInput( input );
 
-            view.printMessage( controller.invokeCommand( cmd ) );
+            //maybe this is bad
+            controller.invokeCommand( cmd );
+
+            if ( cmd != null ) {
+                controller.printRoomDescription();
+            }
+            // view.printMessage( controller.invokeCommand( cmd ) );
 
 
             if( Set.of( "exit", "quit", "esc" ).contains( input ) ) {

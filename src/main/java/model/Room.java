@@ -82,6 +82,15 @@ public class Room {
     }
 
 
+    public String printItemDescriptions() {
+        String out = "";
+        for ( Item item : roomItems ) {
+            out += item.getDescription() + "\n";
+        }
+        return out;
+    }
+
+
     public boolean hasItem( String itemName ) {
         for ( Item item : roomItems ) {
             return item.getName().equals( itemName );
