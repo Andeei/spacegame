@@ -33,6 +33,9 @@ public enum GameEngine {
         player.setCurrentRoom( "start" );
 
         Room currentRoom = player.getCurrentRoom();
+
+        // since the description gets printed at the end of the loop
+        // printing the first room description here
         view.welcomeMessage( currentRoom.getRoomDescription(), currentRoom.printItemDescriptions() );
 
 
