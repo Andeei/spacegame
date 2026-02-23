@@ -1,6 +1,5 @@
-package commands;
+package model.commands;
 
-import controller.Command;
 import model.Player;
 
 public class TakeCommand extends Command {

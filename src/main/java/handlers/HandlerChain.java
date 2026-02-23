@@ -1,6 +1,6 @@
-package handlers;
+package model.handlers;
 
-import controller.Command;
+import model.commands.Command;
 import model.Player;
 
 public class HandlerChain {
@@ -9,14 +9,14 @@ public class HandlerChain {
 
     public HandlerChain( Player player ) {
 
-        // declare handlers
+        // declare model.handlers
         CommandHandler move = new MoveHandler( player );
         CommandHandler take = new TakeHandler( player );
         CommandHandler inv = new InventoryHandler( player );
         CommandHandler undo = new UndoHandler();
         CommandHandler unknown = new UnknownHandler();
 
-        // link handlers in chain
+        // link model.handlers in chain
         move.setNext( take );
         take.setNext( inv );
         inv.setNext( undo );

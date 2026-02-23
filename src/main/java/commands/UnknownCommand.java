@@ -1,6 +1,4 @@
-package commands;
-
-import controller.Command;
+package model.commands;
 
 public class UnknownCommand extends Command {
 

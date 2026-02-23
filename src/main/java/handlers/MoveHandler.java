@@ -1,8 +1,8 @@
-package handlers;
+package model.handlers;
 
 
-import commands.MoveCommand;
-import controller.Command;
+import model.commands.MoveCommand;
+import model.commands.Command;
 import model.Player;
 
 public class MoveHandler extends CommandHandler {
@@ -37,6 +37,7 @@ public class MoveHandler extends CommandHandler {
         }
     }
 
+    // convert n|e|s|w to direction words
     private String mapShortToLong( String dir ) {
         return switch ( dir ) {
             case "n" -> "north";
@@ -46,6 +47,7 @@ public class MoveHandler extends CommandHandler {
             default -> dir;
         };
     }
+
 
     private boolean isMovementPrefix( String input ) {
         return switch ( input ) {

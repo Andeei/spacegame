@@ -1,6 +1,5 @@
-package commands;
+package model.commands;
 
-import controller.Command;
 import model.items.Item;
 import model.Player;
 

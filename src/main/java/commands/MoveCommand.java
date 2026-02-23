@@ -1,6 +1,5 @@
-package commands;
+package model.commands;
 
-import controller.Command;
 import model.Player;
 import model.Room;
 
@@ -20,7 +19,7 @@ public class MoveCommand extends Command {
 
         // check if valid direction
         if( room.getRoomExits().containsKey( direction ) ) {
-            player.setCurrentRoom( room.getRoomExits().get( direction ) );
+            player.setCurrentRoom( room.getRoomExits().get( direction ).getTarget() );
             this.executed = true;
             return "You moved " + direction + ".";
         } else {
@@ -31,7 +30,7 @@ public class MoveCommand extends Command {
     public String undo(){
        if (executed) {
            String goBack = swapDirection(direction);
-           player.setCurrentRoom(room.getRoomExits().get(goBack));
+           player.setCurrentRoom(room.getRoomExits().get(goBack).getTarget());
            return "You moved back to the " + goBack + " room.";
        }
        return super.undo();

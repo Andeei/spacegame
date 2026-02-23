@@ -1,4 +1,4 @@
-package controller;
+package model.commands;
 
 
 public abstract class Command {
