@@ -12,12 +12,14 @@ public class HandlerChain {
         CommandHandler move = new MoveHandler( player );
         CommandHandler take = new TakeHandler( player );
         CommandHandler inv = new InventoryHandler( player );
+        CommandHandler undo = new UndoHandler();
         CommandHandler unknown = new UnknownHandler();
 
 
         move.setNext( take );
         take.setNext( inv );
-        inv.setNext( unknown );
+        inv.setNext( undo );
+        undo.setNext( unknown );
 
         this.chainHead = move;
 

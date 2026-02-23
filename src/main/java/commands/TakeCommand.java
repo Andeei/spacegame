@@ -6,6 +6,7 @@ import model.Player;
 public class TakeCommand extends Command {
     private final Player player;
     private final String input;
+    private boolean executed = false;
 
     public TakeCommand( String input, Player player ) {
         this.input = input;
@@ -16,6 +17,7 @@ public class TakeCommand extends Command {
 
         if( player.takeItem( input ) ) {
             // we took an item from the room
+            this.executed = true;
             return input + " added to your inventory.";
         } else {
             return "I don't see that here.";
@@ -23,11 +25,14 @@ public class TakeCommand extends Command {
     }
 
     public String undo(){
-        if(player.removeItem(input) ) {
-            return input + " removed from inventory.";
-        } else {
-            return "You don't have this item in your inventory.";
+        if (executed) {
+            if (player.removeItem(input)) {
+                return input + " removed from inventory.";
+            } else {
+                return "You don't have this item in your inventory.";
+            }
         }
+        return super.undo();
     }
 
 
