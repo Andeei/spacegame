@@ -86,12 +86,11 @@ public class Player extends GameModel {
 
     // input: a direction, output: room that is that direction from the player's room
     public Room getRoomTo(String direction) {
-        //...
         return model.getRoom( currentRoom.getRoomExits().get(direction).getTarget() );
     }
 
+    // same as getRoomTo but returns string instead of room
     public String getRoomNameTo(String direction) {
-        //...
         return currentRoom.getRoomExits().get(direction).getTarget();
     }
 
