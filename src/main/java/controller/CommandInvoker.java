@@ -9,8 +9,12 @@ public class CommandInvoker {
 
 
     public String invoke( Command command ) {
-        //undoStack.push(command);
+        undoStack.push(command);
         return command.execute();
+    }
+
+    public String undo(){
+        return undoStack.pop().undo();
     }
 
 }

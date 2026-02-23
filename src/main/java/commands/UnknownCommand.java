@@ -9,4 +9,6 @@ public class UnknownCommand extends Command {
         return "I don't know what that means.";
     }
 
+    public String undo() { return "Removed UnknownCommand from stack.";}
+
 }

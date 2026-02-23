@@ -1,22 +1,18 @@
 package controller;
 
+import commands.UndoCommand;
 import handlers.HandlerChain;
 import model.Player;
-import view.GameView;
 
 import java.util.Scanner;
 
 public class GameController {
     private final HandlerChain chain;
     private final CommandInvoker invoker = new CommandInvoker();
-    private final GameView view;
-    private final Player player;
 
-    public GameController( Player player, GameView view ) {
 
+    public GameController( Player player ) {
         chain = new HandlerChain( player );
-        this.view = view;
-        this.player = player;
     }
 
     public String getInput() {
@@ -30,15 +26,8 @@ public class GameController {
 
     public String invokeCommand( Command cmd ) {
 
-        return ( cmd.execute() );
-
-    }
-
-
-    // maybe this should go in view somehow
-    public void printRoomDescription() {
-        view.render( player.getCurrentRoom().getRoomDescription() );
-        view.render( player.getCurrentRoom().printItemDescriptions() );
+        if (cmd instanceof UndoCommand) return invoker.undo();
+        return invoker.invoke(cmd);
     }
 
 
