@@ -1,7 +1,7 @@
-package model.handlers;
+package handlers;
 
-import model.commands.UnknownCommand;
-import model.commands.Command;
+import commands.UnknownCommand;
+import commands.Command;
 
 public class UnknownHandler extends CommandHandler {
 

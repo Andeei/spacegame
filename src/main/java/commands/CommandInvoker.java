@@ -1,4 +1,4 @@
-package model.commands;
+package commands;
 
 import java.util.Stack;
 
@@ -19,7 +19,13 @@ public class CommandInvoker {
     }
 
     public String undo(){
-        return undoStack.pop().undo();
+        if (!undoStack.isEmpty()) {
+
+            return undoStack.pop().undo();
+        }
+        return "Nothing to undo";
     }
+
+
 
 }

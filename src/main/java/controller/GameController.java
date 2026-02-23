@@ -1,6 +1,7 @@
 package controller;
 
-import commands.UndoCommand;
+import commands.Command;
+import commands.CommandInvoker;
 import handlers.HandlerChain;
 import model.Player;
 
@@ -26,9 +27,10 @@ public class GameController {
 
     public String invokeCommand( Command cmd ) {
 
-        if (cmd instanceof UndoCommand) return invoker.undo();
         return invoker.invoke(cmd);
     }
 
-
+    public CommandInvoker getInvoker() {
+        return invoker;
+    }
 }

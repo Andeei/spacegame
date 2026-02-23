@@ -23,7 +23,7 @@ public class Room {
      *  |----[roomName] string
      *  |----[roomDescription] string
      *  |----[roomItems] List<Item>
-     *  |----[roomExits] List<String,String>
+     *  |----[roomExits] Map<String,Exit>
      */
     public Room() {
         this.roomName = roomName;
@@ -70,6 +70,10 @@ public class Room {
     }
 
 
+
+
+
+
     public Item getItem( String itemName ) {
         for ( Item item : roomItems ) {
             if( item.getName().equals( itemName ) ) {
@@ -97,6 +101,8 @@ public class Room {
         }
         return false;
     }
+
+
 
 
 }

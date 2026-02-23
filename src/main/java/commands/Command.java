@@ -1,12 +1,11 @@
-package model.commands;
+package commands;
 
 
-public abstract class Command {
+public interface Command {
 
-    public String execute() {
-        return null;
-    }
-    public String undo(){return "Nothing to undo.";}
+    public String execute();
+
+    public String undo();
 
 
 }

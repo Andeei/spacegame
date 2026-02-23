@@ -1,11 +1,11 @@
-package model.commands;
+package commands;
 
 import model.Player;
 import model.Room;
 
-public class MoveCommand extends Command {
-    private final String direction;
-    private final Room room;
+public class MoveCommand implements Command {
+    private String direction;
+    private Room room;
     private final Player player;
     private boolean executed = false;
 
@@ -21,19 +21,29 @@ public class MoveCommand extends Command {
         if( room.getRoomExits().containsKey( direction ) ) {
             player.setCurrentRoom( room.getRoomExits().get( direction ).getTarget() );
             this.executed = true;
-            return "You moved " + direction + ".";
+            return "You moved " + direction + "." + "\n" +
+                    "Current room: " + player.getCurrentRoom().getRoomName();
+
         } else {
             return "You can't move " + direction + " from here.";
         }
     }
 
     public String undo(){
-       if (executed) {
-           String goBack = swapDirection(direction);
-           player.setCurrentRoom(room.getRoomExits().get(goBack).getTarget());
+
+        room = player.getCurrentRoom();
+       String goBack = swapDirection(direction);
+        System.out.println("Room: " + room.getRoomName());
+
+        System.out.println("Room contains opposite dir: " + room.getRoomExits().containsKey( goBack ));
+       // System.out.println("goBack: " + goBack);
+
+       if( room.getRoomExits().containsKey( goBack ) ) {
+           player.setCurrentRoom( player.getRoomNameTo( goBack ) );
            return "You moved back to the " + goBack + " room.";
        }
-       return super.undo();
+
+       return "You walked into a wall and hit your head.";
     }
 
     // used to undo a move command by swapping directions

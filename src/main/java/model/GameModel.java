@@ -23,7 +23,7 @@ public class GameModel {
         return rooms;
     }
 
-    // default constructor i think the json needs this or something
+    // default constructor i think the json needs this
     public GameModel() {
     }
 
@@ -93,7 +93,7 @@ public class GameModel {
         quitRequested = quit;
     }
 
-    // this is kind of cursed. maybe there is a better way but idk.
+    // get room object from string name
     public Room getRoom( String roomName ) {
         for ( Room room : rooms ) {
             if( room.getRoomName().equals( roomName ) ) {

@@ -1,9 +1,8 @@
 package spacegame;
 
-import controller.Command;
+import commands.Command;
 import controller.GameController;
 import model.*;
-import model.items.Item;
 import view.GameView;
 
 import java.io.IOException;
@@ -23,7 +22,7 @@ public enum GameEngine {
         this.view = new GameView();
         this.model = new GameModel( view );
         this.player = new Player( model );
-        this.controller = new GameController( player, view );
+        this.controller = new GameController( player );
     }
 
     public void run() throws IOException {
@@ -37,6 +36,7 @@ public enum GameEngine {
         // since the description gets printed at the end of the loop
         // printing the first room description here
         view.welcomeMessage( currentRoom.getRoomDescription(), currentRoom.printItemDescriptions() );
+        view.printMessage( "-".repeat(50) );
 
 
         // int turns = 0;
@@ -45,40 +45,34 @@ public enum GameEngine {
 
             // turns++;
 
-            System.out.println( "-------------------------------------" );
-
-            // System.out.println("Turn: " + turns);
-
-            // get the current room
-            currentRoom = player.getCurrentRoom();
-
-            // print room description
-            // view.printMessage( currentRoom.getRoomDescription() );
-
-
-            // describe items in room
-            // for ( Item item : currentRoom.getRoomItems() ) {
-            //    view.printMessage( item.getDescription() );
-            // }
-
             view.showPrompt();
             // get input:
             String input = controller.getInput();
 
-            // execute command & show output
-            Command cmd = controller.parseInput( input );
+            if (input.equals( "undo" )) {
+               view.render( controller.getInvoker().undo() );
+            } else {
 
-            //maybe this is bad
-            String result = controller.invokeCommand( cmd );
-            if ( result != null ) {
-                view.printMessage( result );
+
+                // execute command & show output
+                Command cmd = controller.parseInput( input );
+
+                // print result of command
+                String result = controller.invokeCommand( cmd );
+                if( result != null ) {
+                    view.printMessage( result );
+                }
+
             }
 
-            // i think this is wrong
-            if ( cmd != null ) {
-                controller.printRoomDescription();
-            }
-            // view.printMessage( controller.invokeCommand( cmd ) );
+            // update current room
+            currentRoom = player.getCurrentRoom();
+
+           // print description of next room
+            view.welcomeMessage( currentRoom.getRoomDescription(), currentRoom.printItemDescriptions() );
+
+
+            view.printMessage( "-".repeat(50) );
 
 
             if( Set.of( "exit", "quit", "esc" ).contains( input ) ) {

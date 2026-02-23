@@ -1,6 +1,6 @@
-package model.handlers;
+package handlers;
 
-import model.commands.Command;
+import commands.Command;
 
 public abstract class CommandHandler {
 

@@ -1,9 +1,9 @@
-package model.commands;
+package commands;
 
 import model.items.Item;
 import model.Player;
 
-public class InventoryCommand extends Command {
+public class InventoryCommand implements Command {
     private final Player player;
     private boolean executed = false;
 
@@ -31,7 +31,7 @@ public class InventoryCommand extends Command {
     public String undo(){
         // just displays room info again
         if(executed) return player.getCurrentRoom().printRoomInfo();
-        return super.undo();
+        return "You can't really undo that";
     }
 
 }

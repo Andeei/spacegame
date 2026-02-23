@@ -1,7 +1,7 @@
-package model.handlers;
+package handlers;
 
-import model.commands.InventoryCommand;
-import model.commands.Command;
+import commands.InventoryCommand;
+import commands.Command;
 import model.Player;
 
 public class InventoryHandler extends CommandHandler {

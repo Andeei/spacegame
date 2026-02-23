@@ -63,6 +63,7 @@ public class Player extends GameModel {
         Item itemToRemove = this.stringToItem(item);
         if (this.hasItem(itemToRemove)) {
             inventory.remove(itemToRemove);
+            currentRoom.getRoomItems().add(itemToRemove);
             return true;
         } else {
             return false;
@@ -74,13 +75,27 @@ public class Player extends GameModel {
     }
 
     // get item from inventory based on string input
-    public Item stringToItem(String item){
-        for (Item jeff : inventory){
-            if( jeff.getItemName().equals(item) ) {
-                return jeff;
+    public Item stringToItem(String itemInput){
+        for (Item item : inventory){
+            if( item.getName().equals(itemInput) ) {
+                return item;
             }
         }
         return null;
     }
+
+    // input: a direction, output: room that is that direction from the player's room
+    public Room getRoomTo(String direction) {
+        //...
+        return model.getRoom( currentRoom.getRoomExits().get(direction).getTarget() );
+    }
+
+    public String getRoomNameTo(String direction) {
+        //...
+        return currentRoom.getRoomExits().get(direction).getTarget();
+    }
+
+
+
 
 }

@@ -4,27 +4,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 
-/* type field goes in the json object
- * e.g.
- * "rooms": [
- *     "id": "cave",
- *     "items": [
- *      {
- *         "type": "misc",
- *         "name": "lamp",
- *         "weight": "2.0"
- *         "description": "A dusty brass lamp"
- *      },
- *      {
- *         "type": "weapon",
- *         "name": "rusty sword"
- *         "weight": "4.0"
- *         "description: "Old and rusty"
- *         "baseDamage": 3.0,
- *         "bonusDamage": 2.0
- *         "damageType": "slash"
- *
- */
+// type field goes in the json ( "type" : "weapon" )
 @JsonTypeInfo(
         use = JsonTypeInfo.Id.NAME,
         include = JsonTypeInfo.As.PROPERTY,

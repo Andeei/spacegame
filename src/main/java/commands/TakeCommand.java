@@ -1,8 +1,8 @@
-package model.commands;
+package commands;
 
 import model.Player;
 
-public class TakeCommand extends Command {
+public class TakeCommand implements Command {
     private final Player player;
     private final String input;
     private boolean executed = false;
@@ -28,12 +28,13 @@ public class TakeCommand extends Command {
     public String undo(){
         if (executed) {
             if (player.removeItem(input)) {
+
                 return input + " removed from inventory.";
             } else {
                 return "You don't have this item in your inventory.";
             }
         }
-        return super.undo();
+        return "You tried to do something but it didn't work.";
     }
 
 

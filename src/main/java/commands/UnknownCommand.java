@@ -1,6 +1,6 @@
-package model.commands;
+package commands;
 
-public class UnknownCommand extends Command {
+public class UnknownCommand implements Command {
 
 
     public String execute() {

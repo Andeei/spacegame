@@ -1,8 +1,8 @@
-package model.handlers;
+package handlers;
 
 
-import model.commands.MoveCommand;
-import model.commands.Command;
+import commands.MoveCommand;
+import commands.Command;
 import model.Player;
 
 public class MoveHandler extends CommandHandler {
