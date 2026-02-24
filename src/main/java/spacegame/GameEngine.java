@@ -71,9 +71,8 @@ public enum GameEngine {
            // print description of next room
             view.welcomeMessage( currentRoom.getRoomDescription(), currentRoom.printItemDescriptions() );
 
-
+            // bottom line under new room description
             view.printMessage( "-".repeat(50) );
-
 
             if( Set.of( "exit", "quit", "esc" ).contains( input ) ) {
                 model.setQuitRequested( true );
