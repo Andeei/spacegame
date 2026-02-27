@@ -3,12 +3,13 @@ package model;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import model.items.Item;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.HashMap;
 import java.util.Map;
 
-public class Room {
+public class Room implements Serializable {
     @JsonProperty( "roomName" )
     private String roomName;
     @JsonProperty( "roomDescription" )

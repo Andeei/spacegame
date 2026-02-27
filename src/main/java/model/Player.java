@@ -6,6 +6,7 @@ package model;
 
 import model.items.Item;
 
+import java.io.*;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -13,12 +14,19 @@ import java.util.Set;
  *
  * @author Andrew Nguyen
  */
-public class Player extends GameModel {
-    private final GameModel model;
+public class Player extends GameModel implements Serializable {
+    private transient GameModel model;
     private Room currentRoom;
     private final Set<Item> inventory = new HashSet<>();
+    private final String saveFilePath = "src/main/java/resources/saves/";
 
     public Player( GameModel model ) {
+        this.model = model;
+    }
+
+    /** Only use for deserialized player objects
+     */
+    public void setModel(GameModel model){
         this.model = model;
     }
 
@@ -95,6 +103,37 @@ public class Player extends GameModel {
     }
 
 
+    public String serializeState(){
+        //TODO fix filename thing
+        String filename = this.saveFilePath + "save.ser";
+
+        try {
+            FileOutputStream file = new FileOutputStream(filename);
+            ObjectOutputStream out = new ObjectOutputStream(file);
+            out.writeObject(this);
+            out.close();
+            file.close();
+            return "Game saved.";
+        } catch (IOException ex){
+            return "Error saving game.";
+        }
+    }
+
+    public Player deserializeState(){
+        //TODO fix filename thing
+        String filename = this.saveFilePath + "save.ser";
+        Player savedPlayer = null;
+        try {
+            FileInputStream file = new FileInputStream(filename);
+            ObjectInputStream in = new ObjectInputStream(file);
+            savedPlayer = (Player) in.readObject();
+            in.close();
+            file.close();
+        } catch (IOException | ClassNotFoundException ex){
+            System.out.println("Error loading game.");
+        }
+        return savedPlayer;
+    }
 
 
 }

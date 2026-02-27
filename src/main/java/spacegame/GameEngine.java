@@ -15,7 +15,7 @@ public enum GameEngine {
     private final GameModel model;
     private final GameController controller;
     private final GameView view;
-    private final Player player;
+    private Player player;
 
 
     GameEngine() {
@@ -33,9 +33,18 @@ public enum GameEngine {
 
         Room currentRoom = player.getCurrentRoom();
 
-        // since the description gets printed at the end of the loop
-        // printing the first room description here
-        view.welcomeMessage( currentRoom.getRoomDescription(), currentRoom.printItemDescriptions() );
+        // testing loading
+        view.welcomeMessage( "New Game", "Load Save");
+
+        String inpt = controller.getInput();
+
+        if (inpt.equals( "load" )) {
+            this.player = player.deserializeState();
+            this.player.setModel( this.model );
+        }
+
+
+
         view.printMessage( "-".repeat(50) );
 
 
@@ -84,3 +93,4 @@ public enum GameEngine {
     }
 
 }
+

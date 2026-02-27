@@ -30,7 +30,6 @@ public class InventoryCommand implements Command {
 
     public String undo(){
         // just displays room info again
-        if(executed) return player.getCurrentRoom().printRoomInfo();
         return "You can't really undo that";
     }
 
