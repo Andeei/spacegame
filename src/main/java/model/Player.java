@@ -4,12 +4,18 @@ package model;
  */
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
 import model.items.Item;
 
 import java.io.*;
 import java.util.HashSet;
 import java.util.Set;
 
+@JsonIgnoreProperties({"gameOver"})
 /**
  *
  * @author Andrew Nguyen
@@ -24,6 +30,9 @@ public class Player extends GameModel implements Serializable {
         this.model = model;
     }
 
+    // default constructor for deserialization
+    public Player(){}
+
     /** Only use for deserialized player objects
      */
     public void setModel(GameModel model){
@@ -34,6 +43,12 @@ public class Player extends GameModel implements Serializable {
         return currentRoom;
     }
 
+    //setter to try to help out json deserializer
+    public void setCurrentRoom(Room currentRoom) {
+        this.currentRoom = currentRoom;
+    }
+
+    @JsonIgnore
     public void setCurrentRoom( String r ) {
 
         this.currentRoom = model.getRoom( r );
@@ -108,21 +123,29 @@ public class Player extends GameModel implements Serializable {
         String filename = this.saveFilePath + "save.ser";
 
         try {
-            FileOutputStream file = new FileOutputStream(filename);
+           /* FileOutputStream file = new FileOutputStream(filename);
             ObjectOutputStream out = new ObjectOutputStream(file);
             out.writeObject(this);
             out.close();
-            file.close();
+            file.close();*/
+
+            ObjectMapper mapper = new ObjectMapper();
+            // Optional: enable pretty printing for human-readable JSON
+            mapper.enable(SerializationFeature.INDENT_OUTPUT);
+
+            // Write the object as JSON to the specified file path
+            mapper.writeValue(new File(this.saveFilePath + "save.json"), this);
             return "Game saved.";
         } catch (IOException ex){
             return "Error saving game.";
         }
     }
 
-    public Player deserializeState(){
+    public Player deserializeState() throws IOException {
         //TODO fix filename thing
-        String filename = this.saveFilePath + "save.ser";
         Player savedPlayer = null;
+       /* String filename = this.saveFilePath + "save.ser";
+
         try {
             FileInputStream file = new FileInputStream(filename);
             ObjectInputStream in = new ObjectInputStream(file);
@@ -131,7 +154,11 @@ public class Player extends GameModel implements Serializable {
             file.close();
         } catch (IOException | ClassNotFoundException ex){
             System.out.println("Error loading game.");
-        }
+        }*/
+        ObjectMapper obj = new ObjectMapper();
+        File file = new File(this.saveFilePath+"save.json");
+        savedPlayer = obj.readValue(file, Player.class);
+        savedPlayer.getCurrentRoom().getRoomDescription();
         return savedPlayer;
     }
 
