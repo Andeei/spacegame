@@ -41,6 +41,15 @@ public enum GameEngine {
         if (inpt.equals( "load" )) {
             this.player = player.deserializeState();
             this.player.setModel( this.model );
+
+            //added
+            String roomName = this.player.getCurrentRoomName();
+            if (roomName == null) {
+                roomName = "start";
+            }
+            this.player.setCurrentRoom(roomName);
+
+            this.controller.setPlayer(this.player);
         }
 
 
@@ -75,7 +84,7 @@ public enum GameEngine {
             }
 
             // update current room
-            currentRoom = player.getCurrentRoom();
+            currentRoom = this.player.getCurrentRoom();
 
            // print description of next room
             view.welcomeMessage( currentRoom.getRoomDescription(), currentRoom.printItemDescriptions() );

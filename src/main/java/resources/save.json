@@ -1,0 +1,17 @@
+{
+  "inventory" : [ {
+    "type" : "misc",
+    "name" : "lamp",
+    "weight" : 2.0,
+    "description" : "There is an old rusty lamp here.",
+    "heldDescription" : "It sounds like there is some oil left"
+  }, {
+    "type" : "key",
+    "name" : "key",
+    "weight" : 1.0,
+    "description" : "There is a shiny key on the ground here.",
+    "heldDescription" : "A small gold key",
+    "keyId" : "treasureKey"
+  } ],
+  "currentRoomName" : "hall"
+}
