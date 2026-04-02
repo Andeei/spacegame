@@ -11,6 +11,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import model.items.Item;
+import model.items.Weapon;
 
 import java.io.*;
 import java.util.HashSet;
@@ -30,6 +31,47 @@ public class Player extends GameModel implements Serializable {
     @JsonProperty("currentRoomName")
     private String currentRoomName;
 
+    @JsonProperty("health")
+    private int health = 20;
+
+    @JsonProperty("baseAttack")
+    private int baseAttack = 5;
+
+    public int getHealth() {
+        return health;
+    }
+
+    public void setHealth(int health){
+        this.health = health;
+    }
+
+    public int getBaseAttack() {
+        return baseAttack;
+    }
+
+    public void setBaseAttack(int baseAttack){
+        this.baseAttack = baseAttack;
+    }
+
+    public int getAttackPower() {
+        int bestWeaponDamage = 0;
+        for(Item item : inventory) {
+            if (item instanceof Weapon weapon) {
+                bestWeaponDamage = Math.max(bestWeaponDamage, weapon.getBaseDamage());
+            }
+        }
+        return baseAttack + bestWeaponDamage;
+    }
+
+    public boolean isAlive() {
+        return health > 0;
+    }
+
+    public int takeDamage(int amount) {
+        int dealt = Math.max(0,amount);
+        this.health = Math.max(0, health - dealt);
+        return dealt;
+    }
 
     private final Set<Item> inventory = new HashSet<>();
     private final String saveFilePath = "src/main/java/resources/";
@@ -133,35 +175,33 @@ public class Player extends GameModel implements Serializable {
 
     public String serializeState(){
         //TODO fix filename thing
-        String filename = this.saveFilePath + "save.ser";
-
+       // String filename = this.saveFilePath + "save.ser";
         try {
-           /* FileOutputStream file = new FileOutputStream(filename);
-            ObjectOutputStream out = new ObjectOutputStream(file);
-            out.writeObject(this);
-            out.close();
-            file.close();*/
             this.currentRoomName = (currentRoom == null) ? this.currentRoomName : currentRoom.getRoomName();
+
             ObjectMapper mapper = new ObjectMapper();
-            // Optional: enable pretty printing for human-readable JSON
             mapper.enable(SerializationFeature.INDENT_OUTPUT);
 
-            // Write the object as JSON to the specified file path
-            mapper.writeValue(new File(this.saveFilePath + "save.json"), this);
+            GameState state = new GameState(this, this.model.getRooms());
+
+            mapper.writeValue(new File(this.saveFilePath + "save.json"), state);
             return "Game saved.";
-        } catch (IOException ex){
+        } catch (IOException ex) {
             return "Error saving game.";
         }
     }
 
-    public Player deserializeState() throws IOException {
+    public Player deserializeState(GameModel model) throws IOException {
         ObjectMapper obj = new ObjectMapper();
         File file = new File(this.saveFilePath + "save.json");
 
-        Player savedPlayer = obj.readValue(file, Player.class);
+        GameState state = obj.readValue(file, GameState.class);
 
         // Re-attach the runtime model (rooms live here, not in the JSON)
-        savedPlayer.setModel(this.model);
+        model.setRooms(state.getRooms());
+
+        Player savedPlayer = state.getPlayer();
+        savedPlayer.setModel(model);
 
         // Re-hydrate currentRoom from the saved room name
         String roomName = savedPlayer.getCurrentRoomName();

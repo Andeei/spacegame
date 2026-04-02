@@ -39,23 +39,13 @@ public enum GameEngine {
         String inpt = controller.getInput();
 
         if (inpt.equals( "load" )) {
-            this.player = player.deserializeState();
-            this.player.setModel( this.model );
+            this.player = player.deserializeState(model);
+            this.controller.setPlayer( this.player );
 
-            //added
-            String roomName = this.player.getCurrentRoomName();
-            if (roomName == null) {
-                roomName = "start";
-            }
-            this.player.setCurrentRoom(roomName);
 
-            this.controller.setPlayer(this.player);
         }
 
-
-
         view.printMessage( "-".repeat(50) );
-
 
         // int turns = 0;
 
@@ -87,7 +77,7 @@ public enum GameEngine {
             currentRoom = this.player.getCurrentRoom();
 
            // print description of next room
-            view.welcomeMessage( currentRoom.getRoomDescription(), currentRoom.printItemDescriptions() );
+            view.welcomeMessage( currentRoom.getRoomDescription(), currentRoom.printItemDescriptions() + "\n" + currentRoom.printEnemyDescriptions() );
 
             // bottom line under new room description
             view.printMessage( "-".repeat(50) );

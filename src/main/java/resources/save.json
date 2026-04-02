@@ -1,17 +1,66 @@
 {
-  "inventory" : [ {
-    "type" : "misc",
-    "name" : "lamp",
-    "weight" : 2.0,
-    "description" : "There is an old rusty lamp here.",
-    "heldDescription" : "It sounds like there is some oil left"
+  "player" : {
+    "inventory" : [ {
+      "type" : "weapon",
+      "name" : "sword",
+      "weight" : 4.0,
+      "description" : "A dull sword is nearby.",
+      "heldDescription" : "Not that sharp",
+      "baseDamage" : 0,
+      "bonusDamage" : 0
+    }, {
+      "type" : "key",
+      "name" : "key",
+      "weight" : 1.0,
+      "description" : "There is a shiny key on the ground here.",
+      "heldDescription" : "A small gold key",
+      "keyId" : "treasureKey"
+    } ],
+    "currentRoomName" : "hall"
+  },
+  "rooms" : [ {
+    "roomName" : "start",
+    "roomDescription" : "You are in a dark room.",
+    "roomItems" : [ {
+      "type" : "misc",
+      "name" : "lamp",
+      "weight" : 2.0,
+      "description" : "There is an old rusty lamp here.",
+      "heldDescription" : "It sounds like there is some oil left"
+    } ],
+    "roomExits" : {
+      "north" : {
+        "target" : "hall",
+        "locked" : false,
+        "exitKeyId" : ""
+      }
+    }
   }, {
-    "type" : "key",
-    "name" : "key",
-    "weight" : 1.0,
-    "description" : "There is a shiny key on the ground here.",
-    "heldDescription" : "A small gold key",
-    "keyId" : "treasureKey"
-  } ],
-  "currentRoomName" : "hall"
+    "roomName" : "hall",
+    "roomDescription" : "You are in a dark hallway with flickering torches.",
+    "roomItems" : [ ],
+    "roomExits" : {
+      "south" : {
+        "target" : "start",
+        "locked" : false,
+        "exitKeyId" : ""
+      },
+      "east" : {
+        "target" : "treasure",
+        "locked" : true,
+        "exitKeyId" : "treasureKey"
+      }
+    }
+  }, {
+    "roomName" : "treasure",
+    "roomDescription" : "You found the treasure! You win!",
+    "roomItems" : [ ],
+    "roomExits" : {
+      "west" : {
+        "target" : "hall",
+        "locked" : true,
+        "exitKeyId" : "treasureKey"
+      }
+    }
+  } ]
 }
