@@ -73,10 +73,26 @@ public class GameModel {
         }
     }
 
+    public void testPrint() {
+        // default = \u001B[0m
+        // red     = \u001B[31m
+        // Green   = \u001B[32m
+        // Yellow  = \u001B[33m
+        // Blue    = \u001B[34m
+        // Magenta = \u001B[35m
+        // Cyan    = \u001B[36m
+        // White   = \u001B[37m
+
+        System.out.println( "\u001B[34m" + "+10% attack speed" + "\u001B[0m");
+        System.out.println( "\u001B[32m" + "+2% life steal" + "\u001B[0m");
+        System.out.println( "\u001B[35m" + "+2 ranged damage" + "\u001B[0m");
+
+    }
+
 
     public void printAllRoomInfo( GameModel model ) {
         System.out.println( "-".repeat( 50 ) );
-        System.out.println( "All room info:" );
+        System.out.println( "\u001B[31m" + "All room info:" + "\u001B[0m" );
         for ( Room room : model.getRooms() ) {
             System.out.println( "-".repeat( 50 ) );
             System.out.println( "ROOM: " + room.getRoomName() );

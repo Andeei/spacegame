@@ -23,7 +23,10 @@ public class Room {
      *  |----[roomName] string
      *  |----[roomDescription] string
      *  |----[roomItems] List<Item>
-     *  |----[roomExits] Map<String,Exit>
+     *  |----[roomExits] Map<String,Exit> (
+     *       |----[target] string (room name)
+     *       |----[
+     *       |----[
      */
     public Room() {
         this.roomName = roomName;

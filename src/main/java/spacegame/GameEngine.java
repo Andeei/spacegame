@@ -29,6 +29,7 @@ public enum GameEngine {
         System.out.println( "Game engine is running" );
 
         model.loadFromJSON();
+        model.testPrint();
         player.setCurrentRoom( "start" );
 
         Room currentRoom = player.getCurrentRoom();
