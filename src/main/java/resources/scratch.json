@@ -38,6 +38,15 @@
           "heldDescription": "Not that sharp"
         }
       ],
+      "roomEnemies": [
+        {
+          "name": "goblin",
+          "description": "A nasty goblin blocks your path.",
+          "health": 8,
+          "attack": 3,
+          "defense": 1
+        }
+      ],
       "roomExits": {
         "south": {
           "target": "start"

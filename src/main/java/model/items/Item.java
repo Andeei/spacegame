@@ -4,6 +4,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 
+import java.io.Serializable;
+
 // type field goes in the json ( "type" : "weapon" )
 @JsonTypeInfo(
         use = JsonTypeInfo.Id.NAME,
@@ -22,7 +24,7 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
 } )
 
 
-public abstract class Item {
+public abstract class Item implements Serializable {
     @JsonProperty( "name" )
     private String name;
 

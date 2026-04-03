@@ -13,14 +13,17 @@ public class HandlerChain {
         CommandHandler move = new MoveHandler( player );
         CommandHandler take = new TakeHandler( player );
         CommandHandler inv = new InventoryHandler( player );
-        //CommandHandler undo = new UndoHandler();
+        CommandHandler save = new SaveHandler(player);
+        CommandHandler fight = new FightHandler(player);
         CommandHandler unknown = new UnknownHandler();
+
 
         // link handlers in chain
         move.setNext( take );
         take.setNext( inv );
-        inv.setNext( unknown );
-        // undo.setNext( unknown );
+        inv.setNext( save );
+        save.setNext( fight );
+        fight.setNext( unknown );
 
         // set chain start
         this.chainHead = move;

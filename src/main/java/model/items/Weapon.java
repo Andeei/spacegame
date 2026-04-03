@@ -23,5 +23,24 @@ public class Weapon extends Item {
     @JsonProperty( "bonusDamage" )
     private int bonusDamage;
 
+    public Weapon() {
+
+    }
+
+    public int getBaseDamage() {
+        return baseDamage;
+    }
+
+    public void setBaseDamage(int baseDamage) {
+        this.baseDamage = baseDamage;
+    }
+
+    public int getBonusDamage() {
+        return bonusDamage;
+    }
+
+    public void setBonusDamage(int bonusDamage) {
+        this.bonusDamage = bonusDamage;
+    }
 
 }

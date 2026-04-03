@@ -3,7 +3,9 @@ package model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-public class Exit {
+import java.io.Serializable;
+
+public class Exit implements Serializable {
 
     // since we are mapping the direction to the exit, we don't need
     // the direction here

@@ -3,12 +3,13 @@ package model;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import model.items.Item;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.HashMap;
 import java.util.Map;
 
-public class Room {
+public class Room implements Serializable {
     @JsonProperty( "roomName" )
     private String roomName;
     @JsonProperty( "roomDescription" )
@@ -17,6 +18,8 @@ public class Room {
     private List<Item> roomItems = new ArrayList<>();
     @JsonProperty( "roomExits" )
     private Map<String, Exit> roomExits = new HashMap<>();
+    @JsonProperty("roomEnemies")
+    private List<Enemy> roomEnemies = new ArrayList<>();
 
     /**************************************************
      *  [Room]
@@ -29,10 +32,6 @@ public class Room {
      *       |----[
      */
     public Room() {
-        this.roomName = roomName;
-        this.roomDescription = roomDescription;
-        this.roomItems = roomItems;
-        this.roomExits = roomExits;
     }
 
     public String getRoomName() {
@@ -63,16 +62,55 @@ public class Room {
         return roomExits;
     }
 
+    public List<Enemy> getRoomEnemies(){
+        return roomEnemies;
+    }
+
+    public void setRoomEnemies(List<Enemy> roomEnemies){
+        this.roomEnemies = roomEnemies;
+    }
+
+    public boolean removeEnemy(Enemy enemy) {
+        return roomEnemies != null && roomEnemies.remove(enemy);
+    }
+
+
     public String printRoomInfo() {
         return ( "\nroomName=" + roomName +
                 "\nroomDescription=" + roomDescription +
                 "\nroomItems=" + roomItems +
+                "\nroomEnemies=" + roomEnemies +
                 "\n" + "-".repeat( 50 ) +
                 "\nroomExits=" + roomExits ) +
                 "\n" + "-".repeat( 50 );
     }
 
+    public String printEnemyDescriptions() {
+        if (roomEnemies == null || roomEnemies.isEmpty()){
+            return "No enemies in this room.";
+        }
+        String out = "";
+        for(Enemy enemy : roomEnemies){
+            out += enemy.getDescription() + "\n";
+        }
+        return out;
+    }
 
+    public boolean hasAliveEnemies() {
+        if (roomEnemies == null) return false;
+        for (Enemy enemy : roomEnemies) {
+            if (enemy.isAlive()) return true;
+        }
+        return false;
+    }
+
+    public Enemy getFirstAliveEnemy() {
+        if (roomEnemies == null) return null;
+        for (Enemy enemy : roomEnemies) {
+            if (enemy.isAlive()) return enemy;
+        }
+        return null;
+    }
 
 
 
