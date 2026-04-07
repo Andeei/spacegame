@@ -18,6 +18,5 @@ public class Spacegame {
         } catch ( IOException e ) {
             throw new RuntimeException( e );
         }
-
     }
 }

@@ -8,12 +8,15 @@ import model.Player;
 import java.util.Scanner;
 
 public class GameController {
-    private final HandlerChain chain;
+    private HandlerChain chain;
     private final CommandInvoker invoker = new CommandInvoker();
 
 
     public GameController( Player player ) {
         chain = new HandlerChain( player );
+    }
+    public void setPlayer(Player player) {
+        this.chain = new HandlerChain(player);
     }
 
     public String getInput() {
