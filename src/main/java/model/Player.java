@@ -10,8 +10,10 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
+import commands.Command;
 import model.items.Item;
 import model.items.Weapon;
+import model.playerstate.*;
 
 import java.io.*;
 import java.util.HashSet;
@@ -24,6 +26,7 @@ import java.util.Set;
  */
 public class Player extends GameModel implements Serializable {
     private transient GameModel model;
+    private PlayerState state;
 
     @JsonIgnore
     private Room currentRoom;
@@ -76,8 +79,9 @@ public class Player extends GameModel implements Serializable {
     private final Set<Item> inventory = new HashSet<>();
     private final String saveFilePath = "src/main/java/resources/";
 
-    public Player( GameModel model ) {
+    public Player( GameModel model) {
         this.model = model;
+        this.state = new ExploringState();
     }
 
     // default constructor for deserialization
@@ -87,6 +91,14 @@ public class Player extends GameModel implements Serializable {
      */
     public void setModel(GameModel model){
         this.model = model;
+    }
+
+    public void setPlayerState(PlayerState state){
+        this.state = state;
+    }
+
+    public PlayerState getPlayerstate(){
+        return this.state;
     }
 
     public Room getCurrentRoom() {
@@ -172,6 +184,11 @@ public class Player extends GameModel implements Serializable {
         return currentRoom.getRoomExits().get(direction).getTarget();
     }
 
+    // Description of everything in current room
+    public String getCurrentDescription(){
+        return this.getCurrentRoom().getRoomDescription() + "\n" + this.getCurrentRoom().printItemDescriptions()
+                + "\n" + this.getCurrentRoom().printEnemyDescriptions();
+    }
 
     public String serializeState(){
         //TODO fix filename thing
@@ -219,6 +236,18 @@ public class Player extends GameModel implements Serializable {
         return savedPlayer;
     }
 
+    // Player State Methods
 
+    public String tryFight(CommandExe exec){
+        return this.state.tryFight(this, exec);
+    }
+
+    public String tryMove(String dir, CommandExe exec){
+        return this.state.tryMove(this, dir, exec);
+    }
+
+    public String tryTake(String input, CommandExe exec){
+        return this.state.tryTake(this, input, exec);
+    }
 
 }

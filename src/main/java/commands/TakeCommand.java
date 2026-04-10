@@ -1,5 +1,6 @@
 package commands;
 
+import model.CommandExe;
 import model.Player;
 
 public class TakeCommand implements Command {
@@ -14,15 +15,10 @@ public class TakeCommand implements Command {
 
     // attempt to take an item from the room
     public String execute() {
-
-        // takeItem returns true if the item is in the room
-        if( player.takeItem( input ) ) {
-            // we took an item from the room
-            this.executed = true;
-            return input + " added to your inventory.";
-        } else {
-            return "I don't see that here.";
-        }
+        CommandExe exec = new CommandExe();
+        String result = player.tryTake(input, exec);
+        this.executed = exec.isExecuted();
+        return result;
     }
 
     public String undo(){

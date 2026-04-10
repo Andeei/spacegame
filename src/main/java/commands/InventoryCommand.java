@@ -2,6 +2,8 @@ package commands;
 
 import model.items.Item;
 import model.Player;
+import model.playerstate.EncounterState;
+import model.playerstate.PlayerState;
 
 public class InventoryCommand implements Command {
     private final Player player;
@@ -13,7 +15,6 @@ public class InventoryCommand implements Command {
 
     // return the player's inventory one item per line
     public String execute() {
-
         if( !player.getInventory().isEmpty() ) {
             String itemString = "";
             for ( Item item : player.getInventory() ) {
@@ -21,6 +22,7 @@ public class InventoryCommand implements Command {
                 itemString += ( item.getName() + "\n" );
             }
             this.executed = true;
+
             return itemString;
         }
 

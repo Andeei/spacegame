@@ -21,7 +21,7 @@ public enum GameEngine {
     GameEngine() {
         this.view = new GameView();
         this.model = new GameModel( view );
-        this.player = new Player( model );
+        this.player = new Player( model);
         this.controller = new GameController( player );
     }
 

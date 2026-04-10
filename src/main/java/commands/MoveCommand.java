@@ -1,7 +1,9 @@
 package commands;
 
+import model.CommandExe;
 import model.Player;
 import model.Room;
+import model.playerstate.ExploringState;
 
 public class MoveCommand implements Command {
     private String direction;
@@ -16,17 +18,10 @@ public class MoveCommand implements Command {
     }
 
     public String execute() {
-
-        // check if valid direction
-        if( room.getRoomExits().containsKey( direction ) ) {
-            player.setCurrentRoom( room.getRoomExits().get( direction ).getTarget() );
-            this.executed = true;
-            return "You moved " + direction + "." + "\n" +
-                    "Current room: " + player.getCurrentRoom().getRoomName();
-
-        } else {
-            return "You can't move " + direction + " from here.";
-        }
+            CommandExe exec = new CommandExe();
+            String result = this.player.tryMove(this.direction, exec);
+            this.executed = exec.isExecuted();
+            return result;
     }
 
     public String undo(){
