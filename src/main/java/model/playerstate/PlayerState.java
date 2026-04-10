@@ -3,13 +3,26 @@ package model.playerstate;
 import model.CommandExe;
 import model.Player;
 
+/*
+    If a method is not valid within a certain concrete state,
+    that concrete state should call
+    player.getModel().getView().printMessage(String) to let the
+    user know, and then return false.
+
+    Otherwise, it fully implements the intended behavior and returns
+    true.
+
+    Changes to state may happen within some commands. If relevant,
+    after the player's state is changed from ExploringState,
+    it should be returned to ExploringState at the appropriate time.
+ */
 public abstract class PlayerState {
 
-    public abstract String tryFight(Player player, CommandExe exec);
-    public abstract String tryMove(Player player,  String dir, CommandExe exec);
-    public abstract String tryTake(Player player, String input, CommandExe exec);
-    public abstract String tryBuy(Player player, CommandExe exec);
-    public abstract String tryEquip(Player player, CommandExe exec);
-    public abstract String trySalvage(Player player, CommandExe exec);
+    public abstract boolean tryFight(Player player);
+    public abstract boolean tryMove(Player player,  String dir);
+    public abstract boolean tryTake(Player player, String input);
+    public abstract boolean tryBuy(Player player);
+    public abstract boolean tryEquip(Player player);
+    public abstract boolean trySalvage(Player player);
 
 }

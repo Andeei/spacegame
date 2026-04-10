@@ -93,11 +93,13 @@ public class Player extends GameModel implements Serializable {
         this.model = model;
     }
 
+    public GameModel getModel(){ return this.model; }
+
     public void setPlayerState(PlayerState state){
         this.state = state;
     }
 
-    public PlayerState getPlayerstate(){
+    public PlayerState getPlayerState(){
         return this.state;
     }
 
@@ -236,18 +238,5 @@ public class Player extends GameModel implements Serializable {
         return savedPlayer;
     }
 
-    // Player State Methods
-
-    public String tryFight(CommandExe exec){
-        return this.state.tryFight(this, exec);
-    }
-
-    public String tryMove(String dir, CommandExe exec){
-        return this.state.tryMove(this, dir, exec);
-    }
-
-    public String tryTake(String input, CommandExe exec){
-        return this.state.tryTake(this, input, exec);
-    }
 
 }

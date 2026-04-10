@@ -13,9 +13,9 @@ public class CommandInvoker {
     }
 
 
-    public String invoke( Command command ) {
+    public void invoke( Command command ) {
         undoStack.push(command);
-        return command.execute();
+        command.execute();
     }
 
     public String undo(){

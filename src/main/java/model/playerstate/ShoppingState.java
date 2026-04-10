@@ -3,34 +3,41 @@ package model.playerstate;
 import model.CommandExe;
 import model.Player;
 
+/*
+    Shopping state is when the player is in a
+    terminal menu that allows them to make weapons out
+    of collected plasteel.
+ */
 public class ShoppingState extends PlayerState{
+
     @Override
-    public String tryFight(Player player, CommandExe exec) {
-        return "";
+    public boolean tryFight(Player player) {
+        return false;
     }
 
     @Override
-    public String tryMove(Player player, String dir, CommandExe exec) {
-        return "";
+    public boolean tryMove(Player player, String dir) {
+        return false;
     }
 
     @Override
-    public String tryTake(Player player, String input, CommandExe exec) {
-        return "";
+    public boolean tryTake(Player player, String input) {
+        return false;
+    }
+
+    // TODO
+    @Override
+    public boolean tryBuy(Player player) {
+        return false;
     }
 
     @Override
-    public String tryBuy(Player player, CommandExe exec) {
-        return "";
+    public boolean tryEquip(Player player) {
+        return false;
     }
 
     @Override
-    public String tryEquip(Player player, CommandExe exec) {
-        return "";
-    }
-
-    @Override
-    public String trySalvage(Player player, CommandExe exec) {
-        return "";
+    public boolean trySalvage(Player player) {
+        return false;
     }
 }
