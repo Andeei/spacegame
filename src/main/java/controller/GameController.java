@@ -28,12 +28,9 @@ public class GameController {
         return chain.parse( input );
     }
 
-    public String invokeCommand( Command cmd ) {
-
-        return invoker.invoke(cmd);
+    public void invokeCommand( Command cmd ) {
+        invoker.invoke(cmd);
     }
 
-    public CommandInvoker getInvoker() {
-        return invoker;
-    }
+    public String undo() { return this.invoker.undo(); }
 }

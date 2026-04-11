@@ -59,7 +59,7 @@ public enum GameEngine {
             String input = controller.getInput();
 
             if (input.equals( "undo" )) {
-               view.render( controller.getInvoker().undo() );
+               view.render( controller.undo());
             } else {
 
 
@@ -67,10 +67,7 @@ public enum GameEngine {
                 Command cmd = controller.parseInput( input );
 
                 // print result of command
-                String result = controller.invokeCommand( cmd );
-                if( result != null ) {
-                    view.printMessage( result );
-                }
+                controller.invokeCommand( cmd );
 
             }
 

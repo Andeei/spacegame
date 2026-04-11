@@ -15,7 +15,7 @@ public class HandlerChain {
         CommandHandler inv = new InventoryHandler( player );
         CommandHandler save = new SaveHandler(player);
         CommandHandler fight = new FightHandler(player);
-        CommandHandler unknown = new UnknownHandler();
+        CommandHandler unknown = new UnknownHandler(player);
 
 
         // link handlers in chain

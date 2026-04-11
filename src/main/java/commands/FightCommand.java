@@ -3,6 +3,9 @@ import model.*;
 import model.playerstate.EncounterState;
 import model.playerstate.PlayerState;
 
+/*
+    Attempt to enter combat with an enemy.
+ */
 public class FightCommand implements Command {
     private final Player player;
     private boolean executed = false;
@@ -12,15 +15,16 @@ public class FightCommand implements Command {
     }
 
     @Override
-    public String execute(){
-        CommandExe exec =  new CommandExe();
-        String result = player.tryFight(exec);
-        this.executed = exec.isExecuted();
-        return result;
-
+    public void execute(){
+        this.executed = player.getPlayerState().tryFight(player);
     }
+
     @Override
     public String undo() {
-        return "You can't really do that right now. You got a fight on hand.";
+        if(executed){
+            // TODO find a way to bring enemy back
+            return "The fight is ";
+        }
+        return "The fight never started.";
     }
 }

@@ -1,10 +1,12 @@
 package commands;
 
+import model.CommandExe;
 import model.items.Item;
 import model.Player;
-import model.playerstate.EncounterState;
-import model.playerstate.PlayerState;
 
+/*
+    Displays the player's inventory.
+ */
 public class InventoryCommand implements Command {
     private final Player player;
     private boolean executed = false;
@@ -13,8 +15,8 @@ public class InventoryCommand implements Command {
         this.player = player;
     }
 
-    // return the player's inventory one item per line
-    public String execute() {
+    // prints the player's inventory one item per line
+    public void execute() {
         if( !player.getInventory().isEmpty() ) {
             String itemString = "";
             for ( Item item : player.getInventory() ) {
@@ -22,17 +24,16 @@ public class InventoryCommand implements Command {
                 itemString += ( item.getName() + "\n" );
             }
             this.executed = true;
-
-            return itemString;
+            player.getModel().getView().printMessage(itemString);
         }
 
-        return "You don't have any items.";
+        if (!this.executed) player.getModel().getView().printMessage("You don't have any items.");
 
     }
 
     public String undo(){
         // just displays room info again
-        return "You can't really undo that";
+        return "Sorry, can't delete what's already in the console.";
     }
 
 }

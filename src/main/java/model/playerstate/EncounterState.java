@@ -3,37 +3,46 @@ package model.playerstate;
 import model.CommandExe;
 import model.Player;
 
+/*
+    EncounterState reflects the player being in an active fight
+    with an enemy.
+ */
 public class EncounterState extends PlayerState{
 
-
     @Override
-    public String tryFight(Player player, CommandExe exec) {
-        return "You're already in a fight. One at a time.";
+    public boolean tryFight(Player player) {
+        player.getModel().getView().printMessage("You're already in a fight. One at a time.");
+        return false;
     }
 
     @Override
-    public String tryMove(Player player,  String dir, CommandExe exec) {
-        return "You try escaping the area, but you trip and fall.";
+    public boolean tryMove(Player player,  String dir) {
+        player.getModel().getView().printMessage("You try escaping the area, but you trip and fall.");
+        return false;
     }
 
     @Override
-    public String tryTake(Player player, String input, CommandExe exec) {
-        return "If you try looting the area now, you'll get killed.";
+    public boolean tryTake(Player player, String input) {
+        player.getModel().getView().printMessage("If you try looting the area now, you'll get killed.");
+        return false;
     }
 
     @Override
-    public String tryBuy(Player player, CommandExe exec) {
-        return "There's nothing to buy here.";
+    public boolean tryBuy(Player player) {
+        player.getModel().getView().printMessage("There's nothing to buy here.");
+        return false;
     }
 
     @Override
-    public String tryEquip(Player player, CommandExe exec) {
-        return "It's faster to switch to your secondary weapon than to reload," + "\n" +
-                "but you don't have a secondary weapon.";
+    public boolean tryEquip(Player player) {
+        player.getModel().getView().printMessage("It's faster to switch to your secondary weapon than to reload," + "\n" +
+                "but you don't have a secondary weapon.");
+        return false;
     }
 
     @Override
-    public String trySalvage(Player player, CommandExe exec) {
-        return "Right now?";
+    public boolean trySalvage(Player player) {
+        player.getModel().getView().printMessage("Right now?");
+        return false;
     }
 }
