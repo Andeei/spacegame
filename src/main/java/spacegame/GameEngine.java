@@ -1,11 +1,14 @@
 package spacegame;
 import controller.Command;
 import controller.GameController;
+import enemy.ChaseEnemy;
+import enemy.PatrolEnemy;
 import model.*;
 import view.GameView;
 
 import java.io.IOException;
 import java.util.Set;
+import java.util.List;
 
 public enum GameEngine {
 
@@ -30,6 +33,9 @@ public enum GameEngine {
         model.loadFromJSON();
         player.setCurrentRoom( "start" );
 
+        // add enemies
+        player.addEnemyObserver(new ChaseEnemy("Alien Guard", "corridor"));
+        player.addEnemyObserver(new PatrolEnemy("Security Drone", List.of("hall", "treasure")));
 
         // int turns = 0;
 
