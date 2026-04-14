@@ -19,6 +19,11 @@ public class GameView {
         };
     }
 
+    public String colorItemDescription(String itemName, String itemDescription) {
+        String coloredItem = colorItem(itemName);
+        return itemDescription.replace(itemName, coloredItem);
+    }
+
     // Game welcome message
     public void showWelcome() {
         System.out.println("Welcome to game!!");
@@ -31,8 +36,8 @@ public class GameView {
         System.out.println("  go/move/walk <direction>        - move in a direction");
         System.out.println("  get/take/grab <item>            - pick up an item");
         System.out.println("  look (l)                        - look around");
-        System.out.println("  undo (u)                        - undo last move (max 3)");
-        System.out.println("  help (h)                        - show this help");
+        System.out.println("  undo ('undo' or 'u')                        - undo last move (max 3)");
+        System.out.println("  help ('help' or 'h')                        - show this help");
         System.out.println("  quit/exit (q)                   - quit the game");
         System.out.println("-".repeat(50));
     }

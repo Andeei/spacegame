@@ -73,8 +73,6 @@ public class Room {
         for ( Item item : roomItems ) {
             if( item.getItemName().equals( itemName ) ) {
                 return item;
-            } else {
-                return null;
             }
         }
         return null;
@@ -83,7 +81,9 @@ public class Room {
 
     public boolean hasItem( String itemName ) {
         for ( Item item : roomItems ) {
-            return item.getItemName().equals( itemName );
+            if (item.getItemName().equals( itemName )) {
+                return true;
+            }
         }
         return false;
     }

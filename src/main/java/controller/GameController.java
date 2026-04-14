@@ -21,12 +21,20 @@ public class GameController {
     }
 
     public Command parseInput( String input ) {
-
         return chain.parse( input );
     }
 
     public String invokeCommand( Command cmd ) {
-        return cmd.execute();
+        return invoker.invokeCommand(cmd);
+//        return cmd.execute();
+    }
+
+    public String undoLastCommand() {
+        return invoker.undoLastCommand();
+    }
+
+    public String redoLastCommand() {
+        return invoker.redoLastCommand();
     }
 
 

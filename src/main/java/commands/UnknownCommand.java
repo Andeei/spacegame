@@ -3,6 +3,7 @@ package commands;
 import controller.Command;
 import view.GameView;
 
+// For printing "I don't know what that means" if the user types a command that doesn't exist
 public class UnknownCommand extends Command {
 
     private final GameView view;

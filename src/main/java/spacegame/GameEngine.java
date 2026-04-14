@@ -35,7 +35,7 @@ public enum GameEngine {
         player.setCurrentRoom( "start" );
 
         // add enemies
-        player.addEnemyObserver(new ChaseEnemy("Alien Guard", "corridor"));
+        player.addEnemyObserver(new ChaseEnemy("Alien Guard", "start"));
         player.addEnemyObserver(new PatrolEnemy("Security Drone", List.of("hall", "treasure")));
 
         // int turns = 0;
@@ -48,6 +48,16 @@ public enum GameEngine {
         do {
             view.showPrompt();
             input1 = controller.getInput();
+
+            // undo & redo commands
+            if (input1.equals("undo") || input1.equals("u")) {
+                view.printMessage(controller.undoLastCommand());
+                continue;
+            }
+            if (input1.equals("redo") || input1.equals("r")) {
+                view.printMessage(controller.redoLastCommand());
+                continue;
+            }
 
             if (input1.equals("help") || input1.equals("h")) {
                 new HelpCommand(view).execute();
@@ -73,12 +83,32 @@ public enum GameEngine {
 
             // describe items in room
             for ( Item item : currentRoom.getRoomItems() ) {
-                System.out.println( item.getItemDescription() );
+                System.out.println( view.colorItemDescription(
+                        item.getItemName(),
+                        item.getItemDescription()
+                ));
             }
 
             view.showPrompt();
             // get input:
             String input = controller.getInput();
+
+            // undo command
+            if (input.equals("undo") || input.equals("u")) {
+                view.printMessage(controller.undoLastCommand());
+                continue;
+            }
+            // redo command
+            if (input.equals("redo") || input.equals("r")) {
+                view.printMessage(controller.redoLastCommand());
+                continue;
+            }
+
+            // help
+            if (input.equals("help") || input.equals("h")) {
+                new HelpCommand(view).execute();
+                continue;
+            }
 
             // execute command & show output
             Command cmd = controller.parseInput( input );
