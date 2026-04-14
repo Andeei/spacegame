@@ -19,6 +19,9 @@ public class Enemy implements Serializable  {
     @JsonProperty("defense")
     private int defense;
 
+    @JsonProperty("dropCount")
+    private int dropCount;
+
     public Enemy() {}
 
     public Enemy(String name, String description, int health, int attack, int defense){
@@ -52,6 +55,8 @@ public class Enemy implements Serializable  {
     public boolean isAlive() {
         return health > 0;
     }
+
+    public int getDropCount() {return dropCount;}
 
     // TODO:Defense and elemental damage needs to be implemented.
     public int takeDamage(int amount){

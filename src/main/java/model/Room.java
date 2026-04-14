@@ -20,6 +20,8 @@ public class Room implements Serializable {
     private Map<String, Exit> roomExits = new HashMap<>();
     @JsonProperty("roomEnemies")
     private List<Enemy> roomEnemies = new ArrayList<>();
+    @JsonProperty("terminalRecipes")
+    private List<TerminalRecipe> terminalRecipes = new ArrayList<>();
 
     /**************************************************
      *  [Room]
@@ -66,12 +68,18 @@ public class Room implements Serializable {
         return roomEnemies;
     }
 
+    public List<TerminalRecipe> getTerminalRecipes(){return terminalRecipes;}
+
     public void setRoomEnemies(List<Enemy> roomEnemies){
         this.roomEnemies = roomEnemies;
     }
 
     public boolean removeEnemy(Enemy enemy) {
         return roomEnemies != null && roomEnemies.remove(enemy);
+    }
+
+    public boolean hasTerminal() {
+        return terminalRecipes != null && !terminalRecipes.isEmpty();
     }
 
 

@@ -2,6 +2,9 @@ package model.playerstate;
 
 import model.CommandExe;
 import model.Player;
+import model.Room;
+import model.TerminalRecipe;
+import model.items.Item;
 
 /*
     Shopping state is when the player is in a
@@ -27,7 +30,31 @@ public class ShoppingState extends PlayerState{
 
     // TODO
     @Override
-    public boolean tryBuy(Player player) {
+    public boolean tryBuy(Player player, String target) {
+        Room room = player.getCurrentRoom();
+        if(room == null || room.getTerminalRecipes() == null || room.getTerminalRecipes().isEmpty()){
+            player.getModel().getView().printMessage("There are no recipes to buy.");
+            return false;
+        }
+        for(TerminalRecipe recipe : room.getTerminalRecipes()){
+            Item item = recipe.getItem();
+
+            if(item != null && item.getName() != null && item.getName().equalsIgnoreCase(target)) {
+                int cost = recipe.getCost();
+                int available = player.countPlastasteel();
+
+                if(available < cost){
+                    player.getModel().getView().printMessage("You need " + cost + " plastasteel to make "
+                            + item.getName() + "\n You have " + available + " plastasteel.");
+                    return false;
+                }
+                player.consumePlastasteel(cost);
+                player.getInventory().add(item);
+                player.getModel().getView().printMessage("You have crafted " + item.getName() + " for " + cost + " plastasteel.");
+                return true;
+            }
+        }
+        player.getModel().getView().printMessage("For whatever reason, that item is not available.");
         return false;
     }
 
@@ -40,4 +67,24 @@ public class ShoppingState extends PlayerState{
     public boolean trySalvage(Player player) {
         return false;
     }
+
+    @Override
+    public boolean tryUse(Player player, String target) {
+        // Power off command
+        if(target.equalsIgnoreCase("power")){
+            player.getModel().getView().printMessage("The terminal powers off and hums a soft 'meow'.");
+            player.setPlayerState(new ExploringState());
+            return true;
+        }
+        // Connect to terminal command
+        if (target.equalsIgnoreCase("terminal")){
+            player.getModel().getView().printMessage("Connecting to terminal....[Access Granted].");
+            return true;
+        }
+        // All else Invalid command
+        player.getModel().getView().printMessage("Invalid terminal command.");
+        return false;
+    }
+
+
 }

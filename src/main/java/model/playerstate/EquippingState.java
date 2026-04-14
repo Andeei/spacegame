@@ -25,7 +25,7 @@ public class EquippingState extends PlayerState{
     }
 
     @Override
-    public boolean tryBuy(Player player) {
+    public boolean tryBuy(Player player, String target) {
         return false;
     }
 
@@ -40,4 +40,7 @@ public class EquippingState extends PlayerState{
     public boolean trySalvage(Player player) {
         return false;
     }
+
+    @Override
+    public boolean tryUse(Player player, String input) {return false;}
 }

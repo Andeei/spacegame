@@ -82,7 +82,7 @@ public class ExploringState extends PlayerState{
     }
 
     @Override
-    public boolean tryBuy(Player player) {
+    public boolean tryBuy(Player player, String target) {
         player.getModel().getView().printMessage("You are not in a weapons terminal.");
         return false;
     }
@@ -99,4 +99,22 @@ public class ExploringState extends PlayerState{
         return false;
     }
 
+    // Part of terminal functionality.
+    @Override
+    public boolean tryUse(Player player, String target) {
+        if (target.equalsIgnoreCase("terminal")) {
+            if (player.getCurrentRoom().hasTerminal()) {
+                player.setPlayerState(new ShoppingState());
+                player.getModel().getView().printMessage("Connecting to terminal....[Access Granted].");
+                player.getModel().getView().printMessage("Type 'use switch' to power the terminal off.");
+                return true;
+            } else {
+                player.getModel().getView().printMessage("You can't do that here. There is no terminal access.");
+                return false;
+            }
+        }
+        // Handle other use items like vials.
+        player.getModel().getView().printMessage("You can't use " + target + " right now.");
+        return false;
+    }
 }

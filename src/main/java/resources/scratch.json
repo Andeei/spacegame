@@ -2,7 +2,31 @@
   "rooms": [
     {
       "roomName": "start",
-      "roomDescription": "You are in a dark room.",
+      "roomDescription": "You are in a dark room with a glowing [terminal] in a corner.",
+      "terminalRecipes": [
+        {
+          "cost": 2,
+          "item": {
+            "type": "weapon",
+            "name": "plasma-cutter",
+            "weight": 3.0,
+            "description": "A plasma sword used for cutting.",
+            "heldDescription": "The sword hums and is warm to use",
+            "baseDamage" :  12
+          }
+        },
+        {
+          "cost": 1,
+          "item": {
+            "type": "consumable",
+            "name": "nano-vial",
+            "weight": 0.5,
+            "description": "A health vial filled with medical nanobots.",
+            "heldDescription": "Disposable vial heals 10 hp.",
+            "healingAmount": 10
+          }
+        }
+      ],
       "roomItems": [
         {
           "type": "misc",
@@ -44,7 +68,8 @@
           "description": "A nasty goblin blocks your path.",
           "health": 8,
           "attack": 3,
-          "defense": 1
+          "defense": 1,
+          "dropCount": 3
         }
       ],
       "roomExits": {

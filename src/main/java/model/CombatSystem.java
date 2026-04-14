@@ -19,6 +19,20 @@ public class CombatSystem {
 
             if(!enemy.isAlive()) {
                 out.append(enemy.getName()).append(" is defeated!");
+
+                // Add Plastasteel drops
+                int drops = enemy.getDropCount();
+                if (drops > 0) {
+                    for (int i = 0; i < drops; i++){
+                        model.items.MiscItem plastasteel = new model.items.MiscItem();
+                        plastasteel.setName("plastasteel");
+                        plastasteel.setDescription("A chunk of plastasteel");
+                        plastasteel.setHeldDescription("Highly durable space material.");
+                        plastasteel.setWeight(0.1f);
+                        player.getCurrentRoom().getRoomItems().add(plastasteel);
+                    }
+                    out.append("\n").append(drops).append(" plastasteel dropped!");
+                }
                 break;
             }
 

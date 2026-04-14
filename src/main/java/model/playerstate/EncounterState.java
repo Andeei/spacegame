@@ -28,7 +28,7 @@ public class EncounterState extends PlayerState{
     }
 
     @Override
-    public boolean tryBuy(Player player) {
+    public boolean tryBuy(Player player, String target) {
         player.getModel().getView().printMessage("There's nothing to buy here.");
         return false;
     }
@@ -43,6 +43,12 @@ public class EncounterState extends PlayerState{
     @Override
     public boolean trySalvage(Player player) {
         player.getModel().getView().printMessage("Right now?");
+        return false;
+    }
+
+    @Override
+    public boolean tryUse(Player player, String target) {
+        player.getModel().getView().printMessage("You don't really have the time for the " + target + " you'll need to finish the fight.");
         return false;
     }
 }

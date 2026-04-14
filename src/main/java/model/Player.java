@@ -76,8 +76,33 @@ public class Player extends GameModel implements Serializable {
         return dealt;
     }
 
+
     private final Set<Item> inventory = new HashSet<>();
     private final String saveFilePath = "src/main/java/resources/";
+
+    // Counts total number of plastasteel items in inventory.
+    public int countPlastasteel() {
+        int count = 0;
+        for (Item item : inventory) {
+            if (item.getName().equalsIgnoreCase("plastasteel")) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    // Removes plastasteel items from inventory. When using Terminals.
+    public void consumePlastasteel(int amount) {
+        int consumed = 0;
+        java.util.Iterator<Item> it = inventory.iterator();
+        while (it.hasNext() && consumed < amount){
+            Item item = it.next();
+            if (item.getName().equalsIgnoreCase("plastasteel")) {
+                it.remove();
+                consumed++;
+            }
+        }
+    }
 
     public Player( GameModel model) {
         this.model = model;
@@ -174,6 +199,11 @@ public class Player extends GameModel implements Serializable {
             }
         }
         return null;
+    }
+    // Increase player's health by a certain amount.
+    public void heal(int amount){
+        this.health = Math.min(20, this.health + amount);
+        this.model.getView().printMessage("You are healed for " + amount + " HP. " + " Current health: " + this.health);
     }
 
     // input: a direction, output: room that is that direction from the player's room
