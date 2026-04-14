@@ -2,17 +2,18 @@ package handlers;
 
 import controller.Command;
 import model.Player;
+import view.GameView;
 
 public class HandlerChain {
 
     private final CommandHandler chainHead;
 
-    public HandlerChain( Player player ) {
+    public HandlerChain( Player player, GameView view ) {
 
         CommandHandler move = new MoveHandler( player );
         CommandHandler take = new TakeHandler( player );
         CommandHandler inv = new InventoryHandler( player );
-        CommandHandler unknown = new UnknownHandler();
+        CommandHandler unknown = new UnknownHandler(view);
 
 
         move.setNext( take );

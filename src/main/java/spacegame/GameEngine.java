@@ -25,7 +25,7 @@ public enum GameEngine {
         this.view = new GameView();
         this.model = new GameModel( view );
         this.player = new Player( model );
-        this.controller = new GameController( player );
+        this.controller = new GameController( player, view );
     }
 
     public void run() throws IOException {

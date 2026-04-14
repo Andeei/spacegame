@@ -2,6 +2,7 @@ package controller;
 
 import handlers.HandlerChain;
 import model.Player;
+import view.GameView;
 
 import java.util.Scanner;
 
@@ -10,8 +11,8 @@ public class GameController {
     private final CommandInvoker invoker = new CommandInvoker();
 
 
-    public GameController( Player player ) {
-        chain = new HandlerChain( player );
+    public GameController( Player player, GameView view ) {
+        chain = new HandlerChain( player, view );
     }
 
     public String getInput() {

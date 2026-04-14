@@ -11,9 +11,7 @@ public abstract class CommandHandler {
         this.next = next;
     }
 
-    public Command tryParse( String input ) {
-        return null;
-    }
+    public Command tryParse( String input ) {return null;}
 
     public String[] splitInput( String input ) {
         return input.split( "\\s+" );
