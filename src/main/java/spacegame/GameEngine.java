@@ -1,4 +1,5 @@
 package spacegame;
+import commands.HelpCommand;
 import controller.Command;
 import controller.GameController;
 import enemy.ChaseEnemy;
@@ -38,6 +39,23 @@ public enum GameEngine {
         player.addEnemyObserver(new PatrolEnemy("Security Drone", List.of("hall", "treasure")));
 
         // int turns = 0;
+
+        // display help menu at start
+        view.showWelcome();
+        view.showMessage("Would you like instructions? (Please type 'help' or 'h' now or anytime during the game) or type 'start' to begin");
+
+        String input1;
+        do {
+            view.showPrompt();
+            input1 = controller.getInput();
+
+            if (input1.equals("help") || input1.equals("h")) {
+                new HelpCommand(view).execute();
+            }
+            else if (!input1.equals("start")) {
+                view.showMessage("Please type 'help', 'h', or 'start' to begin the game");
+            }
+        } while (!input1.equals("start"));
 
         while( !model.isGameOver() ) {
 

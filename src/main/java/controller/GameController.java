@@ -20,6 +20,7 @@ public class GameController {
     }
 
     public Command parseInput( String input ) {
+
         return chain.parse( input );
     }
 

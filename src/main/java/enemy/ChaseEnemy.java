@@ -1,5 +1,6 @@
 package enemy;
 
+// Observer for enemies that will chase the player
 public record ChaseEnemy(String name, String roomId) implements EnemyObserver
 {
     @Override
