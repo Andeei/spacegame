@@ -15,9 +15,10 @@ public class TakeHandler extends CommandHandler {
     public Command tryParse( String input ) {
         String[] s = splitInput( input );
 
-        // check if first word is take word & 2 words typed
-        if( s.length == 2 && isTakePrefix( s[0] ) ) {
-            return new TakeCommand( s[1], player );
+        // check if first word is take word and an item was typed
+        if( s.length >= 2 && isTakePrefix( s[0] ) ) {
+            String target = input.substring(s[0].length()).trim();
+            return new TakeCommand( target, player );
         } else {
             return passToNext( input );
         }

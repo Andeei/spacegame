@@ -17,6 +17,7 @@ import model.playerstate.*;
 
 import java.io.*;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.Set;
 
 @JsonIgnoreProperties({"gameOver", "rooms"})
@@ -163,16 +164,25 @@ public class Player extends GameModel implements Serializable {
 
     // put item in inventory, remove item from room
     public boolean takeItem( String itemInput ) {
-        for ( Item item : currentRoom.getRoomItems() ) {
-            if( item.getName().equals( itemInput ) ) {
-                // room has item
+        return takeItems(itemInput) > 0;
+    }
+
+    public int takeItems( String itemInput ) {
+        if (currentRoom == null || itemInput == null) {
+            return 0;
+        }
+
+        int takenCount = 0;
+        Iterator<Item> roomItems = currentRoom.getRoomItems().iterator();
+        while (roomItems.hasNext()) {
+            Item item = roomItems.next();
+            if( item.getName().equalsIgnoreCase( itemInput.trim() ) ) {
                 inventory.add( item );
-                // remove from room
-                currentRoom.getRoomItems().remove( item );
-                return true;
+                roomItems.remove();
+                takenCount++;
             }
         }
-        return false;
+        return takenCount;
     }
 
     // used to undo takeItem and to remove item from inventory when used

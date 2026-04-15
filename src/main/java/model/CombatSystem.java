@@ -1,5 +1,7 @@
 package model;
 
+import model.enemy.Enemy;
+
 public class CombatSystem {
     public static String fight(Player player, Enemy enemy) {
         if (player == null || enemy == null){

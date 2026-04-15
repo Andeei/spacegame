@@ -1,6 +1,7 @@
 package model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import model.enemy.Enemy;
 import model.items.Item;
 
 import java.io.Serializable;
@@ -42,6 +43,7 @@ public class Room implements Serializable {
 
     public void setRoomName( String roomName ) {
         this.roomName = roomName;
+        assignRoomIdToEnemies();
     }
 
     public String getRoomDescription() {
@@ -72,10 +74,27 @@ public class Room implements Serializable {
 
     public void setRoomEnemies(List<Enemy> roomEnemies){
         this.roomEnemies = roomEnemies;
+        assignRoomIdToEnemies();
     }
 
     public boolean removeEnemy(Enemy enemy) {
         return roomEnemies != null && roomEnemies.remove(enemy);
+    }
+
+    public void notifyEnemiesPlayerMoved() {
+        if (roomEnemies == null) return;
+        for (Enemy enemy : roomEnemies) {
+            enemy.onPlayerMoved(roomName);
+        }
+    }
+
+    private void assignRoomIdToEnemies() {
+        if (roomName == null || roomEnemies == null) return;
+        for (Enemy enemy : roomEnemies) {
+            if (enemy.getRoomId() == null) {
+                enemy.setRoomId(roomName);
+            }
+        }
     }
 
     public boolean hasTerminal() {

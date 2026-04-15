@@ -1,8 +1,8 @@
-package enemy;
+package model.enemy;
 
 import java.util.List;
 
-// Observer for enemies that patrols the rooms
+// Observer for enemies that patrol rooms.
 public class PatrolEnemy implements EnemyObserver
 {
     private final String name;
@@ -19,7 +19,7 @@ public class PatrolEnemy implements EnemyObserver
     {
         if (patrolRooms.contains(newRoomId))
         {
-            System.out.println("\n👁 " + name + " is patrolling nearby...");
+            System.out.println("\n" + name + " is patrolling nearby...");
         }
     }
 }

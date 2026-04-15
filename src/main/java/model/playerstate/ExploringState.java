@@ -1,5 +1,6 @@
 package model.playerstate;
 
+import model.enemy.Enemy;
 import model.*;
 
 /*
@@ -57,6 +58,7 @@ public class ExploringState extends PlayerState{
         // check if valid direction
         if (room.getRoomExits().containsKey(dir)) {
             player.setCurrentRoom(room.getRoomExits().get(dir).getTarget());
+            player.getCurrentRoom().notifyEnemiesPlayerMoved();
             player.getModel().getView().printMessage("You moved " + dir + "." + "\n" +
                     "Current room: " + player.getCurrentRoom().getRoomName());
             return true;
@@ -71,9 +73,13 @@ public class ExploringState extends PlayerState{
     // String input - the item to try taking
     @Override
     public boolean tryTake(Player player, String input) {
-        // takeItem returns true if the item is in the room
-        if( player.takeItem( input ) ) {
-            player.getModel().getView().printMessage(input + " added to your inventory.");
+        int takenCount = player.takeItems(input);
+        if( takenCount > 0 ) {
+            if (takenCount == 1) {
+                player.getModel().getView().printMessage(input + " added to your inventory.");
+            } else {
+                player.getModel().getView().printMessage(takenCount + " " + input + " added to your inventory.");
+            }
             return true;
         } else {
             player.getModel().getView().printMessage("I don't see that here.");
