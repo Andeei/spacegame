@@ -12,6 +12,7 @@ public class GameView {
     private static final String GREEN = "\u001B[32m";
     private static final String RED = "\u001B[31m";
     private static final String BLUE = "\u001B[34m";
+    private static final String WHITE = "\u001B[37m";
     private static final String SPARKLE = "\u2726";
     private static final int SPARKLE_MESSAGE_WIDTH = 112;
 
@@ -42,10 +43,12 @@ public class GameView {
 
         return coloredDescription.toString();
     }
-
-    // Game welcome message
-    public void showWelcome() {
-        System.out.println("Welcome to game!!");
+    // Color for the terminal
+    public String colorRoomDescription(String roomDescription) {
+        if (roomDescription == null) {
+            return null;
+        }
+        return roomDescription.replace("[terminal]", "[" + WHITE + "terminal" + RESET + "]");
     }
 
     // Display instructions if the player types "help" || "h"
@@ -118,7 +121,7 @@ public class GameView {
 
 
     public void welcomeMessage( String desc, String items ) {
-        System.out.println( desc );
+        System.out.println( colorRoomDescription(desc) );
         System.out.println( items );
     }
 
