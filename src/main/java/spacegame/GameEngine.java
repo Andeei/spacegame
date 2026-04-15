@@ -2,6 +2,7 @@ package spacegame;
 
 import commands.Command;
 import commands.HelpCommand;
+import commands.LookCommand;
 import controller.GameController;
 import model.*;
 import model.items.Item;
@@ -74,6 +75,7 @@ public enum GameEngine {
             view.showPrompt();
             // get input:
             String input = controller.getInput();
+            boolean shouldRenderCurrentScreen = true;
 
             if (isHelpCommand(input)) {
                 new HelpCommand(view).execute();
@@ -87,13 +89,16 @@ public enum GameEngine {
 
                 // print result of command
                 controller.invokeCommand(cmd);
+                shouldRenderCurrentScreen = !(cmd instanceof LookCommand);
 
             }
             if (Set.of("exit", "quit", "esc").contains(input)) {
                 model.setQuitRequested(true);
             }
             // update current room
-            renderCurrentScreen();
+            if (shouldRenderCurrentScreen) {
+                renderCurrentScreen();
+            }
 
         }
     }

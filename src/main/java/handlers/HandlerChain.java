@@ -13,6 +13,7 @@ public class HandlerChain {
         CommandHandler move = new MoveHandler( player );
         CommandHandler take = new TakeHandler( player );
         CommandHandler inv = new InventoryHandler( player );
+        CommandHandler look = new LookHandler( player );
         CommandHandler save = new SaveHandler(player);
         CommandHandler fight = new FightHandler(player);
         CommandHandler use = new UseHandler(player);
@@ -23,7 +24,8 @@ public class HandlerChain {
         // link handlers in chain
         move.setNext( take );
         take.setNext( inv );
-        inv.setNext( save );
+        inv.setNext( look );
+        look.setNext( save );
         save.setNext( fight );
         fight.setNext( use );
         use.setNext( buy );
