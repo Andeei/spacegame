@@ -2,44 +2,153 @@ package model;
 /*
 
  */
-import enemy.EnemyObserver;
 
-import java.util.ArrayList;
-import java.util.List;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
+import commands.Command;
+import model.items.Item;
+import model.items.Weapon;
+import model.playerstate.*;
+
+import java.io.*;
 import java.util.HashSet;
 import java.util.Set;
 
+@JsonIgnoreProperties({"gameOver", "rooms"})
 /**
  *
  * @author Andrew Nguyen
  */
-public class Player extends GameModel {
-    private final GameModel model;
-    private Room currentRoom;
-    private final Set<Item> inventory = new HashSet<>();
-    private final List<EnemyObserver> enemyObservers = new ArrayList<>();
+public class Player extends GameModel implements Serializable {
+    private transient GameModel model;
+    private PlayerState state;
 
-    public Player( GameModel model ) {
+    @JsonIgnore
+    private Room currentRoom;
+
+    @JsonProperty("currentRoomName")
+    private String currentRoomName;
+
+    @JsonProperty("health")
+    private int health = 20;
+
+    @JsonProperty("baseAttack")
+    private int baseAttack = 5;
+
+    public int getHealth() {
+        return health;
+    }
+
+    public void setHealth(int health){
+        this.health = health;
+    }
+
+    public int getBaseAttack() {
+        return baseAttack;
+    }
+
+    public void setBaseAttack(int baseAttack){
+        this.baseAttack = baseAttack;
+    }
+
+    public int getAttackPower() {
+        int bestWeaponDamage = 0;
+        for(Item item : inventory) {
+            if (item instanceof Weapon weapon) {
+                bestWeaponDamage = Math.max(bestWeaponDamage, weapon.getBaseDamage());
+            }
+        }
+        return baseAttack + bestWeaponDamage;
+    }
+
+    public boolean isAlive() {
+        return health > 0;
+    }
+
+    public int takeDamage(int amount) {
+        int dealt = Math.max(0,amount);
+        this.health = Math.max(0, health - dealt);
+        return dealt;
+    }
+
+
+    private final Set<Item> inventory = new HashSet<>();
+    private final String saveFilePath = "src/main/java/resources/";
+
+    // Counts total number of plastasteel items in inventory.
+    public int countPlastasteel() {
+        int count = 0;
+        for (Item item : inventory) {
+            if (item.getName().equalsIgnoreCase("plastasteel")) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    // Removes plastasteel items from inventory. When using Terminals.
+    public void consumePlastasteel(int amount) {
+        int consumed = 0;
+        java.util.Iterator<Item> it = inventory.iterator();
+        while (it.hasNext() && consumed < amount){
+            Item item = it.next();
+            if (item.getName().equalsIgnoreCase("plastasteel")) {
+                it.remove();
+                consumed++;
+            }
+        }
+    }
+
+    public Player( GameModel model) {
+        this.model = model;
+        this.state = new ExploringState();
+    }
+
+    // default constructor for deserialization
+    public Player(){}
+
+    /** Only use for deserialized player objects
+     */
+    public void setModel(GameModel model){
         this.model = model;
     }
 
-    public void addEnemyObserver(EnemyObserver observer) {
-        enemyObservers.add(observer);
+    public GameModel getModel(){ return this.model; }
+
+    public void setPlayerState(PlayerState state){
+        this.state = state;
+    }
+
+    public PlayerState getPlayerState(){
+        return this.state;
     }
 
     public Room getCurrentRoom() {
         return currentRoom;
     }
 
+    public String getCurrentRoomName() {
+        if (currentRoomName != null) return currentRoomName;
+        return (currentRoom == null) ? null : currentRoom.getRoomName();
+    }
+
+    //setter to try to help out json deserializer
+    public void setCurrentRoomName(String currentRoomName) {
+        this.currentRoomName = currentRoomName;
+    }
+
+    @JsonIgnore
     public void setCurrentRoom( String r ) {
 
         this.currentRoom = model.getRoom( r );
         if( currentRoom != null ) {
+
             System.out.println( "Set room to: " + r );
-            // notify enemies that player moved
-            for (EnemyObserver observer : enemyObservers) {
-                observer.onPlayerMoved(r);
-            }
         } else {
             System.out.println( "Error setting room to: " + r );
             System.out.println( "You are in purgatory forever. gg." );
@@ -53,21 +162,111 @@ public class Player extends GameModel {
 
 
     // put item in inventory, remove item from room
-    public boolean takeItem( String item ) {
-        for ( Item jeff : currentRoom.getRoomItems() ) {
-            if( jeff.getItemName().equals( item ) ) {
+    public boolean takeItem( String itemInput ) {
+        for ( Item item : currentRoom.getRoomItems() ) {
+            if( item.getName().equals( itemInput ) ) {
                 // room has item
-                inventory.add( jeff );
+                inventory.add( item );
                 // remove from room
-                currentRoom.getRoomItems().remove( jeff );
+                currentRoom.getRoomItems().remove( item );
                 return true;
             }
         }
         return false;
     }
 
+    // used to undo takeItem and to remove item from inventory when used
+    public boolean removeItem(String item) {
+        Item itemToRemove = this.stringToItem(item);
+        if (this.hasItem(itemToRemove)) {
+            inventory.remove(itemToRemove);
+            currentRoom.getRoomItems().add(itemToRemove);
+            return true;
+        } else {
+            return false;
+        }
+    }
+
     public boolean hasItem( Item item ) {
         return inventory.contains( item );
     }
+
+    // get item from inventory based on string input
+    public Item stringToItem(String itemInput){
+        for (Item item : inventory){
+            if( item.getName().equals(itemInput) ) {
+                return item;
+            }
+        }
+        return null;
+    }
+    // Increase player's health by a certain amount.
+    public void heal(int amount){
+        this.health = Math.min(20, this.health + amount);
+        this.model.getView().printMessage("You are healed for " + amount + " HP. " + " Current health: " + this.health);
+    }
+
+    // input: a direction, output: room that is that direction from the player's room
+    public Room getRoomTo(String direction) {
+        return model.getRoom( currentRoom.getRoomExits().get(direction).getTarget() );
+    }
+
+    // same as getRoomTo but returns string instead of room
+    public String getRoomNameTo(String direction) {
+        return currentRoom.getRoomExits().get(direction).getTarget();
+    }
+
+    // Description of everything in current room
+    public String getCurrentDescription(){
+        return this.getCurrentRoom().getRoomDescription() + "\n" + this.getCurrentRoom().printItemDescriptions()
+                + "\n" + this.getCurrentRoom().printEnemyDescriptions();
+    }
+
+    public String serializeState(){
+        //TODO fix filename thing
+       // String filename = this.saveFilePath + "save.ser";
+        try {
+            this.currentRoomName = (currentRoom == null) ? this.currentRoomName : currentRoom.getRoomName();
+
+            ObjectMapper mapper = new ObjectMapper();
+            mapper.enable(SerializationFeature.INDENT_OUTPUT);
+
+            GameState state = new GameState(this, this.model.getRooms());
+
+            mapper.writeValue(new File(this.saveFilePath + "save.json"), state);
+            return "Game saved.";
+        } catch (IOException ex) {
+            return "Error saving game.";
+        }
+    }
+
+    public Player deserializeState(GameModel model) throws IOException {
+        ObjectMapper obj = new ObjectMapper();
+        File file = new File(this.saveFilePath + "save.json");
+
+        GameState state = obj.readValue(file, GameState.class);
+
+        // Re-attach the runtime model (rooms live here, not in the JSON)
+        model.setRooms(state.getRooms());
+
+        Player savedPlayer = state.getPlayer();
+        savedPlayer.setModel(model);
+
+        // Re-hydrate currentRoom from the saved room name
+        String roomName = savedPlayer.getCurrentRoomName();
+        if (roomName == null || roomName.isBlank()) {
+            roomName = "start";
+        }
+        savedPlayer.setCurrentRoom(roomName);
+
+        // If the room name doesn't exist in the model, fail fast with a clear error
+        if (savedPlayer.getCurrentRoom() == null) {
+            throw new IOException("Save file refers to unknown room '" + roomName + "'. "
+                    + "Check save.json currentRoomName and GameModel rooms.");
+        }
+
+        return savedPlayer;
+    }
+
 
 }

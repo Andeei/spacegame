@@ -2,21 +2,52 @@
   "rooms": [
     {
       "roomName": "start",
-      "roomDescription": "You are in a dark room.",
-      "roomItems": [
+      "roomDescription": "You are in a dark room with a glowing [terminal] in a corner.",
+      "terminalRecipes": [
         {
-          "itemName": "lamp",
-          "itemWeight": "2",
-          "itemDescription": "There is an old rusty lamp here."
+          "cost": 2,
+          "item": {
+            "type": "weapon",
+            "name": "plasma-cutter",
+            "weight": 3.0,
+            "description": "A plasma sword used for cutting.",
+            "heldDescription": "The sword hums and is warm to use",
+            "baseDamage" :  12
+          }
         },
         {
-          "itemName": "key",
-          "itemWeight": "1",
-          "itemDescription": "There is a shiny key on the ground here."
+          "cost": 1,
+          "item": {
+            "type": "consumable",
+            "name": "nano-vial",
+            "weight": 0.5,
+            "description": "A health vial filled with medical nanobots.",
+            "heldDescription": "Disposable vial heals 10 hp.",
+            "healingAmount": 10
+          }
+        }
+      ],
+      "roomItems": [
+        {
+          "type": "misc",
+          "name": "lamp",
+          "weight": 2.0,
+          "description": "There is an old rusty lamp here.",
+          "heldDescription": "It sounds like there is some oil left"
+        },
+        {
+          "type": "key",
+          "name": "key",
+          "weight": 1.0,
+          "description": "There is a shiny key on the ground here.",
+          "heldDescription": "A small gold key",
+          "keyId": "treasureKey"
         }
       ],
       "roomExits": {
-        "north": "hall"
+        "north": {
+          "target": "hall"
+        }
       }
     },
     {
@@ -24,14 +55,32 @@
       "roomDescription": "You are in a dark hallway with flickering torches.",
       "roomItems": [
         {
-          "itemName": "sword",
-          "itemWeight": "4",
-          "itemDescription": "A dull sword is nearby."
+          "type": "weapon",
+          "name": "sword",
+          "weight": 4.0,
+          "description": "A dull sword is nearby.",
+          "heldDescription": "Not that sharp"
+        }
+      ],
+      "roomEnemies": [
+        {
+          "name": "goblin",
+          "description": "A nasty goblin blocks your path.",
+          "health": 8,
+          "attack": 3,
+          "defense": 1,
+          "dropCount": 3
         }
       ],
       "roomExits": {
-        "south": "start",
-        "east": "treasure"
+        "south": {
+          "target": "start"
+        },
+        "east": {
+          "target": "treasure",
+          "locked": true,
+          "exitKeyId": "treasureKey"
+        }
       }
     },
     {
@@ -40,7 +89,11 @@
       "roomItems": [
       ],
       "roomExits": {
-        "west": "hall"
+        "west": {
+          "target": "hall",
+          "locked": true,
+          "exitKeyId": "treasureKey"
+        }
       }
     }
   ]

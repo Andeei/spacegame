@@ -1,20 +1,19 @@
 package handlers;
 
 import commands.UnknownCommand;
-import controller.Command;
-import view.GameView;
+import commands.Command;
+import model.Player;
 
 public class UnknownHandler extends CommandHandler {
+    private final Player player;
 
-    private final GameView view;
-
-    public UnknownHandler( GameView view ) {
-        this.view = view;
+    public UnknownHandler( Player player ) {
+        this.player = player;
     }
 
     @Override
     public Command tryParse( String input ) {
-        return new UnknownCommand(view, input);
+        return new UnknownCommand(player);
     }
 
 }

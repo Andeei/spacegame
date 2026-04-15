@@ -1,18 +1,22 @@
 package controller;
 
+import commands.Command;
+import commands.CommandInvoker;
 import handlers.HandlerChain;
 import model.Player;
-import view.GameView;
 
 import java.util.Scanner;
 
 public class GameController {
-    private final HandlerChain chain;
+    private HandlerChain chain;
     private final CommandInvoker invoker = new CommandInvoker();
 
 
-    public GameController( Player player, GameView view ) {
-        chain = new HandlerChain( player, view );
+    public GameController( Player player ) {
+        chain = new HandlerChain( player );
+    }
+    public void setPlayer(Player player) {
+        this.chain = new HandlerChain(player);
     }
 
     public String getInput() {
@@ -24,18 +28,9 @@ public class GameController {
         return chain.parse( input );
     }
 
-    public String invokeCommand( Command cmd ) {
-        return invoker.invokeCommand(cmd);
-//        return cmd.execute();
+    public void invokeCommand( Command cmd ) {
+        invoker.invoke(cmd);
     }
 
-    public String undoLastCommand() {
-        return invoker.undoLastCommand();
-    }
-
-    public String redoLastCommand() {
-        return invoker.redoLastCommand();
-    }
-
-
+    public String undo() { return this.invoker.undo(); }
 }

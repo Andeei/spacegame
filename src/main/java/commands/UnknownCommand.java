@@ -1,30 +1,21 @@
 package commands;
 
-import controller.Command;
-import view.GameView;
+import model.Player;
 
-// For printing "I don't know what that means" if the user types a command that doesn't exist
-public class UnknownCommand extends Command {
+/*
+    Captures invalid inputs.
+ */
+public class UnknownCommand implements Command {
+    private final Player player;
 
-    private final GameView view;
-    private final String input;
-
-    public UnknownCommand(GameView view, String input) {
-
-        this.view = view;
-        this.input = input;
+    public UnknownCommand(Player player ) {
+        this.player = player;
     }
 
-    @Override
-    public String execute() {
-
-        view.showMessage("I don't know what that means: " + input + "\nType 'help' or 'h' for a list of commands.");
-        return "";
+    public void execute() {
+        player.getModel().getView().printMessage("I don't know what that means.");
     }
 
-//    @Override
-//    public void undo() {
-//        System.out.println("You cannot undo command.");
-//    }
+    public String undo() { return "Removed UnknownCommand from stack.";}
 
 }

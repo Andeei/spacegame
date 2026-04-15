@@ -1,6 +1,6 @@
 package handlers;
 
-import controller.Command;
+import commands.Command;
 
 public abstract class CommandHandler {
 

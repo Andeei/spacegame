@@ -1,7 +1,7 @@
 package handlers;
 
 import commands.TakeCommand;
-import controller.Command;
+import commands.Command;
 import model.Player;
 
 public class TakeHandler extends CommandHandler {

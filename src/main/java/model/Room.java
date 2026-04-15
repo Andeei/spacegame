@@ -1,13 +1,15 @@
 package model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import model.items.Item;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.HashMap;
 import java.util.Map;
 
-public class Room {
+public class Room implements Serializable {
     @JsonProperty( "roomName" )
     private String roomName;
     @JsonProperty( "roomDescription" )
@@ -15,20 +17,23 @@ public class Room {
     @JsonProperty( "roomItems" )
     private List<Item> roomItems = new ArrayList<>();
     @JsonProperty( "roomExits" )
-    private Map<String, String> roomExits = new HashMap<>();
+    private Map<String, Exit> roomExits = new HashMap<>();
+    @JsonProperty("roomEnemies")
+    private List<Enemy> roomEnemies = new ArrayList<>();
+    @JsonProperty("terminalRecipes")
+    private List<TerminalRecipe> terminalRecipes = new ArrayList<>();
 
     /**************************************************
      *  [Room]
      *  |----[roomName] string
      *  |----[roomDescription] string
      *  |----[roomItems] List<Item>
-     *  |----[roomExits] List<String,String>
+     *  |----[roomExits] Map<String,Exit> (
+     *       |----[target] string (room name)
+     *       |----[
+     *       |----[
      */
     public Room() {
-        this.roomName = roomName;
-        this.roomDescription = roomDescription;
-        this.roomItems = roomItems;
-        this.roomExits = roomExits;
     }
 
     public String getRoomName() {
@@ -55,38 +60,98 @@ public class Room {
         this.roomItems = roomItems;
     }
 
-    public Map<String, String> getRoomExits() {
+    public Map<String, Exit> getRoomExits() {
         return roomExits;
     }
+
+    public List<Enemy> getRoomEnemies(){
+        return roomEnemies;
+    }
+
+    public List<TerminalRecipe> getTerminalRecipes(){return terminalRecipes;}
+
+    public void setRoomEnemies(List<Enemy> roomEnemies){
+        this.roomEnemies = roomEnemies;
+    }
+
+    public boolean removeEnemy(Enemy enemy) {
+        return roomEnemies != null && roomEnemies.remove(enemy);
+    }
+
+    public boolean hasTerminal() {
+        return terminalRecipes != null && !terminalRecipes.isEmpty();
+    }
+
 
     public String printRoomInfo() {
         return ( "\nroomName=" + roomName +
                 "\nroomDescription=" + roomDescription +
                 "\nroomItems=" + roomItems +
+                "\nroomEnemies=" + roomEnemies +
                 "\n" + "-".repeat( 50 ) +
                 "\nroomExits=" + roomExits ) +
                 "\n" + "-".repeat( 50 );
     }
 
+    public String printEnemyDescriptions() {
+        if (roomEnemies == null || roomEnemies.isEmpty()){
+            return "No enemies in this room.";
+        }
+        String out = "";
+        for(Enemy enemy : roomEnemies){
+            out += enemy.getDescription() + "\n";
+        }
+        return out;
+    }
+
+    public boolean hasAliveEnemies() {
+        if (roomEnemies == null) return false;
+        for (Enemy enemy : roomEnemies) {
+            if (enemy.isAlive()) return true;
+        }
+        return false;
+    }
+
+    public Enemy getFirstAliveEnemy() {
+        if (roomEnemies == null) return null;
+        for (Enemy enemy : roomEnemies) {
+            if (enemy.isAlive()) return enemy;
+        }
+        return null;
+    }
+
+
+
 
     public Item getItem( String itemName ) {
         for ( Item item : roomItems ) {
-            if( item.getItemName().equals( itemName ) ) {
+            if( item.getName().equals( itemName ) ) {
                 return item;
+            } else {
+                return null;
             }
         }
         return null;
     }
 
 
+    public String printItemDescriptions() {
+        String out = "";
+        for ( Item item : roomItems ) {
+            out += item.getDescription() + "\n";
+        }
+        return out;
+    }
+
+
     public boolean hasItem( String itemName ) {
         for ( Item item : roomItems ) {
-            if (item.getItemName().equals( itemName )) {
-                return true;
-            }
+            return item.getName().equals( itemName );
         }
         return false;
     }
+
+
 
 
 }

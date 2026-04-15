@@ -1,55 +1,36 @@
 package commands;
 
-import controller.Command;
-import model.Item;
+import model.CommandExe;
 import model.Player;
-import model.Room;
 
-public class TakeCommand extends Command {
+/*
+    Attempt to take an item that the player sees.
+ */
+public class TakeCommand implements Command {
     private final Player player;
     private final String input;
-
-    private Item takenItem;
-    private Room originalRoom;
+    private boolean executed = false;
 
     public TakeCommand( String input, Player player ) {
         this.input = input;
         this.player = player;
     }
 
-    @Override
-    public String execute() {
-
-        Room currentRoom = player.getCurrentRoom();
-
-        if (currentRoom == null) {
-            return "How did you get here?";
-        }
-
-        Item item = currentRoom.getItem( input );
-
-        if (item != null) {
-            originalRoom = currentRoom;
-            takenItem = item;
-            player.getInventory().add( item );
-            currentRoom.getRoomItems().remove( item );
-            return "Ok.";
-        } else {
-            return "I don't see that here.";
-        }
+    // attempt to take an item from the room
+    public void execute() {
+        this.executed = player.getPlayerState().tryTake(player, input);
     }
 
-    @Override
-    public void undo() {
-        if (takenItem != null && originalRoom != null) {
-            player.getInventory().remove(takenItem);
-            originalRoom.getRoomItems().add(takenItem);
-        }
-    }
+    public String undo(){
+        if (executed) {
+            if (player.removeItem(input)) {
 
-    @Override
-    public boolean isUndoable() {
-        return true;
+                return input + " removed from inventory.";
+            } else {
+                return "You don't have this item in your inventory.";
+            }
+        }
+        return "You never took this item.";
     }
 
 

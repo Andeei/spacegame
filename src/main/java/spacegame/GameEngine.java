@@ -1,15 +1,14 @@
 package spacegame;
-import commands.HelpCommand;
-import controller.Command;
+
+import commands.Command;
 import controller.GameController;
-import enemy.ChaseEnemy;
-import enemy.PatrolEnemy;
 import model.*;
+import model.playerstate.ExploringState;
+import model.playerstate.ShoppingState;
 import view.GameView;
 
 import java.io.IOException;
 import java.util.Set;
-import java.util.List;
 
 public enum GameEngine {
 
@@ -18,111 +17,94 @@ public enum GameEngine {
     private final GameModel model;
     private final GameController controller;
     private final GameView view;
-    private final Player player;
+    private Player player;
 
 
     GameEngine() {
         this.view = new GameView();
         this.model = new GameModel( view );
-        this.player = new Player( model );
-        this.controller = new GameController( player, view );
+        this.player = new Player( model);
+        this.controller = new GameController( player );
     }
 
     public void run() throws IOException {
-        System.out.println( "Game engine is running" );
+        System.out.println("Game engine is running");
 
         model.loadFromJSON();
-        player.setCurrentRoom( "start" );
+        model.testPrint();
+        player.setCurrentRoom("start");
 
-        // add enemies
-        player.addEnemyObserver(new ChaseEnemy("Alien Guard", "start"));
-        player.addEnemyObserver(new PatrolEnemy("Security Drone", List.of("hall", "treasure")));
 
+        // testing loading
+        view.welcomeMessage("New Game", "Load Save");
+
+        String inpt = controller.getInput();
+
+        if (inpt.equals("load")) {
+            this.player = player.deserializeState(model);
+            this.controller.setPlayer(this.player);
+
+
+        }
+
+        view.printMessage("-".repeat(50));
+        renderCurrentScreen();
         // int turns = 0;
 
-        // display help menu at start
-        view.showWelcome();
-        view.showMessage("Would you like instructions? (Please type 'help' or 'h' now or anytime during the game) or type 'start' to begin");
-
-        String input1;
-        do {
-            view.showPrompt();
-            input1 = controller.getInput();
-
-            // undo & redo commands
-            if (input1.equals("undo") || input1.equals("u")) {
-                view.printMessage(controller.undoLastCommand());
-                continue;
-            }
-            if (input1.equals("redo") || input1.equals("r")) {
-                view.printMessage(controller.redoLastCommand());
-                continue;
-            }
-
-            if (input1.equals("help") || input1.equals("h")) {
-                new HelpCommand(view).execute();
-            }
-            else if (!input1.equals("start")) {
-                view.showMessage("Please type 'help', 'h', or 'start' to begin the game");
-            }
-        } while (!input1.equals("start"));
-
-        while( !model.isGameOver() ) {
+        while (!model.isGameOver()) {
 
             // turns++;
-
-            System.out.println( "-------------------------------------" );
-
-            // System.out.println("Turn: " + turns);
-
-            // get the current room
-            Room currentRoom = player.getCurrentRoom();
-
-            // print room description
-            System.out.println( currentRoom.getRoomDescription() );
-
-            // describe items in room
-            for ( Item item : currentRoom.getRoomItems() ) {
-                System.out.println( view.colorItemDescription(
-                        item.getItemName(),
-                        item.getItemDescription()
-                ));
-            }
 
             view.showPrompt();
             // get input:
             String input = controller.getInput();
 
-            // undo command
-            if (input.equals("undo") || input.equals("u")) {
-                view.printMessage(controller.undoLastCommand());
-                continue;
+            if (input.equals("undo")) {
+                view.render(controller.undo());
+            } else {
+
+
+                // execute command & show output
+                Command cmd = controller.parseInput(input);
+
+                // print result of command
+                controller.invokeCommand(cmd);
+
             }
-            // redo command
-            if (input.equals("redo") || input.equals("r")) {
-                view.printMessage(controller.redoLastCommand());
-                continue;
+            if (Set.of("exit", "quit", "esc").contains(input)) {
+                model.setQuitRequested(true);
             }
+            // update current room
+            renderCurrentScreen();
 
-            // help
-            if (input.equals("help") || input.equals("h")) {
-                new HelpCommand(view).execute();
-                continue;
+        }
+    }
+           // print description of current room
+
+
+
+
+            // Added to print out the current room
+            private void renderCurrentScreen() {
+            if(player.getPlayerState() instanceof ExploringState) {
+                 Room currentRoom = player.getCurrentRoom();
+                 view.welcomeMessage(
+                         currentRoom.getRoomDescription(),
+                         currentRoom.printItemDescriptions() + "\n"
++ currentRoom.printEnemyDescriptions());
+                 view.printMessage( "-".repeat(50) );
+            } else if(player.getPlayerState() instanceof ShoppingState) {
+                view.printMessage("=== TERMINAL ===");
+                view.printMessage("Use your terminal shop commands here.");
+                view.printMessage("Type 'buy <item>' to buy an item.");
+                view.printMessage("Available items: plasma-cutter ");
+                // TODO show items. Dynamically.
+                view.printMessage("Type 'use power' to turn off and leave the terminal.");
+                view.printMessage("-".repeat(50));
             }
-
-            // execute command & show output
-            Command cmd = controller.parseInput( input );
-
-            view.printMessage( controller.invokeCommand( cmd ) );
-
-
-            if( Set.of( "exit", "quit", "esc" ).contains( input ) ) {
-                model.setQuitRequested( true );
-            }
-
-
         }
 
     }
 
-}
+
+
