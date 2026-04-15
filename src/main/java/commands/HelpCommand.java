@@ -1,9 +1,8 @@
 package commands;
 
 import view.GameView;
-import controller.Command;
 
-public class HelpCommand extends Command
+public class HelpCommand implements Command
 {
     private final GameView view;
 
@@ -13,9 +12,14 @@ public class HelpCommand extends Command
     }
 
     @Override
-    public String execute()
+    public void execute()
     {
         view.showHelp();
-        return "";
+    }
+
+    @Override
+    public String undo()
+    {
+        return "Sorry, can't delete what's already in the console.";
     }
 }

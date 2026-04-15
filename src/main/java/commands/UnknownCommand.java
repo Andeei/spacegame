@@ -13,7 +13,7 @@ public class UnknownCommand implements Command {
     }
 
     public void execute() {
-        player.getModel().getView().printMessage("I don't know what that means.");
+        player.getModel().getView().printMessage("I don't know what that means.\n\n");
     }
 
     public String undo() { return "Removed UnknownCommand from stack.";}

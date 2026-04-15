@@ -1,8 +1,10 @@
 package spacegame;
 
 import commands.Command;
+import commands.HelpCommand;
 import controller.GameController;
 import model.*;
+import model.items.Item;
 import model.playerstate.ExploringState;
 import model.playerstate.ShoppingState;
 import view.GameView;
@@ -46,6 +48,20 @@ public enum GameEngine {
 
 
         }
+        // sparkling message after game start
+        view.showSparkleMessage("Would you like instructions? (Please type 'help' or 'h' now or anytime during the game) or type 'start' to begin");
+
+        String input1;
+        do {
+            view.showPrompt();
+            input1 = controller.getInput();
+
+            if (isHelpCommand(input1)) {
+                new HelpCommand(view).execute();
+            } else if (!input1.equals("start")) {
+                view.showMessage("Please type 'help', 'h', or 'start' to begin the game");
+            }
+        } while (!input1.equals("start"));
 
         view.printMessage("-".repeat(50));
         renderCurrentScreen();
@@ -59,7 +75,9 @@ public enum GameEngine {
             // get input:
             String input = controller.getInput();
 
-            if (input.equals("undo")) {
+            if (isHelpCommand(input)) {
+                new HelpCommand(view).execute();
+            } else if (input.equals("undo")) {
                 view.render(controller.undo());
             } else {
 
@@ -90,18 +108,30 @@ public enum GameEngine {
                  Room currentRoom = player.getCurrentRoom();
                  view.welcomeMessage(
                          currentRoom.getRoomDescription(),
-                         currentRoom.printItemDescriptions() + "\n"
+                         colorItemDescriptions(currentRoom) + "\n"
 + currentRoom.printEnemyDescriptions());
                  view.printMessage( "-".repeat(50) );
             } else if(player.getPlayerState() instanceof ShoppingState) {
                 view.printMessage("=== TERMINAL ===");
                 view.printMessage("Use your terminal shop commands here.");
                 view.printMessage("Type 'buy <item>' to buy an item.");
-                view.printMessage("Available items: plasma-cutter ");
+                view.printMessage("Available items: " + view.colorItem("plasma-cutter"));
                 // TODO show items. Dynamically.
                 view.printMessage("Type 'use power' to turn off and leave the terminal.");
                 view.printMessage("-".repeat(50));
             }
+        }
+
+        private boolean isHelpCommand(String input) {
+            return input.equals("help") || input.equals("h");
+        }
+
+        private String colorItemDescriptions(Room room) {
+            String out = "";
+            for (Item item : room.getRoomItems()) {
+                out += view.colorItemDescription(item.getName(), item.getDescription()) + "\n";
+            }
+            return out;
         }
 
     }

@@ -21,7 +21,7 @@ public class InventoryCommand implements Command {
             String itemString = "";
             for ( Item item : player.getInventory() ) {
                 //list all items
-                itemString += ( item.getName() + "\n" );
+                itemString += ( player.getModel().getView().colorItem(item.getName()) + "\n" );
             }
             this.executed = true;
             player.getModel().getView().printMessage(itemString);

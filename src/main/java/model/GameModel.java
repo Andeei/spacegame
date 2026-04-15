@@ -99,11 +99,6 @@ public class GameModel {
             System.out.println( "-".repeat( 50 ) );
             System.out.println( "ROOM: " + room.getRoomName() );
             System.out.println( room.printRoomInfo() );
-
-            // prints item colors
-            for (Item item : room.getRoomItems()) {
-                System.out.println(" " + view.colorItem(item.getItemName()));
-            }
         }
     }
 
