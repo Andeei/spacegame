@@ -2,6 +2,10 @@ package model.enemy;
 
 import java.util.List;
 
+
+/**
+ * STILL IN PROGRESS...IF YOU KNOW HOW TO DO THIS PLEASE HELP LOL
+ */
 // Observer for enemies that patrol rooms.
 public class PatrolEnemy implements EnemyObserver
 {

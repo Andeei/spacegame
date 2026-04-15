@@ -1,5 +1,11 @@
 package model.enemy;
 
+
+
+
+/**
+ * STILL IN PROGRESS...IF YOU KNOW HOW TO DO THIS PLEASE HELP LOL
+ */
 // Observer for enemies that chase the player.
 public record ChaseEnemy(String name, String roomId) implements EnemyObserver
 {
