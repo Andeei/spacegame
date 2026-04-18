@@ -123,4 +123,21 @@ public class ExploringState extends PlayerState{
         player.getModel().getView().printMessage("You can't use " + target + " right now.");
         return false;
     }
+
+    // Look functional enabled for exploring state.
+    @Override
+    public boolean tryLook(Player player) {
+      Room currentRoom = player.getCurrentRoom();
+      // Check if player is in a room.
+      if(currentRoom == null) {
+          player.getModel().getView().printMessage("You are nowhere. This is awkward.");
+          return false;
+      }
+      // Output room description and item descriptions.
+      player.getModel().getView().welcomeMessage(
+              currentRoom.getRoomDescription(),
+              currentRoom.printItemDescriptions() + "\n" +currentRoom.printEnemyDescriptions()
+      );
+      return true;
+    }
 }

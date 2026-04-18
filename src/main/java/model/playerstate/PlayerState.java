@@ -25,5 +25,6 @@ public abstract class PlayerState {
     public abstract boolean tryEquip(Player player);
     public abstract boolean trySalvage(Player player);
     public abstract boolean tryUse(Player player, String input);
+    public abstract boolean tryLook(Player player);
 
 }

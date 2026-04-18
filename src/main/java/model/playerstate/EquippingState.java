@@ -2,6 +2,9 @@ package model.playerstate;
 
 import model.CommandExe;
 import model.Player;
+import model.Room;
+import model.TerminalRecipe;
+import model.items.Item;
 
 /*
     EquippingState is for when the player is in the
@@ -43,4 +46,10 @@ public class EquippingState extends PlayerState{
 
     @Override
     public boolean tryUse(Player player, String input) {return false;}
+
+    @Override
+    public boolean tryLook(Player player) {
+        player.getModel().getView().printMessage("You're too busy looking at your stuff to notice anything else.");
+        return false;
+    }
 }

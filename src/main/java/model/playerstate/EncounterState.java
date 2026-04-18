@@ -51,4 +51,10 @@ public class EncounterState extends PlayerState{
         player.getModel().getView().printMessage("You don't really have the time for the " + target + " you'll need to finish the fight.");
         return false;
     }
+
+    @Override
+    public boolean tryLook(Player player) {
+        player.getModel().getView().printMessage("You can't look around while in a fight.");
+        return false;
+    }
 }

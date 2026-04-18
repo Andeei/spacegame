@@ -86,5 +86,38 @@ public class ShoppingState extends PlayerState{
         return false;
     }
 
+    @Override
+    public boolean tryLook(Player player) {
+        Room room = player.getCurrentRoom();
+        if(room == null){
+            player.getModel().getView().printMessage("The terminal flickers.");
+            return false;
+        }
+
+        player.getModel().getView().printMessage("=== TERMINAL ===");
+
+        if(room.getTerminalRecipes() == null || room.getTerminalRecipes().isEmpty()){
+            player.getModel().getView().printMessage("There are no recipes to buy.");
+            return true;
+        }
+        StringBuilder out = new StringBuilder("Available recipes: \n");
+        for(TerminalRecipe recipe : room.getTerminalRecipes()){
+            Item item = recipe.getItem();
+            if(item != null){
+                out.append("- ")
+                        .append(item.getName())
+                        .append(" : ")
+                        .append("[")
+                        .append(item.getDescription())
+                        .append("] : ")
+                        .append(recipe.getCost())
+                        .append(" plastasteel\n");
+
+            }
+        }
+        player.getModel().getView().printMessage(out.toString());
+        return true;
+    }
+
 
 }

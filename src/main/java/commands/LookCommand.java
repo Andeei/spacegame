@@ -8,6 +8,7 @@ import view.GameView;
 // Displays the player's current room and items when they look
 public class LookCommand implements Command {
     private final Player player;
+    private boolean executed = false;
 
     public LookCommand(Player player) {
         this.player = player;
@@ -24,7 +25,7 @@ public class LookCommand implements Command {
         for (Item item : currentRoom.getRoomItems()) {
             output.append(view.colorItemDescription(item.getName(), item.getDescription())).append("\n");
         }
-
+        this.executed = player.getPlayerState().tryLook(player);
         view.printMessage(output.toString());
     }
 
