@@ -2,6 +2,9 @@ package commands;
 
 import model.Player;
 
+/*
+    Save current player and game state into a JSON
+ */
 public class SaveCommand implements Command {
     private final Player player;
 
@@ -10,12 +13,13 @@ public class SaveCommand implements Command {
     }
 
     @Override
-    public String execute() {
-        return player.serializeState();
+    public void execute() {
+         player.getModel().getView().printMessage(player.serializeState());
     }
 
     @Override
     public String undo() {
+        // TODO rollback save?
         return "";
     }
 }

@@ -23,6 +23,8 @@ public class GameModel {
         return rooms;
     }
 
+    public GameView getView() { return this.view; }
+
     // default constructor i think the json needs this
     public GameModel() {
     }

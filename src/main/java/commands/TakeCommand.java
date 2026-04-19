@@ -1,7 +1,11 @@
 package commands;
 
+import model.CommandExe;
 import model.Player;
 
+/*
+    Attempt to take an item that the player sees.
+ */
 public class TakeCommand implements Command {
     private final Player player;
     private final String input;
@@ -13,16 +17,8 @@ public class TakeCommand implements Command {
     }
 
     // attempt to take an item from the room
-    public String execute() {
-
-        // takeItem returns true if the item is in the room
-        if( player.takeItem( input ) ) {
-            // we took an item from the room
-            this.executed = true;
-            return input + " added to your inventory.";
-        } else {
-            return "I don't see that here.";
-        }
+    public void execute() {
+        this.executed = player.getPlayerState().tryTake(player, input);
     }
 
     public String undo(){
@@ -34,7 +30,7 @@ public class TakeCommand implements Command {
                 return "You don't have this item in your inventory.";
             }
         }
-        return "You tried to do something but it didn't work.";
+        return "You never took this item.";
     }
 
 

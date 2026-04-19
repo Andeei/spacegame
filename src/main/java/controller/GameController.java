@@ -10,6 +10,7 @@ import java.util.Scanner;
 public class GameController {
     private HandlerChain chain;
     private final CommandInvoker invoker = new CommandInvoker();
+    private final Scanner scanner = new Scanner( System.in );
 
 
     public GameController( Player player ) {
@@ -20,20 +21,16 @@ public class GameController {
     }
 
     public String getInput() {
-        Scanner scanner = new Scanner( System.in );
-        return scanner.nextLine().toLowerCase();
+        return scanner.nextLine().trim().toLowerCase();
     }
 
     public Command parseInput( String input ) {
         return chain.parse( input );
     }
 
-    public String invokeCommand( Command cmd ) {
-
-        return invoker.invoke(cmd);
+    public void invokeCommand( Command cmd ) {
+        invoker.invoke(cmd);
     }
 
-    public CommandInvoker getInvoker() {
-        return invoker;
-    }
+    public String undo() { return this.invoker.undo(); }
 }

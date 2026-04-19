@@ -1,9 +1,11 @@
 package commands;
-import model.CombatSystem;
-import model.Enemy;
-import model.Player;
-import model.Room;
+import model.*;
+import model.playerstate.EncounterState;
+import model.playerstate.PlayerState;
 
+/*
+    Attempt to enter combat with an enemy.
+ */
 public class FightCommand implements Command {
     private final Player player;
     private boolean executed = false;
@@ -13,30 +15,16 @@ public class FightCommand implements Command {
     }
 
     @Override
-    public String execute(){
-        Room currentRoom = player.getCurrentRoom();
-        if(currentRoom == null){
-            return "You are nowhere. This is awkward.";
-        }
-        Enemy enemy = currentRoom.getFirstAliveEnemy();
-        if (enemy == null) {
-            return "There is nothing alive to fight here.";
-        }
-        executed = true;
-        String result = CombatSystem.fight(player, enemy);
-
-        if (!enemy.isAlive()) {
-            currentRoom.getRoomEnemies().remove(enemy);
-            result += "\n" + enemy.getName() + " is unalived!";
-        }
-
-        if (!player.isAlive()) {
-            result += "\nGame Over!";
-        }
-        return result;
+    public void execute(){
+        this.executed = player.getPlayerState().tryFight(player);
     }
+
     @Override
     public String undo() {
-        return "You can't really do that right now. You got a fight on hand.";
+        if(executed){
+            // TODO find a way to bring enemy back
+            return "The fight is ";
+        }
+        return "The fight never started.";
     }
 }

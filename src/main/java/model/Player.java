@@ -10,11 +10,14 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
+import commands.Command;
 import model.items.Item;
 import model.items.Weapon;
+import model.playerstate.*;
 
 import java.io.*;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.Set;
 
 @JsonIgnoreProperties({"gameOver", "rooms"})
@@ -24,6 +27,7 @@ import java.util.Set;
  */
 public class Player extends GameModel implements Serializable {
     private transient GameModel model;
+    private PlayerState state;
 
     @JsonIgnore
     private Room currentRoom;
@@ -73,11 +77,37 @@ public class Player extends GameModel implements Serializable {
         return dealt;
     }
 
+
     private final Set<Item> inventory = new HashSet<>();
     private final String saveFilePath = "src/main/java/resources/";
 
-    public Player( GameModel model ) {
+    // Counts total number of plastasteel items in inventory.
+    public int countPlastasteel() {
+        int count = 0;
+        for (Item item : inventory) {
+            if (item.getName().equalsIgnoreCase("plastasteel")) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    // Removes plastasteel items from inventory. When using Terminals.
+    public void consumePlastasteel(int amount) {
+        int consumed = 0;
+        java.util.Iterator<Item> it = inventory.iterator();
+        while (it.hasNext() && consumed < amount){
+            Item item = it.next();
+            if (item.getName().equalsIgnoreCase("plastasteel")) {
+                it.remove();
+                consumed++;
+            }
+        }
+    }
+
+    public Player( GameModel model) {
         this.model = model;
+        this.state = new ExploringState();
     }
 
     // default constructor for deserialization
@@ -87,6 +117,16 @@ public class Player extends GameModel implements Serializable {
      */
     public void setModel(GameModel model){
         this.model = model;
+    }
+
+    public GameModel getModel(){ return this.model; }
+
+    public void setPlayerState(PlayerState state){
+        this.state = state;
+    }
+
+    public PlayerState getPlayerState(){
+        return this.state;
     }
 
     public Room getCurrentRoom() {
@@ -124,16 +164,25 @@ public class Player extends GameModel implements Serializable {
 
     // put item in inventory, remove item from room
     public boolean takeItem( String itemInput ) {
-        for ( Item item : currentRoom.getRoomItems() ) {
-            if( item.getName().equals( itemInput ) ) {
-                // room has item
+        return takeItems(itemInput) > 0;
+    }
+
+    public int takeItems( String itemInput ) {
+        if (currentRoom == null || itemInput == null) {
+            return 0;
+        }
+
+        int takenCount = 0;
+        Iterator<Item> roomItems = currentRoom.getRoomItems().iterator();
+        while (roomItems.hasNext()) {
+            Item item = roomItems.next();
+            if( item.getName().equalsIgnoreCase( itemInput.trim() ) ) {
                 inventory.add( item );
-                // remove from room
-                currentRoom.getRoomItems().remove( item );
-                return true;
+                roomItems.remove();
+                takenCount++;
             }
         }
-        return false;
+        return takenCount;
     }
 
     // used to undo takeItem and to remove item from inventory when used
@@ -161,6 +210,11 @@ public class Player extends GameModel implements Serializable {
         }
         return null;
     }
+    // Increase player's health by a certain amount.
+    public void heal(int amount){
+        this.health = Math.min(20, this.health + amount);
+        this.model.getView().printMessage("You are healed for " + amount + " HP. " + " Current health: " + this.health);
+    }
 
     // input: a direction, output: room that is that direction from the player's room
     public Room getRoomTo(String direction) {
@@ -172,6 +226,11 @@ public class Player extends GameModel implements Serializable {
         return currentRoom.getRoomExits().get(direction).getTarget();
     }
 
+    // Description of everything in current room
+    public String getCurrentDescription(){
+        return this.getCurrentRoom().getRoomDescription() + "\n" + this.getCurrentRoom().printItemDescriptions()
+                + "\n" + this.getCurrentRoom().printEnemyDescriptions();
+    }
 
     public String serializeState(){
         //TODO fix filename thing
@@ -218,7 +277,6 @@ public class Player extends GameModel implements Serializable {
 
         return savedPlayer;
     }
-
 
 
 }

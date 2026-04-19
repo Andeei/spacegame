@@ -1,9 +1,10 @@
-package model;
+package model.enemy;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.io.Serializable;
 
-public class Enemy implements Serializable  {
+public class Enemy implements EnemyObserver, Serializable  {
     @JsonProperty("name")
     private String name;
 
@@ -18,6 +19,12 @@ public class Enemy implements Serializable  {
 
     @JsonProperty("defense")
     private int defense;
+
+    @JsonProperty("dropCount")
+    private int dropCount;
+
+    @JsonProperty("roomId")
+    private String roomId;
 
     public Enemy() {}
 
@@ -51,6 +58,23 @@ public class Enemy implements Serializable  {
 
     public boolean isAlive() {
         return health > 0;
+    }
+
+    public int getDropCount() {return dropCount;}
+
+    public String getRoomId() {
+        return roomId;
+    }
+
+    public void setRoomId(String roomId) {
+        this.roomId = roomId;
+    }
+
+    @Override
+    public void onPlayerMoved(String newRoomId) {
+        if (isAlive() && roomId != null && roomId.equals(newRoomId)) {
+            System.out.println("\n" + name + " notices you.");
+        }
     }
 
     // TODO:Defense and elemental damage needs to be implemented.
