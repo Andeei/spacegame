@@ -8,7 +8,7 @@ import java.io.IOException;
  *
  */
 
-public class Spacegame {
+public class NSpacegame {
     // fancy new JDK 25 main
     void main() {
 
