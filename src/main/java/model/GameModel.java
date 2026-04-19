@@ -62,7 +62,7 @@ public class GameModel {
         try {
 
             GameModel model = mapper.readValue(
-                    new File( "src/main/java/resources/scratch.json" ),
+                    new File( "src/resources/scratch.json" ),
                     GameModel.class
             );
             printAllRoomInfo( model );
@@ -85,9 +85,9 @@ public class GameModel {
         // Cyan    = \u001B[36m
         // White   = \u001B[37m
 
-        System.out.println( "\u001B[34m" + "+10% attack speed" + "\u001B[0m");
-        System.out.println( "\u001B[32m" + "+2% life steal" + "\u001B[0m");
-        System.out.println( "\u001B[35m" + "+2 ranged damage" + "\u001B[0m");
+       // System.out.println( "\u001B[34m" + "+10% attack speed" + "\u001B[0m");
+       // System.out.println( "\u001B[32m" + "+2% life steal" + "\u001B[0m");
+       // System.out.println( "\u001B[35m" + "+2 ranged damage" + "\u001B[0m");
 
     }
 

@@ -1,14 +1,15 @@
 package spacegame;
 
 import java.io.IOException;
-/* TODO: - get undo working
+/* TODO: - make attacks have duration
+ *       - have attack based on weapon
+ *       - stats system
+ *       - powerups
  *       -
  *       -
- *       -
- *
  */
 
-public class NSpacegame {
+public class Spacegame {
     // fancy new JDK 25 main
     void main() {
 

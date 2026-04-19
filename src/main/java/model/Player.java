@@ -39,7 +39,7 @@ public class Player extends GameModel implements Serializable {
     private int health = 20;
 
     @JsonProperty("baseAttack")
-    private int baseAttack = 5;
+    private int baseAttack = 1;
 
     public int getHealth() {
         return health;
@@ -79,7 +79,7 @@ public class Player extends GameModel implements Serializable {
 
 
     private final Set<Item> inventory = new HashSet<>();
-    private final String saveFilePath = "src/main/java/resources/";
+    private final String saveFilePath = "src/resources/";
 
     // Counts total number of plastasteel items in inventory.
     public int countPlastasteel() {

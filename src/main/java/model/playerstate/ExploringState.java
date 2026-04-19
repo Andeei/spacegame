@@ -15,7 +15,7 @@ public class ExploringState extends PlayerState{
 
     // Attempt to initiate a fight with enemies in a room.
     @Override
-    public boolean tryFight(Player player) {
+    public boolean tryFight(Player player)  {
         Room currentRoom = player.getCurrentRoom();
         if(currentRoom == null){
             player.getModel().getView().printMessage("You are nowhere. This is awkward.");
@@ -32,7 +32,8 @@ public class ExploringState extends PlayerState{
         // Change player state to being in an encounter before initiating fight
         player.setPlayerState(new EncounterState());
 
-        String result = CombatSystem.fight(player, enemy);
+        CombatSystem.fight(player, enemy);
+        String result = "";
 
         // Player wins
         if (!enemy.isAlive()) {

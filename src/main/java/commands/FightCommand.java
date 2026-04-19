@@ -15,7 +15,7 @@ public class FightCommand implements Command {
     }
 
     @Override
-    public void execute(){
+    public void execute() {
         this.executed = player.getPlayerState().tryFight(player);
     }
 
