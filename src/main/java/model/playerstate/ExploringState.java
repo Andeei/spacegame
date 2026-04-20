@@ -94,7 +94,7 @@ public class ExploringState extends PlayerState{
     }
 
     @Override
-    public boolean tryEquip(Player player) {
+    public boolean tryEquip(Player player, String target) {
         player.getModel().getView().printMessage("The air does not make for a good weapon to try equipping.");
         return false;
     }

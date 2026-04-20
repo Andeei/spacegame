@@ -7,7 +7,7 @@ import model.Player;
     EncounterState reflects the player being in an active fight
     with an enemy.
  */
-public class EncounterState extends PlayerState{
+public class EncounterState extends PlayerState {
 
     @Override
     public boolean tryFight(Player player) {
@@ -16,7 +16,7 @@ public class EncounterState extends PlayerState{
     }
 
     @Override
-    public boolean tryMove(Player player,  String dir) {
+    public boolean tryMove(Player player, String dir) {
         player.getModel().getView().printMessage("You try escaping the area, but you trip and fall.");
         return false;
     }
@@ -34,9 +34,8 @@ public class EncounterState extends PlayerState{
     }
 
     @Override
-    public boolean tryEquip(Player player) {
-        player.getModel().getView().printMessage("It's faster to switch to your secondary weapon than to reload," + "\n" +
-                "but you don't have a secondary weapon.");
+    public boolean tryEquip(Player player, String target) {
+        player.getModel().getView().printMessage("You can't equip anything while in a fight.");
         return false;
     }
 
@@ -58,3 +57,4 @@ public class EncounterState extends PlayerState{
         return false;
     }
 }
+

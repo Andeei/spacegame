@@ -38,7 +38,8 @@ public class CombatSystem {
                 break;
             }
 
-            int enemyDamage = Math.max(0, enemy.getAttack());
+            // Armor bonus applied to mitigate enemy dmg.
+            int enemyDamage = Math.max(0, enemy.getAttack() - player.getDefensePower());
             player.takeDamage(enemyDamage);
             out.append(enemy.getName()).append(" hits you for ")
                     .append(enemyDamage).append(" damage!\n");

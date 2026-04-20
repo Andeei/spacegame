@@ -19,7 +19,8 @@ import java.io.Serializable;
         @JsonSubTypes.Type( value = Weapon.class, name = "weapon" ),
         @JsonSubTypes.Type( value = Consumable.class, name = "consumable" ),
         @JsonSubTypes.Type( value = MiscItem.class, name = "misc" ),
-        @JsonSubTypes.Type( value = Key.class, name = "key" )
+        @JsonSubTypes.Type( value = Key.class, name = "key" ),
+        @JsonSubTypes.Type( value = Armor.class, name = "armor" )
 
 } )
 

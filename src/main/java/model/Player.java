@@ -13,6 +13,7 @@ import com.fasterxml.jackson.databind.SerializationFeature;
 import commands.Command;
 import model.items.Item;
 import model.items.Weapon;
+import model.items.Armor;
 import model.playerstate.*;
 
 import java.io.*;
@@ -41,6 +42,18 @@ public class Player extends GameModel implements Serializable {
     @JsonProperty("baseAttack")
     private int baseAttack = 5;
 
+    @JsonProperty("baseDefense")
+    private int baseDefense = 0;
+
+    @JsonIgnore
+    private Weapon equippedWeapon;
+
+    @JsonIgnore
+    private Armor equippedHelmet;
+
+    @JsonIgnore
+    private Armor equippedSuit;
+
     public int getHealth() {
         return health;
     }
@@ -58,13 +71,24 @@ public class Player extends GameModel implements Serializable {
     }
 
     public int getAttackPower() {
-        int bestWeaponDamage = 0;
-        for(Item item : inventory) {
-            if (item instanceof Weapon weapon) {
-                bestWeaponDamage = Math.max(bestWeaponDamage, weapon.getBaseDamage());
-            }
+        int weaponDamage = 0;
+        // If player has equipped weapon.
+        if(equippedWeapon != null) {
+            weaponDamage = equippedWeapon.getBaseDamage() + equippedWeapon.getBonusDamage();
         }
-        return baseAttack + bestWeaponDamage;
+        return baseAttack + weaponDamage;
+    }
+
+    public int getDefensePower() {
+        int armorBonus = 0;
+
+        if(equippedHelmet != null) {
+            armorBonus += equippedHelmet.getDefenseBonus();
+        }
+        if(equippedSuit != null) {
+            armorBonus += equippedSuit.getDefenseBonus();
+        }
+        return baseDefense + armorBonus;
     }
 
     public boolean isAlive() {
@@ -76,6 +100,35 @@ public class Player extends GameModel implements Serializable {
         this.health = Math.max(0, health - dealt);
         return dealt;
     }
+
+    // Armor functionality
+    public int getBaseDefense() {
+        return baseDefense;
+    }
+
+    public void setBaseDefense(int baseDefense) {
+        this.baseDefense = baseDefense;
+    }
+
+    public Weapon getEquippedWeapon() {
+        return equippedWeapon;
+    }
+
+    public void setEquippedWeapon(Weapon equippedWeapon){
+        this.equippedWeapon = equippedWeapon;
+    }
+
+    public Armor getEquippedHelmet() {
+        return equippedHelmet;
+    }
+
+    public void setEquippedHelmet(Armor equippedHelmet){
+        this.equippedHelmet = equippedHelmet;
+    }
+
+    public Armor getEquippedSuit() {return equippedSuit;}
+
+    public void setEquippedSuit(Armor equippedSuit){this.equippedSuit = equippedSuit;}
 
 
     private final Set<Item> inventory = new HashSet<>();
@@ -159,6 +212,33 @@ public class Player extends GameModel implements Serializable {
 
     public Set<Item> getInventory() {
         return inventory;
+    }
+
+    // Added Equipped items display.
+    public String getInventoryDisplay() {
+        StringBuilder out = new StringBuilder();
+
+        out.append("Inventory:\n");
+        if (inventory.isEmpty()) {
+            out.append(" - nothing\n");
+        } else {
+            for (Item item : inventory) {
+                out.append(" - ").append(item.getName()).append("\n");
+            }
+        }
+
+        out.append("\nEquipped:\n");
+        out.append(" - Weapon: ")
+                .append(equippedWeapon == null ? "none" : equippedWeapon.getName())
+                .append("\n");
+        out.append(" - Helmet: ")
+                .append(equippedHelmet == null ? "none" : equippedHelmet.getName())
+                .append("\n");
+        out.append(" - Suit: ")
+                .append(equippedSuit == null ? "none" : equippedSuit.getName())
+                .append("\n");
+
+        return out.toString();
     }
 
 

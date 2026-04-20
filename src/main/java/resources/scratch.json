@@ -42,6 +42,25 @@
           "description": "There is a shiny key on the ground here.",
           "heldDescription": "A small gold key",
           "keyId": "treasureKey"
+        },
+        {
+          "type": "armor",
+          "name": "bump helmet",
+          "weight": 3.0,
+          "description": "A bump helmet.",
+          "heldDescription": "Feels protective.",
+          "defenseBonus": 2,
+          "slot": "HELMET"
+        }
+        ,
+        {
+          "type": "armor",
+          "name": "kevlar suit",
+          "weight": 2.0,
+          "description": "A kevlar suit.",
+          "heldDescription": "Feels warm.",
+          "defenseBonus": 1,
+          "slot": "SUIT"
         }
       ],
       "roomExits": {
