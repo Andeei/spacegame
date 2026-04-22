@@ -4,33 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="715f7996-2eb5-41e2-b453-1d17f3358a6e" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/commands/EquipCommand.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/handlers/EquipHandler.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/model/items/Armor.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/commands/InventoryCommand.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/commands/InventoryCommand.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/handlers/HandlerChain.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/handlers/HandlerChain.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/CombatSystem.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/CombatSystem.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/Player.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/Player.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/items/Item.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/items/Item.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/playerstate/EncounterState.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/playerstate/EncounterState.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/playerstate/EquippingState.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/playerstate/EquippingState.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/playerstate/ExploringState.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/playerstate/ExploringState.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/playerstate/PlayerState.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/playerstate/PlayerState.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/playerstate/ShoppingState.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/playerstate/ShoppingState.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/resources/scratch.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/resources/scratch.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/commands/InventoryCommand.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/commands/InventoryCommand.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/handlers/HandlerChain.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/handlers/HandlerChain.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/model/CombatSystem.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/CombatSystem.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/model/Player.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/Player.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/model/items/Item.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/items/Item.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/model/playerstate/EncounterState.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/playerstate/EncounterState.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/model/playerstate/EquippingState.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/playerstate/EquippingState.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/model/playerstate/ExploringState.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/playerstate/ExploringState.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/model/playerstate/PlayerState.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/playerstate/PlayerState.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/model/playerstate/ShoppingState.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/playerstate/ShoppingState.class" afterDir="false" />
-    </list>
+    <list default="true" id="715f7996-2eb5-41e2-b453-1d17f3358a6e" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -57,12 +31,12 @@
     &quot;assignee&quot;: &quot;nayr-ogladih&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/Andeei/spacegame.git",
-    "accountId": "451f6d17-6c9c-493d-bba6-b9dfe63ed5b2"
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/Andeei/spacegame.git&quot;,
+    &quot;accountId&quot;: &quot;451f6d17-6c9c-493d-bba6-b9dfe63ed5b2&quot;
   }
-}]]></component>
+}</component>
   <component name="McpProjectServerCommands">
     <commands />
     <urls />
@@ -88,7 +62,7 @@
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "andrew2",
+    "git-widget-placeholder": "Andrew-Inventory",
     "ignore.virus.scanning.warn.message": "true",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
