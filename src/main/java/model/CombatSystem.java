@@ -14,11 +14,16 @@ public class CombatSystem {
 
         int playerAttack = player.getAttackPower();
         boolean firstLoop = true;
+        boolean playerAttacked = false;
+        boolean enemyAttacked = false;
 
+        // Print 3 empty lines so the cursor has space to move "up" into
+        // System.out.println("\n\n");
 
+        // Combat loop
         while (player.isAlive() && enemy.isAlive()) {
 
-            // get current time in ms
+
             long now = System.currentTimeMillis();
 
 
@@ -27,35 +32,23 @@ public class CombatSystem {
             int playerAttackMs = 1500;
             int enemyAttackMs = 2100;
 
-            boolean playerAttacked = false;
-            boolean enemyAttacked = false;
-
-
-            // Player turn - Apply player damage to enemy
-            if (!firstLoop  && ((now % playerAttackMs) == 0) ) {
-
-                // sound effect
-                new SoundEffect().playLaserSound();
-
-                // enemy damage calculation
+            // Apply player damage to enemy
+            if (!firstLoop && !playerAttacked && ((now % playerAttackMs) == 0) ) {
                 int playerDamage = Math.max(1, playerAttack - enemy.getDefense());
                 enemy.takeDamage(playerDamage);
-
                 // System.out.println("now: " + now);
-                System.out.println(("You hit ") + (enemy.getName())
+                printCombat(player, enemy, ("You hit ") + (enemy.getName())
                          + " for " + (playerDamage) + (" damage!"));
-
                 playerAttacked = true;
+
+                new SoundEffect().playLaserSound();
+
             }
 
-
-            // Check for enemy death (temporary)
+            // Looting logic (temporary)
             if (!enemy.isAlive()) {
 
-                // sound effect
-                new SoundEffect().playVictorySound();
-
-                System.out.println((enemy.getName()) + (" is defeated!"));
+                System.out.println("\n" + (enemy.getName()) + (" is defeated!"));
 
                 // Add Plastasteel drops
                 int drops = enemy.getDropCount();
@@ -73,28 +66,21 @@ public class CombatSystem {
                 break;
             }
 
-
-
-            // Enemy turn - Apply enemy damage to player
-            if ( !firstLoop && now % enemyAttackMs == 0 ) {
-
-                // sound effect
-                new SoundEffect().playHitSound();
+            // Apply enemy damage to player
+            if (!firstLoop && !enemyAttacked && ((now % enemyAttackMs) == 0)) {
 
                 // System.out.println("now: " + now);
                 int enemyDamage = Math.max(0, enemy.getAttack());
                 player.takeDamage(enemyDamage);
-                System.out.println((enemy.getName()) + (" hits you for ")
+                printCombat(player, enemy, (enemy.getName()) + (" hits you for ")
                          + (enemyDamage) + (" damage!"));
                 enemyAttacked = true;
+                new SoundEffect().playHitSound();
             }
-
-
-
 
             // player death logic
             if (!player.isAlive()) {
-                System.out.println("You were defeated.");
+                System.out.println("\nYou were defeated.");
                 break;
             }
 
@@ -103,15 +89,37 @@ public class CombatSystem {
                 firstLoop = false;
             }
 
-            // wait until the next MS to start doing stuff
             long nowTemp = now;
             while(nowTemp == now) {
                 now = System.currentTimeMillis();
+                // System.out.println("now: " + now + " ; nowTemp: " + nowTemp);
+                // busy wait until next ms
             }
 
             playerAttacked = false;
             enemyAttacked = false;
-        }
+
+
+        } // end of while loop
+
+    } // end of fight()
+
+
+    public static void printCombat(Player player, Enemy enemy, String str) {
+        int offset1 = 28;
+        int offset2 = 28;
+
+        String healthInfo1 = "Your health:  " + player.getHealth();
+        String healthInfo2 = "Enemy health: " + enemy.getHealth();
+
+        System.out.print("\r" + healthInfo1 + " ".repeat(offset1 - healthInfo1.length()));
+        System.out.print(healthInfo2 + " ".repeat(offset2 - healthInfo2.length()));
+        System.out.print(str);
 
     }
+
+
+
+
+
 }
