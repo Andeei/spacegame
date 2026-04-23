@@ -4,7 +4,9 @@ import model.CommandExe;
 import model.Player;
 import model.Room;
 import model.TerminalRecipe;
+import model.items.Armor;
 import model.items.Item;
+import model.items.Weapon;
 
 /*
     EquippingState is for when the player is in the
@@ -34,7 +36,40 @@ public class EquippingState extends PlayerState{
 
     // TODO
     @Override
-    public boolean tryEquip(Player player) {
+    public boolean tryEquip(Player player, String target) {
+        Item item = player.stringToItem(target);
+        // If item is null, then the item is not available.
+        if (item == null){
+            player.getModel().getView().printMessage("That item is not available.");
+            return false;
+        }
+
+        if (item instanceof Weapon weapon) {
+            player.setEquippedWeapon(weapon);
+            player.getModel().getView().printMessage("You equipped " + weapon.getName() + ".");
+            return true;
+        }
+
+        if (item instanceof Armor armor) {
+           if(armor.getArmorSlot() == null) {
+               player.getModel().getView().printMessage("That item is not armor.");
+               return false;
+           }
+
+           switch (armor.getArmorSlot()) {
+               case HELMET -> {
+                   player.setEquippedHelmet(armor);
+                   player.getModel().getView().printMessage("You equipped " + armor.getName() + ".");
+                   return true;
+               }
+               case SUIT -> {
+                   player.setEquippedSuit(armor);
+                   player.getModel().getView().printMessage("You equipped " + armor.getName() + ".");
+                   return true;
+               }
+           }
+        }
+        player.getModel().getView().printMessage("That item is not available. For some reason.");
         return false;
     }
 
@@ -45,7 +80,14 @@ public class EquippingState extends PlayerState{
     }
 
     @Override
-    public boolean tryUse(Player player, String input) {return false;}
+    public boolean tryUse(Player player, String input) {
+        if (input.equalsIgnoreCase("close")){
+            player.getModel().getView().printMessage("You closed your inventory.");
+            player.setPlayerState(new ExploringState());
+            return true;
+        }
+        return false;
+    }
 
     @Override
     public boolean tryLook(Player player) {

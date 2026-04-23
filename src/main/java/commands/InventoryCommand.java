@@ -3,6 +3,8 @@ package commands;
 import model.CommandExe;
 import model.items.Item;
 import model.Player;
+import model.playerstate.EquippingState;
+import model.playerstate.ExploringState;
 
 /*
     Displays the player's inventory.
@@ -28,6 +30,14 @@ public class InventoryCommand implements Command {
         }
 
         if (!this.executed) player.getModel().getView().printMessage("You don't have any items.");
+
+        // Equipped armor
+        player.getModel().getView().printMessage(player.getInventoryDisplay());
+        player.setPlayerState(new EquippingState());
+        player.getModel().getView().printMessage("Inventory Mode: You can equip items by typing 'equip <item>' " +
+                "\nInventory Mode: You can close the inventory by typing 'use close'");
+
+
 
     }
 

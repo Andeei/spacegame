@@ -4,11 +4,92 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b2f734ce-46a3-4962-8e63-ac61bdd88233" name="Changes" comment="" />
+    <list default="true" id="b2f734ce-46a3-4962-8e63-ac61bdd88233" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/spacegame.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/view/SoundEffect.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/resources/sounds/sfx/beep1.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/resources/sounds/sfx/beep2.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/resources/sounds/sfx/explosion1.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/resources/sounds/sfx/hitHurt1.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/resources/sounds/sfx/hitHurt2.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/resources/sounds/sfx/hitHurt3.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/resources/sounds/sfx/laser1.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/resources/sounds/sfx/laser2.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/resources/sounds/sfx/laser3.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/resources/sounds/sfx/pickupCoin1.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/resources/sounds/sfx/powerUp1.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/resources/sounds/sfx/powerUp2.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/resources/sounds/sfx/powerUp3.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/resources/sounds/sfx/rocket1.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/resources/sounds/sfx/slice1.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/resources/sounds/sfx/slice2.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/resources/sounds/sfx/teleport1.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/sfx/beep1.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/sfx/beep2.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/sfx/explosion1.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/sfx/hitHurt1.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/sfx/hitHurt2.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/sfx/hitHurt3.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/sfx/laser1.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/sfx/laser2.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/sfx/laser3.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/sfx/pickupCoin1.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/sfx/powerUp1.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/sfx/powerUp2.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/sfx/powerUp3.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/sfx/rocket1.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/sfx/slice1.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/sfx/slice2.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/sfx/teleport1.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/view/SoundEffect.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/commands/FightCommand.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/commands/FightCommand.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/CombatSystem.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/CombatSystem.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/GameModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/GameModel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/Player.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/Player.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/Room.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/Room.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/items/Weapon.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/items/Weapon.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/playerstate/ExploringState.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/playerstate/ExploringState.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/resources/save.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/resources/save.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/resources/scratch.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/resources/scratch.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/spacegame/Spacegame.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/spacegame/Spacegame.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/commands/BuyCommand.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/commands/BuyCommand.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/commands/CommandInvoker.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/commands/CommandInvoker.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/commands/FightCommand.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/commands/FightCommand.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/commands/MoveCommand.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/commands/MoveCommand.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/commands/SaveCommand.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/commands/SaveCommand.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/commands/TakeCommand.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/commands/TakeCommand.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/commands/UseCommand.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/commands/UseCommand.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/handlers/BuyHandler.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/handlers/BuyHandler.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/handlers/FightHandler.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/handlers/FightHandler.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/handlers/InventoryHandler.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/handlers/InventoryHandler.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/handlers/MoveHandler.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/handlers/MoveHandler.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/handlers/SaveHandler.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/handlers/SaveHandler.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/handlers/UnknownHandler.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/handlers/UnknownHandler.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/handlers/UseHandler.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/handlers/UseHandler.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/CombatSystem.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/CombatSystem.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/CommandExe.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/CommandExe.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/Exit.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/Exit.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/GameModel.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/GameModel.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/GameState.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/GameState.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/Player.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/Player.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/TerminalRecipe.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/TerminalRecipe.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/items/Consumable.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/items/Consumable.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/items/Key.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/items/Key.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/items/MiscItem.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/items/MiscItem.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/items/Weapon.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/items/Weapon.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/playerstate/ExploringState.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/playerstate/ExploringState.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/spacegame/Spacegame.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/spacegame/Spacegame.class" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="EmbeddingIndexingInfo">
+    <option name="cachedIndexableFilesCount" value="84" />
   </component>
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
@@ -55,7 +136,7 @@
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "Merging Andrew-Inventory",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
     "node.js.detected.package.eslint": "true",
@@ -96,7 +177,7 @@
       <workItem from="1773779487021" duration="4000" />
       <workItem from="1773786982627" duration="1215000" />
       <workItem from="1774409977229" duration="8786000" />
-      <workItem from="1775772826456" duration="14823000" />
+      <workItem from="1775772826456" duration="13223000" />
     </task>
     <servers />
   </component>
