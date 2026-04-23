@@ -67,6 +67,7 @@ public enum GameEngine {
 
         view.printMessage("-".repeat(50));
         renderCurrentScreen();
+        controller.flushInput();
         // int turns = 0;
 
         while (!model.isGameOver()) {
@@ -99,6 +100,7 @@ public enum GameEngine {
             // update current room
             if (shouldRenderCurrentScreen) {
                 renderCurrentScreen();
+                controller.flushInput();
             }
 
         }
@@ -113,7 +115,7 @@ public enum GameEngine {
             if(player.getPlayerState() instanceof ExploringState) {
                  Room currentRoom = player.getCurrentRoom();
                  // comment out if u wanna skip cutscene for testing
-                 //printCutScene(currentRoom);
+                 view.printCutScene(currentRoom);
                  view.welcomeMessage(
                          currentRoom.getRoomDescription(),
                          colorItemDescriptions(currentRoom) + "\n"
@@ -142,23 +144,7 @@ public enum GameEngine {
             return out;
         }
 
-        private void printCutScene(Room currentRoom){
-            // print cutscene lines if room has one
-            String line = currentRoom.getNextCutSceneLine();
-            while(!Objects.equals(line, "")){
-                view.printMessage(line + "\n");
-                // wait one second in between each cutscene line
-                try {
-                    // wait time calculated based on num of characters
-                    long waitTime = ((line.length() / 24) + 2) * 1000L;
-                    Thread.sleep(waitTime);
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
-                line = currentRoom.getNextCutSceneLine();
 
-            }
-        }
 
     }
 
