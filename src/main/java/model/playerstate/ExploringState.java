@@ -96,7 +96,7 @@ public class ExploringState extends PlayerState{
             String coloredItem = player.getModel().getView().colorItem(input);
 
             if (takenCount == 1) {
-                player.getModel().getView().printMessage(coloredItem + " added to your inventory.");
+                player.getModel().getView().printMessage(coloredItem + " added to your inventory.\n\n");
             } else {
                 player.getModel().getView().printMessage(takenCount + " " + coloredItem + " added to your inventory.");
             }

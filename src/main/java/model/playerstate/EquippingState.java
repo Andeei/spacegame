@@ -69,7 +69,7 @@ public class EquippingState extends PlayerState{
                }
            }
         }
-        player.getModel().getView().printMessage("That item is not available. For some reason.");
+        player.getModel().getView().printMessage("That item is not available. For some reason.\n");
         return false;
     }
 
@@ -82,7 +82,7 @@ public class EquippingState extends PlayerState{
     @Override
     public boolean tryUse(Player player, String input) {
         if (input.equalsIgnoreCase("close")){
-            player.getModel().getView().printMessage("You closed your inventory.");
+            player.getModel().getView().printMessage("You closed your inventory.\n");
             player.setPlayerState(new ExploringState());
             return true;
         }
@@ -91,7 +91,7 @@ public class EquippingState extends PlayerState{
 
     @Override
     public boolean tryLook(Player player) {
-        player.getModel().getView().printMessage("You're too busy looking at your stuff to notice anything else.");
+        player.getModel().getView().printMessage("You're too busy looking at your stuff to notice anything else.\n");
         return false;
     }
 }

@@ -225,7 +225,9 @@ public class Player extends GameModel implements Serializable {
             out.append(" - nothing\n");
         } else {
             for (Item item : inventory) {
-                out.append(" - ").append(item.getName()).append("\n");
+                out.append(" - ")
+                        .append(model.getView().colorItem(item.getName())) // color item name
+                        .append("\n");
             }
         }
 
