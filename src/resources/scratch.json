@@ -2,6 +2,11 @@
   "rooms": [
     {
       "roomName": "start",
+      "roomCutScene": [
+        "cutscene line 1",
+        "cutscene line 2",
+        "cutscene line 3"
+      ],
       "roomDescription": "You are in a dark room with a glowing [terminal] in a corner.",
       "terminalRecipes": [
         {

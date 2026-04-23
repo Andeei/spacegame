@@ -11,6 +11,7 @@ import model.playerstate.ShoppingState;
 import view.GameView;
 
 import java.io.IOException;
+import java.util.Objects;
 import java.util.Set;
 
 public enum GameEngine {
@@ -111,6 +112,7 @@ public enum GameEngine {
             private void renderCurrentScreen() {
             if(player.getPlayerState() instanceof ExploringState) {
                  Room currentRoom = player.getCurrentRoom();
+                 printCutScene(currentRoom);
                  view.welcomeMessage(
                          currentRoom.getRoomDescription(),
                          colorItemDescriptions(currentRoom) + "\n"
@@ -137,6 +139,22 @@ public enum GameEngine {
                 out += view.colorItemDescription(item.getName(), item.getDescription()) + "\n";
             }
             return out;
+        }
+
+        private void printCutScene(Room currentRoom){
+            // print cutscene lines if room has one
+            String line = currentRoom.getNextCutSceneLine();
+            while(!Objects.equals(line, "")){
+                view.printMessage(line + "\n");
+                line = currentRoom.getNextCutSceneLine();
+
+                // wait one second in between each cutscene line
+                try {
+                    Thread.sleep(1000);
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+            }
         }
 
     }

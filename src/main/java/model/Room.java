@@ -13,6 +13,8 @@ import java.util.Map;
 public class Room implements Serializable {
     @JsonProperty( "roomName" )
     private String roomName;
+    @JsonProperty("roomCutScene")
+    private List<String> cutSceneLines = new ArrayList<>();
     @JsonProperty( "roomDescription" )
     private String roomDescription;
     @JsonProperty( "roomItems" )
@@ -171,6 +173,10 @@ public class Room implements Serializable {
     }
 
 
+    public String getNextCutSceneLine(){
+        if(cutSceneLines.isEmpty()) return "";
+        return cutSceneLines.removeFirst();
+    }
 
 
 }
