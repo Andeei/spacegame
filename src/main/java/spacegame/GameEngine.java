@@ -146,14 +146,16 @@ public enum GameEngine {
             String line = currentRoom.getNextCutSceneLine();
             while(!Objects.equals(line, "")){
                 view.printMessage(line + "\n");
-                line = currentRoom.getNextCutSceneLine();
-
                 // wait one second in between each cutscene line
                 try {
-                    Thread.sleep(1000);
+                    // wait time calculated based on num of characters
+                    long waitTime = ((line.length() / 24) + 2) * 1000L;
+                    Thread.sleep(waitTime);
                 } catch (InterruptedException e) {
                     e.printStackTrace();
                 }
+                line = currentRoom.getNextCutSceneLine();
+
             }
         }
 
