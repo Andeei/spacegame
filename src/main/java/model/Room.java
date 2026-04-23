@@ -1,5 +1,6 @@
 package model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import model.enemy.Enemy;
 import model.items.Item;
@@ -98,7 +99,7 @@ public class Room implements Serializable {
             }
         }
     }
-
+    @JsonIgnore
     public boolean hasTerminal() {
         return terminalRecipes != null && !terminalRecipes.isEmpty();
     }
@@ -124,7 +125,7 @@ public class Room implements Serializable {
         }
         return out;
     }
-
+    @JsonIgnore
     public boolean hasAliveEnemies() {
         if (roomEnemies == null) return false;
         for (Enemy enemy : roomEnemies) {
@@ -132,7 +133,7 @@ public class Room implements Serializable {
         }
         return false;
     }
-
+    @JsonIgnore
     public Enemy getFirstAliveEnemy() {
         if (roomEnemies == null) return null;
         for (Enemy enemy : roomEnemies) {

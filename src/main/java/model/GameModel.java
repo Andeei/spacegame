@@ -1,5 +1,6 @@
 package model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import view.GameView;
 
@@ -11,6 +12,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 
 public class GameModel {
+    @JsonIgnore
     private GameView view;
 
     private boolean quitRequested = false;
@@ -102,7 +104,7 @@ public class GameModel {
         }
     }
 
-
+    @JsonIgnore
     public boolean isGameOver() {
         return victory || quitRequested;
     }

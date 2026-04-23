@@ -10,27 +10,38 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
+import com.fasterxml.jackson.databind.DeserializationFeature;
 import commands.Command;
 import model.items.Item;
 import model.items.Weapon;
+import model.items.Armor;
 import model.playerstate.*;
+import view.GameView;
 
 import java.io.*;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Set;
 
-@JsonIgnoreProperties({"gameOver", "rooms"})
+
+@JsonIgnoreProperties(value = {"gameOver", "rooms", "view", "model", "state"}, ignoreUnknown = true)
 /**
  *
  * @author Andrew Nguyen
  */
 public class Player extends GameModel implements Serializable {
-    private transient GameModel model;
+  //  private transient GameModel model;
     private PlayerState state;
+
+    // Band-aid fix, oracle suggest we refactor Player class to be decoupled with GameModel.
+    @JsonIgnore
+    private GameModel model;
 
     @JsonIgnore
     private Room currentRoom;
+
+    @JsonIgnore
+    private PlayerState playerState;
 
     @JsonProperty("currentRoomName")
     private String currentRoomName;
@@ -40,6 +51,18 @@ public class Player extends GameModel implements Serializable {
 
     @JsonProperty("baseAttack")
     private int baseAttack = 1;
+
+    @JsonProperty("baseDefense")
+    private int baseDefense = 0;
+
+    @JsonIgnore
+    private Weapon equippedWeapon;
+
+    @JsonIgnore
+    private Armor equippedHelmet;
+
+    @JsonIgnore
+    private Armor equippedSuit;
 
     public int getHealth() {
         return health;
@@ -58,15 +81,26 @@ public class Player extends GameModel implements Serializable {
     }
 
     public int getAttackPower() {
-        int bestWeaponDamage = 0;
-        for(Item item : inventory) {
-            if (item instanceof Weapon weapon) {
-                bestWeaponDamage = Math.max(bestWeaponDamage, weapon.getBaseDamage());
-            }
+        int weaponDamage = 0;
+        // If player has equipped weapon.
+        if(equippedWeapon != null) {
+            weaponDamage = equippedWeapon.getBaseDamage() + equippedWeapon.getBonusDamage();
         }
-        return baseAttack + bestWeaponDamage;
+        return baseAttack + weaponDamage;
     }
 
+    public int getDefensePower() {
+        int armorBonus = 0;
+
+        if(equippedHelmet != null) {
+            armorBonus += equippedHelmet.getDefenseBonus();
+        }
+        if(equippedSuit != null) {
+            armorBonus += equippedSuit.getDefenseBonus();
+        }
+        return baseDefense + armorBonus;
+    }
+    @JsonIgnore
     public boolean isAlive() {
         return health > 0;
     }
@@ -76,6 +110,35 @@ public class Player extends GameModel implements Serializable {
         this.health = Math.max(0, health - dealt);
         return dealt;
     }
+
+    // Armor functionality
+    public int getBaseDefense() {
+        return baseDefense;
+    }
+
+    public void setBaseDefense(int baseDefense) {
+        this.baseDefense = baseDefense;
+    }
+
+    public Weapon getEquippedWeapon() {
+        return equippedWeapon;
+    }
+
+    public void setEquippedWeapon(Weapon equippedWeapon){
+        this.equippedWeapon = equippedWeapon;
+    }
+
+    public Armor getEquippedHelmet() {
+        return equippedHelmet;
+    }
+
+    public void setEquippedHelmet(Armor equippedHelmet){
+        this.equippedHelmet = equippedHelmet;
+    }
+
+    public Armor getEquippedSuit() {return equippedSuit;}
+
+    public void setEquippedSuit(Armor equippedSuit){this.equippedSuit = equippedSuit;}
 
 
     private final Set<Item> inventory = new HashSet<>();
@@ -119,6 +182,7 @@ public class Player extends GameModel implements Serializable {
         this.model = model;
     }
 
+    @JsonIgnore
     public GameModel getModel(){ return this.model; }
 
     public void setPlayerState(PlayerState state){
@@ -147,6 +211,7 @@ public class Player extends GameModel implements Serializable {
     public void setCurrentRoom( String r ) {
 
         this.currentRoom = model.getRoom( r );
+        this.currentRoomName = r;
         if( currentRoom != null ) {
 
             System.out.println( "Set room to: " + r );
@@ -159,6 +224,33 @@ public class Player extends GameModel implements Serializable {
 
     public Set<Item> getInventory() {
         return inventory;
+    }
+
+    // Added Equipped items display.
+    public String getInventoryDisplay() {
+        StringBuilder out = new StringBuilder();
+
+        out.append("Inventory:\n");
+        if (inventory.isEmpty()) {
+            out.append(" - nothing\n");
+        } else {
+            for (Item item : inventory) {
+                out.append(" - ").append(item.getName()).append("\n");
+            }
+        }
+
+        out.append("\nEquipped:\n");
+        out.append(" - Weapon: ")
+                .append(equippedWeapon == null ? "none" : equippedWeapon.getName())
+                .append("\n");
+        out.append(" - Helmet: ")
+                .append(equippedHelmet == null ? "none" : equippedHelmet.getName())
+                .append("\n");
+        out.append(" - Suit: ")
+                .append(equippedSuit == null ? "none" : equippedSuit.getName())
+                .append("\n");
+
+        return out.toString();
     }
 
 
@@ -239,6 +331,10 @@ public class Player extends GameModel implements Serializable {
             this.currentRoomName = (currentRoom == null) ? this.currentRoomName : currentRoom.getRoomName();
 
             ObjectMapper mapper = new ObjectMapper();
+
+            // Bandaid fix
+            mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+
             mapper.enable(SerializationFeature.INDENT_OUTPUT);
 
             GameState state = new GameState(this, this.model.getRooms());
@@ -252,6 +348,10 @@ public class Player extends GameModel implements Serializable {
 
     public Player deserializeState(GameModel model) throws IOException {
         ObjectMapper obj = new ObjectMapper();
+
+        // Bandaid fix
+        obj.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+
         File file = new File(this.saveFilePath + "save.json");
 
         GameState state = obj.readValue(file, GameState.class);
@@ -261,6 +361,10 @@ public class Player extends GameModel implements Serializable {
 
         Player savedPlayer = state.getPlayer();
         savedPlayer.setModel(model);
+
+        // Save fix.
+        savedPlayer.setState(new ExploringState());
+
 
         // Re-hydrate currentRoom from the saved room name
         String roomName = savedPlayer.getCurrentRoomName();
@@ -276,6 +380,11 @@ public class Player extends GameModel implements Serializable {
         }
 
         return savedPlayer;
+    }
+
+    private void setState(PlayerState state) {
+        this.state = state;
+        this.playerState = state;
     }
 
 

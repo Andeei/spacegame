@@ -58,8 +58,10 @@ public class ShoppingState extends PlayerState{
         return false;
     }
 
+    // Equipping are not available in the terminal.
     @Override
-    public boolean tryEquip(Player player) {
+    public boolean tryEquip(Player player, String target) {
+        player.getModel().getView().printMessage("You can't equip anything while in a terminal.");
         return false;
     }
 
