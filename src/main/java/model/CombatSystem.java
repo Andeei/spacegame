@@ -52,6 +52,9 @@ public class CombatSystem {
             // Check for enemy death (temporary)
             if (!enemy.isAlive()) {
 
+                // sound effect
+                new SoundEffect().playVictorySound();
+
                 System.out.println((enemy.getName()) + (" is defeated!"));
 
                 // Add Plastasteel drops
@@ -85,13 +88,6 @@ public class CombatSystem {
                          + (enemyDamage) + (" damage!"));
                 enemyAttacked = true;
             }
-
-
-
-
-
-
-
 
 
 
