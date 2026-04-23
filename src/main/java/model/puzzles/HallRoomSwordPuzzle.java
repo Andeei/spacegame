@@ -66,8 +66,8 @@ public class HallRoomSwordPuzzle implements PuzzleObserver {
             return;
         }
 
-        // Having the sword is not enough; the player must explicitly use it.
-        player.getModel().getView().printMessage("You have the sword. Type 'use sword' to fight the goblin.");
+        // Having the sword is not enough; the player must use it.
+        player.getModel().getView().printMessage("Your conscience is telling you not to fight the goblin...\n");
         event.markHandled();
         event.cancel();
     }

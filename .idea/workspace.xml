@@ -4,16 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="715f7996-2eb5-41e2-b453-1d17f3358a6e" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/commands/InventoryCommand.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/commands/InventoryCommand.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/Player.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/Player.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/playerstate/ExploringState.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/playerstate/ExploringState.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/commands/InventoryCommand.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/commands/InventoryCommand.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/model/Player.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/Player.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/model/playerstate/ExploringState.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/playerstate/ExploringState.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/model/puzzles/StartRoomLampPuzzle.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/puzzles/StartRoomLampPuzzle.class" afterDir="false" />
-    </list>
+    <list default="true" id="715f7996-2eb5-41e2-b453-1d17f3358a6e" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -133,7 +124,7 @@
       <workItem from="1776235581336" duration="2119000" />
       <workItem from="1776677793763" duration="4537000" />
       <workItem from="1776904929741" duration="238000" />
-      <workItem from="1776905180300" duration="7222000" />
+      <workItem from="1776905180300" duration="7528000" />
     </task>
     <servers />
   </component>
