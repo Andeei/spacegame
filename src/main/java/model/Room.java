@@ -173,7 +173,7 @@ public class Room implements Serializable {
         return false;
     }
 
-
+    @JsonIgnore
     public String getNextCutSceneLine(){
         if(cutSceneLines.isEmpty()) return "";
         return cutSceneLines.removeFirst();

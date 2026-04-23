@@ -112,7 +112,8 @@ public enum GameEngine {
             private void renderCurrentScreen() {
             if(player.getPlayerState() instanceof ExploringState) {
                  Room currentRoom = player.getCurrentRoom();
-                 printCutScene(currentRoom);
+                 // comment out if u wanna skip cutscene for testing
+                 //printCutScene(currentRoom);
                  view.welcomeMessage(
                          currentRoom.getRoomDescription(),
                          colorItemDescriptions(currentRoom) + "\n"
