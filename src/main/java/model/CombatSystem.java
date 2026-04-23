@@ -14,12 +14,11 @@ public class CombatSystem {
 
         int playerAttack = player.getAttackPower();
         boolean firstLoop = true;
-        boolean playerAttacked = false;
-        boolean enemyAttacked = false;
+
 
         while (player.isAlive() && enemy.isAlive()) {
 
-
+            // get current time in ms
             long now = System.currentTimeMillis();
 
 
@@ -28,20 +27,29 @@ public class CombatSystem {
             int playerAttackMs = 1500;
             int enemyAttackMs = 2100;
 
-            // Apply player damage to enemy
-            if (!firstLoop && !playerAttacked && ((now % playerAttackMs) == 0) ) {
+            boolean playerAttacked = false;
+            boolean enemyAttacked = false;
+
+
+            // Player turn - Apply player damage to enemy
+            if (!firstLoop  && ((now % playerAttackMs) == 0) ) {
+
+                // sound effect
+                new SoundEffect().playLaserSound();
+
+                // enemy damage calculation
                 int playerDamage = Math.max(1, playerAttack - enemy.getDefense());
                 enemy.takeDamage(playerDamage);
+
                 // System.out.println("now: " + now);
                 System.out.println(("You hit ") + (enemy.getName())
                          + " for " + (playerDamage) + (" damage!"));
+
                 playerAttacked = true;
-
-                new SoundEffect().playLaserSound();
-
             }
 
-            // Looting logic (temporary)
+
+            // Check for enemy death (temporary)
             if (!enemy.isAlive()) {
 
                 System.out.println((enemy.getName()) + (" is defeated!"));
@@ -62,8 +70,13 @@ public class CombatSystem {
                 break;
             }
 
-            // Apply enemy damage to player
-            if (!firstLoop && !enemyAttacked && ((now % enemyAttackMs) == 0)) {
+
+
+            // Enemy turn - Apply enemy damage to player
+            if ( !firstLoop && now % enemyAttackMs == 0 ) {
+
+                // sound effect
+                new SoundEffect().playHitSound();
 
                 // System.out.println("now: " + now);
                 int enemyDamage = Math.max(0, enemy.getAttack());
@@ -71,8 +84,17 @@ public class CombatSystem {
                 System.out.println((enemy.getName()) + (" hits you for ")
                          + (enemyDamage) + (" damage!"));
                 enemyAttacked = true;
-                new SoundEffect().playHitSound();
             }
+
+
+
+
+
+
+
+
+
+
 
             // player death logic
             if (!player.isAlive()) {
@@ -85,17 +107,14 @@ public class CombatSystem {
                 firstLoop = false;
             }
 
+            // wait until the next MS to start doing stuff
             long nowTemp = now;
             while(nowTemp == now) {
                 now = System.currentTimeMillis();
-                // System.out.println("now: " + now + " ; nowTemp: " + nowTemp);
-                // busy wait until next ms
             }
 
             playerAttacked = false;
             enemyAttacked = false;
-
-
         }
 
     }

@@ -45,4 +45,8 @@ public class SoundEffect {
         playSound("/sfx/laser1.wav");
     }
 
+    public void playVictorySound() {
+        playSound("/sfx/win-sound2.wav");
+    }
+
 }
