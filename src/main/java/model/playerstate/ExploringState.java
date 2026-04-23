@@ -2,6 +2,7 @@ package model.playerstate;
 
 import model.enemy.Enemy;
 import model.*;
+import model.puzzles.PuzzleEvent;
 
 /*
     ExploringState indicates that the player is not in
@@ -20,6 +21,13 @@ public class ExploringState extends PlayerState{
         if(currentRoom == null){
             player.getModel().getView().printMessage("You are nowhere. This is awkward.");
             return false;
+        }
+
+        // Give puzzles a chance to block or replace normal combat.
+        PuzzleEvent fightEvent = PuzzleEvent.beforeFight(player);
+        player.getModel().getPuzzleManager().notifyObservers(fightEvent);
+        if (fightEvent.isCancelled()) {
+            return fightEvent.isHandled();
         }
 
         // Check to ensure the room has an enemy to fight.
@@ -57,6 +65,15 @@ public class ExploringState extends PlayerState{
         Room room = player.getCurrentRoom();
         // check if valid direction
         if (room.getRoomExits().containsKey(dir)) {
+
+            // Give puzzles a chance to block movement before the room changes.
+            PuzzleEvent moveEvent = PuzzleEvent.beforeMove(player, dir);
+            player.getModel().getPuzzleManager().notifyObservers(moveEvent);
+
+            if (moveEvent.isCancelled()) {
+                return moveEvent.isHandled();
+            }
+
             player.setCurrentRoom(room.getRoomExits().get(dir).getTarget());
             player.getCurrentRoom().notifyEnemiesPlayerMoved();
             player.getModel().getView().printMessage("You moved " + dir + "." + "\n" +
@@ -75,10 +92,13 @@ public class ExploringState extends PlayerState{
     public boolean tryTake(Player player, String input) {
         int takenCount = player.takeItems(input);
         if( takenCount > 0 ) {
+            // Adds color to the item name
+            String coloredItem = player.getModel().getView().colorItem(input);
+
             if (takenCount == 1) {
-                player.getModel().getView().printMessage(input + " added to your inventory.");
+                player.getModel().getView().printMessage(coloredItem + " added to your inventory.");
             } else {
-                player.getModel().getView().printMessage(takenCount + " " + input + " added to your inventory.");
+                player.getModel().getView().printMessage(takenCount + " " + coloredItem + " added to your inventory.");
             }
             return true;
         } else {
@@ -108,6 +128,15 @@ public class ExploringState extends PlayerState{
     // Part of terminal functionality.
     @Override
     public boolean tryUse(Player player, String target) {
+
+        // Give puzzles a first chance to handle the item use before default use logic.
+        PuzzleEvent useEvent = PuzzleEvent.useItem(player, target);
+        player.getModel().getPuzzleManager().notifyObservers(useEvent);
+
+        if (useEvent.isHandled()) {
+            return !useEvent.isCancelled();
+        }
+
         if (target.equalsIgnoreCase("terminal")) {
             if (player.getCurrentRoom().hasTerminal()) {
                 player.setPlayerState(new ShoppingState());
@@ -128,7 +157,7 @@ public class ExploringState extends PlayerState{
     @Override
     public boolean tryLook(Player player) {
       Room currentRoom = player.getCurrentRoom();
-      // Check if player is in a room.
+      // Check if the player is in a room.
       if(currentRoom == null) {
           player.getModel().getView().printMessage("You are nowhere. This is awkward.");
           return false;

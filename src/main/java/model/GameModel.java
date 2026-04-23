@@ -2,6 +2,7 @@ package model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import view.GameView;
+import model.puzzles.PuzzleManager;
 
 import java.io.File;
 import java.util.List;
@@ -104,7 +105,8 @@ public class GameModel {
 
 
     public boolean isGameOver() {
-        return victory || quitRequested;
+        // gameOver is set by puzzle failure paths, such as falling or losing to the goblin.
+        return victory || quitRequested || gameOver;
     }
 
     public void setQuitRequested( boolean quit ) {
@@ -124,6 +126,20 @@ public class GameModel {
 
     public void setRooms( List<Room> rooms ) {
         this.rooms = rooms;
+    }
+
+    // Puzzles can end the game without going through the quit command.
+    private boolean gameOver = false;
+
+    // Central observer manager used by commands to notify all active puzzles.
+    private final PuzzleManager puzzleManager = new PuzzleManager();
+
+    public PuzzleManager getPuzzleManager() {
+        return puzzleManager;
+    }
+
+    public void setGameOver(boolean gameOver) {
+        this.gameOver = gameOver;
     }
 
 

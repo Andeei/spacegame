@@ -56,6 +56,7 @@ public class GameView {
         System.out.println("\nAvailable commands:");
         System.out.println("  north/south/east/west           - move in a direction");
         System.out.println("  go/move/walk <direction>        - move in a direction");
+        System.out.println("  use <item>                      - use an item");
         System.out.println("  get/take/grab <item>            - pick up an item");
         System.out.println("  inventory ('inventory')         - check terminal");
         System.out.println("  terminal ('use terminal')       - use the terminal");

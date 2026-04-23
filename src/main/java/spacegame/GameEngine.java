@@ -8,6 +8,8 @@ import model.*;
 import model.items.Item;
 import model.playerstate.ExploringState;
 import model.playerstate.ShoppingState;
+import model.puzzles.StartRoomLampPuzzle;
+import model.puzzles.HallRoomSwordPuzzle;
 import view.GameView;
 
 import java.io.IOException;
@@ -37,6 +39,9 @@ public enum GameEngine {
         model.testPrint();
         player.setCurrentRoom("start");
 
+        // Register puzzle observers once after rooms/items have loaded.
+        model.getPuzzleManager().addObserver(new StartRoomLampPuzzle());
+        model.getPuzzleManager().addObserver(new HallRoomSwordPuzzle());
 
         // testing loading
         view.welcomeMessage("New Game", "Load Save");
@@ -95,8 +100,8 @@ public enum GameEngine {
             if (Set.of("exit", "quit", "esc").contains(input)) {
                 model.setQuitRequested(true);
             }
-            // update current room
-            if (shouldRenderCurrentScreen) {
+            // Do not render another room screen after a puzzle ends the game.
+            if (shouldRenderCurrentScreen && !model.isGameOver()) {
                 renderCurrentScreen();
             }
 

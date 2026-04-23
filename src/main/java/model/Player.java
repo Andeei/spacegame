@@ -201,6 +201,8 @@ public class Player extends GameModel implements Serializable {
 
         this.currentRoom = model.getRoom( r );
         if( currentRoom != null ) {
+            // Keep the serialized room name in sync so puzzle events know the real room.
+            this.currentRoomName = currentRoom.getRoomName();
 
             System.out.println( "Set room to: " + r );
         } else {
