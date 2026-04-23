@@ -62,6 +62,11 @@ public class StartRoomLampPuzzle implements PuzzleObserver {
             Thread.sleep(3000);
             player.getModel().getView().printMessage("The floor swallows you into the darkness.\n");
             Thread.sleep(3000);
+            player.getModel().getView().printMessage("You scream for help.\n");
+            Thread.sleep(3000);
+            player.getModel().getView().printMessage("Darkness clouds your vision.\n");
+            Thread.sleep(3000);
+
             player.getModel().getView().printMessage("--GAME OVER--");
 
         } catch (InterruptedException e) {
