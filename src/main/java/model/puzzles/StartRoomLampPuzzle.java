@@ -2,13 +2,13 @@ package model.puzzles;
 
 import model.Player;
 
-// Puzzle for the start room.
-// The player must take and use the lamp before leaving, or they fall into the hole.
+// concrete observer puzzle for the start room.
+// the player must take and use the lamp before leaving, or they fall into the hole.
 public class StartRoomLampPuzzle implements PuzzleObserver {
     private static final String START_ROOM = "start";
     private static final String LAMP = "lamp";
 
-    // Once true, the player has revealed the hole and can safely leave the room.
+    // once true, the player has revealed the hole and can safely leave the room.
     private boolean lampUsed = false;
 
     @Override
@@ -30,7 +30,7 @@ public class StartRoomLampPuzzle implements PuzzleObserver {
 
         Player player = event.getPlayer();
 
-        // The player has to pick up the lamp before "use lamp" can solve the puzzle.
+        // the player has to pick up the lamp before "use lamp" can solve the puzzle.
         if (player.stringToItem(LAMP) == null) {
             player.getModel().getView().printMessage(
                     "You can't use the " + "\u001B[33m" + "lamp" + "\u001B[0m" + "...did you pick it up?\n");
@@ -48,14 +48,14 @@ public class StartRoomLampPuzzle implements PuzzleObserver {
     }
 
     private void handleBeforeMove(PuzzleEvent event) {
-        // Ignore movement outside the start room or after the lamp has already been used.
+        // ignore movement outside the start room or after the lamp has already been used.
         if (!event.isInRoom(START_ROOM) || lampUsed) {
             return;
         }
 
         Player player = event.getPlayer();
 
-        // Delay between messages so the fall feels like a short scene instead of one print.
+        // delay between messages so the fall feels like a short scene instead of one print.
         try {
             player.getModel().getView().printMessage("You step into the darkness and start falling...\n");
             Thread.sleep(3000);
@@ -76,7 +76,7 @@ public class StartRoomLampPuzzle implements PuzzleObserver {
         // set game over to true, ending the game.
         player.getModel().setGameOver(true);
 
-        // Stop the original move command because the player died before changing rooms.
+        // stop the original move command because the player died before changing rooms.
         event.markHandled();
         event.cancel();
     }

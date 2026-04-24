@@ -9,18 +9,17 @@ import model.items.Weapon;
 import model.playerstate.EncounterState;
 import model.playerstate.ExploringState;
 
-// Puzzle for the hall room.
+// concrete observer puzzle for the hall room.
 // The player must pick up the sword, then use it to fight the goblin.
 public class HallRoomSwordPuzzle implements PuzzleObserver {
 
     private static final String HALL_ROOM = "hall";
     private static final String SWORD = "sword";
-    private static final String SWORD_TYPO = "sowrd";
     private static final String GOBLIN = "goblin";
 
     @Override
     public void onPuzzleEvent(PuzzleEvent event) {
-        // The hall puzzle reacts to the plain "fight" command and to "use sword".
+        // the hall puzzle reacts to the plain "fight" command and to "use sword".
         if (event.getType() == PuzzleEvent.Type.BEFORE_FIGHT) {
             handleBeforeFight(event);
         }
@@ -31,7 +30,7 @@ public class HallRoomSwordPuzzle implements PuzzleObserver {
     }
 
     private void handleBeforeFight(PuzzleEvent event) {
-        // Only intercept fights in the hall.
+        // only intercept fights in the hall.
         if (!event.isInRoom(HALL_ROOM)) {
             return;
         }
@@ -44,7 +43,7 @@ public class HallRoomSwordPuzzle implements PuzzleObserver {
             return;
         }
 
-        // Fighting bare-handed is the failure path for this puzzle.
+        // fighting bare-handed is the failure path for this puzzle.
         if (!hasInventoryItem(player, SWORD)) {
             // Delay between messages so the defeat reads like a short scene.
             try {
@@ -66,13 +65,13 @@ public class HallRoomSwordPuzzle implements PuzzleObserver {
             return;
         }
 
-        // Having the sword is not enough; the player must use it.
+        // having the sword is not enough; the player must use it.
         player.getModel().getView().printMessage("Your conscience is telling you not to fight the goblin...\n");
         event.markHandled();
         event.cancel();
     }
 
-    // Check whether an item with this name is in the player's inventory.
+    // check whether an item with this name is in the player's inventory.
     private boolean hasInventoryItem(Player player, String itemName) {
         for (Item item : player.getInventory()) {
             if (item.getName().equalsIgnoreCase(itemName)) {
@@ -83,7 +82,7 @@ public class HallRoomSwordPuzzle implements PuzzleObserver {
     }
 
     private void handleUseItem(PuzzleEvent event) {
-        // Only "use sword" in the hall belongs to this puzzle.
+        // only "use sword" in the hall belongs to this puzzle.
         if (!event.isInRoom(HALL_ROOM) || !isSwordTarget(event.getTarget())) {
             return;
         }
@@ -91,7 +90,7 @@ public class HallRoomSwordPuzzle implements PuzzleObserver {
         Player player = event.getPlayer();
         Room room = player.getCurrentRoom();
 
-        // The player must take the sword before it can be used.
+        // the player must take the sword before it can be used.
         Item item = findInventoryItem(player, SWORD);
         if (!(item instanceof Weapon sword)) {
             player.getModel().getView().printMessage("You must pick up a weapon...try looking around.\n\n");
@@ -101,7 +100,7 @@ public class HallRoomSwordPuzzle implements PuzzleObserver {
             return;
         }
 
-        // If the goblin is gone, consume the use command but do not start combat.
+        // if the goblin is gone, consume the use command but do not start combat.
         Enemy goblin = findAliveEnemy(room, GOBLIN);
         if (goblin == null) {
             try {
@@ -117,7 +116,7 @@ public class HallRoomSwordPuzzle implements PuzzleObserver {
             return;
         }
 
-        // Equip the sword for this combat so CombatSystem uses the weapon damage.
+        // equip the sword for this combat so CombatSystem uses the weapon damage.
         player.setEquippedWeapon(sword);
         player.setPlayerState(new EncounterState());
 
@@ -137,17 +136,16 @@ public class HallRoomSwordPuzzle implements PuzzleObserver {
         player.setPlayerState(new ExploringState());
         player.getModel().getView().printMessage(result);
 
-        // Mark handled so ExploringState does not print "You can't use sword right now."
+        // mark handled so the ExploringState does not print "You can't use sword right now."
         event.markHandled();
     }
 
-    // Accept the intended command and the common "sowrd" typo.
-    // The inventory lookup still uses the real item name.
+    // accept the command.
     private boolean isSwordTarget(String target) {
-        return SWORD.equals(target) || SWORD_TYPO.equals(target);
+        return SWORD.equals(target);
     }
 
-    // Find an item in the inventory by name and return the actual object.
+    // find an item in the inventory by name and return the actual object.
     private Item findInventoryItem(Player player, String itemName) {
         for (Item item : player.getInventory()) {
             if (item.getName().equalsIgnoreCase(itemName)) {
@@ -157,7 +155,7 @@ public class HallRoomSwordPuzzle implements PuzzleObserver {
         return null;
     }
 
-    // Find the specific enemy this puzzle cares about.
+    // find the specific enemy this puzzle cares about.
     private Enemy findAliveEnemy(Room room, String enemyName) {
         if (room == null) {
             return null;

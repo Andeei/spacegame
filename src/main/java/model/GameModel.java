@@ -131,10 +131,10 @@ public class GameModel {
         this.rooms = rooms;
     }
 
-    // Puzzles can end the game without going through the quit command.
+    // puzzle can end the game.
     private boolean gameOver = false;
 
-    // Central observer manager used by commands to notify all active puzzles.
+    // commands that notify the puzzle manager of events.
     private final PuzzleManager puzzleManager = new PuzzleManager();
 
     public PuzzleManager getPuzzleManager() {

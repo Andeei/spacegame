@@ -3,8 +3,8 @@ package model.puzzles;
 import model.Player;
 import java.util.Locale;
 
-// Carries one player action to puzzle observers.
-// The Core Item puzzles can mark an event handled or cancelled to control normal command flow.
+// carries one player action to puzzle observers.
+// the Core Item puzzles can mark an event handled or cancelled to control normal command flow.
 public class PuzzleEvent {
 
     // Events are sent before or during actions that puzzles may need to intercept.
@@ -58,6 +58,7 @@ public class PuzzleEvent {
         );
     }
 
+    // the following list are getters
     public Type getType() {
         return type;
     }
