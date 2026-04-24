@@ -1,5 +1,6 @@
 package model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import model.enemy.Enemy;
 import model.items.Item;
@@ -13,6 +14,8 @@ import java.util.Map;
 public class Room implements Serializable {
     @JsonProperty( "roomName" )
     private String roomName;
+    @JsonProperty("roomCutScene")
+    private List<String> cutSceneLines = new ArrayList<>();
     @JsonProperty( "roomDescription" )
     private String roomDescription;
     @JsonProperty( "roomItems" )
@@ -96,7 +99,7 @@ public class Room implements Serializable {
             }
         }
     }
-
+    @JsonIgnore
     public boolean hasTerminal() {
         return terminalRecipes != null && !terminalRecipes.isEmpty();
     }
@@ -122,7 +125,7 @@ public class Room implements Serializable {
         }
         return out;
     }
-
+    @JsonIgnore
     public boolean hasAliveEnemies() {
         if (roomEnemies == null) return false;
         for (Enemy enemy : roomEnemies) {
@@ -130,7 +133,7 @@ public class Room implements Serializable {
         }
         return false;
     }
-
+    @JsonIgnore
     public Enemy getFirstAliveEnemy() {
         if (roomEnemies == null) return null;
         for (Enemy enemy : roomEnemies) {
@@ -170,7 +173,11 @@ public class Room implements Serializable {
         return false;
     }
 
-
+    @JsonIgnore
+    public String getNextCutSceneLine(){
+        if(cutSceneLines.isEmpty()) return "";
+        return cutSceneLines.removeFirst();
+    }
 
 
 }

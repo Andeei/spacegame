@@ -10,28 +10,38 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
+import com.fasterxml.jackson.databind.DeserializationFeature;
 import commands.Command;
 import model.items.Item;
 import model.items.Weapon;
 import model.items.Armor;
 import model.playerstate.*;
+import view.GameView;
 
 import java.io.*;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Set;
 
-@JsonIgnoreProperties({"gameOver", "rooms"})
+
+@JsonIgnoreProperties(value = {"gameOver", "rooms", "view", "model", "state"}, ignoreUnknown = true)
 /**
  *
  * @author Andrew Nguyen
  */
 public class Player extends GameModel implements Serializable {
-    private transient GameModel model;
+  //  private transient GameModel model;
     private PlayerState state;
+
+    // Band-aid fix, oracle suggest we refactor Player class to be decoupled with GameModel.
+    @JsonIgnore
+    private GameModel model;
 
     @JsonIgnore
     private Room currentRoom;
+
+    @JsonIgnore
+    private PlayerState playerState;
 
     @JsonProperty("currentRoomName")
     private String currentRoomName;
@@ -40,7 +50,7 @@ public class Player extends GameModel implements Serializable {
     private int health = 20;
 
     @JsonProperty("baseAttack")
-    private int baseAttack = 5;
+    private int baseAttack = 1;
 
     @JsonProperty("baseDefense")
     private int baseDefense = 0;
@@ -90,7 +100,7 @@ public class Player extends GameModel implements Serializable {
         }
         return baseDefense + armorBonus;
     }
-
+    @JsonIgnore
     public boolean isAlive() {
         return health > 0;
     }
@@ -132,7 +142,7 @@ public class Player extends GameModel implements Serializable {
 
 
     private final Set<Item> inventory = new HashSet<>();
-    private final String saveFilePath = "src/main/java/resources/";
+    private final String saveFilePath = "src/resources/";
 
     // Counts total number of plastasteel items in inventory.
     public int countPlastasteel() {
@@ -172,6 +182,7 @@ public class Player extends GameModel implements Serializable {
         this.model = model;
     }
 
+    @JsonIgnore
     public GameModel getModel(){ return this.model; }
 
     public void setPlayerState(PlayerState state){
@@ -200,6 +211,7 @@ public class Player extends GameModel implements Serializable {
     public void setCurrentRoom( String r ) {
 
         this.currentRoom = model.getRoom( r );
+        this.currentRoomName = r;
         if( currentRoom != null ) {
             // Keep the serialized room name in sync so puzzle events know the real room.
             this.currentRoomName = currentRoom.getRoomName();
@@ -323,6 +335,10 @@ public class Player extends GameModel implements Serializable {
             this.currentRoomName = (currentRoom == null) ? this.currentRoomName : currentRoom.getRoomName();
 
             ObjectMapper mapper = new ObjectMapper();
+
+            // Bandaid fix
+            mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+
             mapper.enable(SerializationFeature.INDENT_OUTPUT);
 
             GameState state = new GameState(this, this.model.getRooms());
@@ -336,6 +352,10 @@ public class Player extends GameModel implements Serializable {
 
     public Player deserializeState(GameModel model) throws IOException {
         ObjectMapper obj = new ObjectMapper();
+
+        // Bandaid fix
+        obj.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+
         File file = new File(this.saveFilePath + "save.json");
 
         GameState state = obj.readValue(file, GameState.class);
@@ -345,6 +365,10 @@ public class Player extends GameModel implements Serializable {
 
         Player savedPlayer = state.getPlayer();
         savedPlayer.setModel(model);
+
+        // Save fix.
+        savedPlayer.setState(new ExploringState());
+
 
         // Re-hydrate currentRoom from the saved room name
         String roomName = savedPlayer.getCurrentRoomName();
@@ -360,6 +384,11 @@ public class Player extends GameModel implements Serializable {
         }
 
         return savedPlayer;
+    }
+
+    private void setState(PlayerState state) {
+        this.state = state;
+        this.playerState = state;
     }
 
 

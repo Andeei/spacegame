@@ -23,6 +23,9 @@ public class Weapon extends Item {
     @JsonProperty( "bonusDamage" )
     private int bonusDamage;
 
+    // attack speed in seconds
+    private float attackSpeed;
+
     public Weapon() {
 
     }

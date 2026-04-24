@@ -16,7 +16,7 @@ public class CombatSystem {
         while(player.isAlive() && enemy.isAlive()) {
             int playerDamage = Math.max(1, playerAttack - enemy.getDefense());
             enemy.takeDamage(playerDamage);
-            out.append("You hit ").append(enemy.getName()).append(" ")
+            out.append("You hit ").append(enemy.getName())
                     .append(playerDamage).append(" damage!\n");
 
             if(!enemy.isAlive()) {

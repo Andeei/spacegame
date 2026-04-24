@@ -1,0 +1,125 @@
+{
+  "player" : {
+    "inventory" : [ {
+      "type" : "weapon",
+      "name" : "sword",
+      "weight" : 4.0,
+      "description" : "A dull sword is nearby.",
+      "heldDescription" : "Not that sharp",
+      "baseDamage" : 0,
+      "bonusDamage" : 0
+    }, {
+      "type" : "armor",
+      "name" : "bump helmet",
+      "weight" : 3.0,
+      "description" : "A bump helmet.",
+      "heldDescription" : "Feels protective.",
+      "defenseBonus" : 2,
+      "slot" : "HELMET"
+    } ],
+    "attackPower" : 1,
+    "defensePower" : 0,
+    "inventoryDisplay" : "Inventory:\n - sword\n - bump helmet\n\nEquipped:\n - Weapon: none\n - Helmet: none\n - Suit: none\n",
+    "currentDescription" : "You are in a dark hallway with flickering torches.\n\nA nasty goblin blocks your path.\n",
+    "currentRoomName" : "hall",
+    "health" : 20,
+    "baseAttack" : 1,
+    "baseDefense" : 0
+  },
+  "rooms" : [ {
+    "roomName" : "start",
+    "roomDescription" : "You are in a dark room with a glowing [terminal] in a corner.",
+    "roomItems" : [ {
+      "type" : "misc",
+      "name" : "lamp",
+      "weight" : 2.0,
+      "description" : "There is an old rusty lamp here.",
+      "heldDescription" : "It sounds like there is some oil left"
+    }, {
+      "type" : "key",
+      "name" : "key",
+      "weight" : 1.0,
+      "description" : "There is a shiny key on the ground here.",
+      "heldDescription" : "A small gold key",
+      "keyId" : "treasureKey"
+    }, {
+      "type" : "armor",
+      "name" : "kevlar suit",
+      "weight" : 2.0,
+      "description" : "A kevlar suit.",
+      "heldDescription" : "Feels warm.",
+      "defenseBonus" : 1,
+      "slot" : "SUIT"
+    } ],
+    "roomExits" : {
+      "north" : {
+        "target" : "hall",
+        "locked" : false,
+        "exitKeyId" : ""
+      }
+    },
+    "roomEnemies" : [ ],
+    "terminalRecipes" : [ {
+      "item" : {
+        "type" : "weapon",
+        "name" : "plasma-cutter",
+        "weight" : 3.0,
+        "description" : "A plasma sword used for cutting.",
+        "heldDescription" : "The sword hums and is warm to use",
+        "baseDamage" : 12,
+        "bonusDamage" : 0
+      },
+      "cost" : 2
+    }, {
+      "item" : {
+        "type" : "consumable",
+        "name" : "nano-vial",
+        "weight" : 0.5,
+        "description" : "A health vial filled with medical nanobots.",
+        "heldDescription" : "Disposable vial heals 10 hp.",
+        "healingAmount" : 10
+      },
+      "cost" : 1
+    } ]
+  }, {
+    "roomName" : "hall",
+    "roomDescription" : "You are in a dark hallway with flickering torches.",
+    "roomItems" : [ ],
+    "roomExits" : {
+      "south" : {
+        "target" : "start",
+        "locked" : false,
+        "exitKeyId" : ""
+      },
+      "east" : {
+        "target" : "treasure",
+        "locked" : true,
+        "exitKeyId" : "treasureKey"
+      }
+    },
+    "roomEnemies" : [ {
+      "alive" : true,
+      "name" : "goblin",
+      "description" : "A nasty goblin blocks your path.",
+      "health" : 8,
+      "attack" : 3,
+      "defense" : 1,
+      "dropCount" : 3,
+      "roomId" : "hall"
+    } ],
+    "terminalRecipes" : [ ]
+  }, {
+    "roomName" : "treasure",
+    "roomDescription" : "You found the treasure! You win!",
+    "roomItems" : [ ],
+    "roomExits" : {
+      "west" : {
+        "target" : "hall",
+        "locked" : true,
+        "exitKeyId" : "treasureKey"
+      }
+    },
+    "roomEnemies" : [ ],
+    "terminalRecipes" : [ ]
+  } ]
+}
