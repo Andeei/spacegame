@@ -233,13 +233,13 @@ public class Player extends GameModel implements Serializable {
 
         out.append("\nEquipped:\n");
         out.append(" - Weapon: ")
-                .append(equippedWeapon == null ? "none" : equippedWeapon.getName())
+                .append(equippedWeapon == null ? "none" : model.getView().colorItem(equippedWeapon.getName()))
                 .append("\n");
         out.append(" - Helmet: ")
-                .append(equippedHelmet == null ? "none" : equippedHelmet.getName())
+                .append(equippedHelmet == null ? "none" : model.getView().colorItem(equippedHelmet.getName()))
                 .append("\n");
         out.append(" - Suit: ")
-                .append(equippedSuit == null ? "none" : equippedSuit.getName())
+                .append(equippedSuit == null ? "none" : model.getView().colorItem(equippedSuit.getName()))
                 .append("\n");
 
         return out.toString();

@@ -22,7 +22,7 @@ public class StartRoomLampPuzzle implements PuzzleObserver {
             handleBeforeMove(event);
         }
     }
-
+    // method to handle the use item event
     private void handleUseItem(PuzzleEvent event) {
         if (!event.isInRoom(START_ROOM) || !event.getTarget().equals(LAMP)) {
             return;
@@ -33,8 +33,7 @@ public class StartRoomLampPuzzle implements PuzzleObserver {
         // The player has to pick up the lamp before "use lamp" can solve the puzzle.
         if (player.stringToItem(LAMP) == null) {
             player.getModel().getView().printMessage(
-                    "You can't use the lamp...did you pick it up?"
-            );
+                    "You can't use the " + "\u001B[33m" + "lamp" + "\u001B[0m" + "...did you pick it up?\n");
             event.markHandled();
             event.cancel();
             return;
@@ -62,9 +61,9 @@ public class StartRoomLampPuzzle implements PuzzleObserver {
             Thread.sleep(3000);
             player.getModel().getView().printMessage("The floor swallows you into the darkness.\n");
             Thread.sleep(3000);
-            player.getModel().getView().printMessage("You scream for help.\n");
-            Thread.sleep(3000);
             player.getModel().getView().printMessage("Darkness clouds your vision.\n");
+            Thread.sleep(3000);
+            player.getModel().getView().printMessage("You scream for help.\n");
             Thread.sleep(3000);
 
             player.getModel().getView().printMessage("--GAME OVER--");
@@ -72,7 +71,7 @@ public class StartRoomLampPuzzle implements PuzzleObserver {
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
-        // Kill the player.
+        // kill the player.
         player.setHealth(0);
         // set game over to true, ending the game.
         player.getModel().setGameOver(true);
