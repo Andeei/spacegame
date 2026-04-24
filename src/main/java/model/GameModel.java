@@ -75,6 +75,7 @@ public class GameModel {
         } catch ( IOException e ) {
             System.err.println( "Failed to load from JSON: " + e.getMessage() );
             e.printStackTrace();
+            System.exit( 1 );
         }
     }
 
