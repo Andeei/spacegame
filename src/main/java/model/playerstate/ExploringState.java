@@ -82,7 +82,7 @@ public class ExploringState extends PlayerState{
             return true;
 
         } else {
-            player.getModel().getView().printMessage("You can't move " + dir + " from here.");
+            player.getModel().getView().printMessage("You can't move " + dir + " from here.\n");
             return false;
         }
     }

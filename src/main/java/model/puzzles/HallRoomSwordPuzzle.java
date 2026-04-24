@@ -121,7 +121,8 @@ public class HallRoomSwordPuzzle implements PuzzleObserver {
         player.setEquippedWeapon(sword);
         player.setPlayerState(new EncounterState());
 
-        String result = CombatSystem.fight(player, goblin);
+        CombatSystem.fight(player, goblin);
+        String result = "";
 
         if (!goblin.isAlive()) {
             room.removeEnemy(goblin);
