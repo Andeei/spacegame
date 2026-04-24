@@ -6,6 +6,7 @@
   <component name="ChangeListManager">
     <list default="true" id="715f7996-2eb5-41e2-b453-1d17f3358a6e" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/Player.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/Player.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/model/puzzles/StartRoomLampPuzzle.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/puzzles/StartRoomLampPuzzle.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/commands/EquipCommand.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/commands/EquipCommand.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/commands/FightCommand.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/commands/FightCommand.class" afterDir="false" />
@@ -13,6 +14,7 @@
       <change beforePath="$PROJECT_DIR$/target/classes/handlers/HandlerChain.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/handlers/HandlerChain.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/model/CombatSystem.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/CombatSystem.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/model/GameModel.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/GameModel.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/Player.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/Player.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/model/items/Armor$ArmorSlot.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/items/Armor$ArmorSlot.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/model/items/Armor.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/items/Armor.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/model/items/Item.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/items/Item.class" afterDir="false" />
