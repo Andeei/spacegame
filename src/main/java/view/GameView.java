@@ -1,5 +1,8 @@
 package view;
 
+import model.Room;
+
+import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -137,6 +140,28 @@ public class GameView {
         // i wanted to have this take a string array but it didnt work :<
         System.out.println( "\n" + lines );
 
+    }
+
+    public void printCutScene(Room currentRoom) {
+        // print cutscene lines if room has one
+        String line = currentRoom.getNextCutSceneLine();
+
+        // check for not viewing
+        if (!currentRoom.getViewedCutScene()) {
+            while (!Objects.equals(line, "")) {
+                this.printMessage(line + "\n");
+                // wait one second in between each cutscene line
+                try {
+                    // wait time calculated based on num of characters
+                    long waitTime = ((line.length() / 24) + 2) * 1000L;
+                    Thread.sleep(1000);
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+                line = currentRoom.getNextCutSceneLine();
+            }
+            currentRoom.setViewedCutScene(true);
+        }
     }
 
 
