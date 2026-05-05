@@ -141,7 +141,7 @@ public class Player extends GameModel implements Serializable {
     public void setEquippedSuit(Armor equippedSuit){this.equippedSuit = equippedSuit;}
 
 
-    private final Set<Item> inventory = new HashSet<>();
+    private Set<Item> inventory = new HashSet<>();
     private final String saveFilePath = "src/resources/";
 
     // Counts total number of plastasteel items in inventory.
@@ -226,6 +226,14 @@ public class Player extends GameModel implements Serializable {
         return inventory;
     }
 
+    public void setInventory(Set<Item> inventory) {
+        if (inventory == null) {
+            this.inventory = new HashSet<>();
+        } else {
+            this.inventory = inventory;
+        }
+    }
+
     // Added Equipped items display.
     public String getInventoryDisplay() {
         StringBuilder out = new StringBuilder();
@@ -279,7 +287,16 @@ public class Player extends GameModel implements Serializable {
 
     // used to undo takeItem and to remove item from inventory when used
     public boolean removeItem(String item) {
+        // Safeguard against null pointers.
+        if (currentRoom == null || item == null) {
+            return false;
+        }
+
         Item itemToRemove = this.stringToItem(item);
+        // If item is null, then the item is not available.
+        if (itemToRemove == null) {
+            return false;
+        }
         if (this.hasItem(itemToRemove)) {
             inventory.remove(itemToRemove);
             currentRoom.getRoomItems().add(itemToRemove);

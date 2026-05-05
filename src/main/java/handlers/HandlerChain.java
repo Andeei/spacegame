@@ -19,6 +19,7 @@ public class HandlerChain {
         CommandHandler use = new UseHandler(player);
         CommandHandler buy = new BuyHandler(player);
         CommandHandler equip = new EquipHandler(player);
+        CommandHandler remove = new RemoveHandler(player);
         CommandHandler unknown = new UnknownHandler(player);
 
 
@@ -30,7 +31,8 @@ public class HandlerChain {
         save.setNext( fight );
         fight.setNext( use );
         use.setNext( equip );
-        equip.setNext( buy );
+        equip.setNext( remove );
+        remove.setNext( buy );
         buy.setNext( unknown );
 
 

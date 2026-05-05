@@ -9,6 +9,12 @@
       "baseDamage" : 0,
       "bonusDamage" : 0
     }, {
+      "type" : "misc",
+      "name" : "lamp",
+      "weight" : 2.0,
+      "description" : "There is an old rusty lamp here.",
+      "heldDescription" : "It sounds like there is some oil left"
+    }, {
       "type" : "armor",
       "name" : "bump helmet",
       "weight" : 3.0,
@@ -18,9 +24,9 @@
       "slot" : "HELMET"
     } ],
     "attackPower" : 1,
-    "defensePower" : 0,
-    "inventoryDisplay" : "Inventory:\n - sword\n - bump helmet\n\nEquipped:\n - Weapon: none\n - Helmet: none\n - Suit: none\n",
     "currentDescription" : "You are in a dark hallway with flickering torches.\n\nA nasty goblin blocks your path.\n",
+    "defensePower" : 0,
+    "inventoryDisplay" : "Inventory:\n - sword\n - lamp\n - bump helmet\n\nEquipped:\n - Weapon: none\n - Helmet: none\n - Suit: none\n",
     "currentRoomName" : "hall",
     "health" : 20,
     "baseAttack" : 1,
@@ -30,12 +36,6 @@
     "roomName" : "start",
     "roomDescription" : "You are in a dark room with a glowing [terminal] in a corner.",
     "roomItems" : [ {
-      "type" : "misc",
-      "name" : "lamp",
-      "weight" : 2.0,
-      "description" : "There is an old rusty lamp here.",
-      "heldDescription" : "It sounds like there is some oil left"
-    }, {
       "type" : "key",
       "name" : "key",
       "weight" : 1.0,
