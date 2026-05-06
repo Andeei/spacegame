@@ -5,13 +5,13 @@ import model.entities.enemy.RandEnemy;
 import view.SoundEffect;
 
 public class CombatSystem {
-    public static void fight(Player player, Enemy enemy) {
+    public static void fight(Player player, RandEnemy enemy) {
         if (player == null || enemy == null) {
             System.out.println( "Combat cannot start." );
         }
 
         // StringBuilder out = new StringBuilder();
-        System.out.println(("A wild ") + (enemy.getName()) + (" appears!\n"));
+        System.out.println(("A wild") + (enemy.getName()) + (" appears!\n"));
 
         int playerAttack = player.getAttackPower();
         boolean firstLoop = true;
@@ -107,7 +107,7 @@ public class CombatSystem {
     } // end of fight()
 
 
-    public static void printCombat(Player player, Enemy enemy, String str) {
+    public static void printCombat(Player player, RandEnemy enemy, String str) {
         int offset1 = 28;
         int offset2 = 28;
 

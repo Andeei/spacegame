@@ -2,8 +2,6 @@
   "rooms": [
     {
       "roomName": "start",
-      "roomTheme": "OUTSKIRTS",
-      "viewedCutScene": false,
       "roomCutScene": [
         "Date: 25 Jan. 42026",
         "You were resting in your cell when you heard the jangling of keys. An officer opens your door.",
@@ -94,14 +92,26 @@
     },
     {
       "roomName": "hall",
-      "roomTheme": "OUTSKIRTS",
       "roomDescription": "You are in a dark hallway with flickering torches.",
-      "weaponChance" : 100,
       "roomItems": [
+        {
+          "type": "weapon",
+          "name": "sword",
+          "weight": 4.0,
+          "description": "A dull sword is nearby.",
+          "heldDescription": "Not that sharp"
+        }
       ],
-      "enemyChance" : 100,
       "roomEnemies": [
-
+        {
+          "name": "goblin",
+          "type": "outskirts",
+          "description": "A nasty goblin blocks your path.",
+          "health": 8,
+          "attack": 3,
+          "defense": 1,
+          "dropCount": 3
+        }
       ],
       "roomExits": {
         "south": {
@@ -116,7 +126,6 @@
     },
     {
       "roomName": "treasure",
-      "roomTheme": "OUTSKIRTS",
       "roomDescription": "You found the treasure! You win!",
       "roomItems": [
       ],

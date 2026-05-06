@@ -6,11 +6,37 @@
   <component name="ChangeListManager">
     <list default="true" id="b2f734ce-46a3-4962-8e63-ac61bdd88233" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/CombatSystem.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/CombatSystem.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/Room.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/Room.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/enemy/ChaseEnemy.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/entities/enemy/ChaseEnemy.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/enemy/Enemy.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/entities/enemy/Enemy.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/enemy/EnemyObserver.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/entities/enemy/EnemyObserver.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/enemy/PatrolEnemy.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/entities/enemy/PatrolEnemy.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/playerstate/ExploringState.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/playerstate/ExploringState.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/view/SoundEffect.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/SoundEffect.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/save.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/scratch.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/scratch.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/CombatSystem.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/CombatSystem.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/GameModel.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/GameModel.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/Player.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/Player.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/Room.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/Room.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/Stats.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/Stats.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/enemy/ChaseEnemy.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/enemy/Enemy.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/enemy/EnemyObserver.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/enemy/PatrolEnemy.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/playerstate/ExploringState.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/playerstate/ExploringState.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/save.json" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/save.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/scratch.json" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/scratch.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/view/SoundEffect.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/view/SoundEffect.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="EmbeddingIndexingInfo">
+    <option name="cachedIndexableFilesCount" value="88" />
   </component>
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
@@ -49,6 +75,8 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "Application.Spacegame.executor": "Run",
+    "Application.Unnamed.executor": "Run",
+    "Maven.spacegame.executor": "Run",
     "RunOnceActivity.MCP Project settings loaded": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
@@ -57,7 +85,7 @@
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "master",
+    "git-widget-placeholder": "combat2",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
     "node.js.detected.package.eslint": "true",
@@ -65,15 +93,25 @@
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "preferences.lookFeel",
+    "settings.editor.selected.configurable": "terminal",
     "to.speed.mode.migration.done": "true",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/main" />
       <recent name="$PROJECT_DIR$/src" />
     </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="Unnamed" type="Application" factoryName="Application" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="spacegame.Spacegame" />
+      <module name="spacegame" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
@@ -98,7 +136,10 @@
       <workItem from="1773779487021" duration="4000" />
       <workItem from="1773786982627" duration="1215000" />
       <workItem from="1774409977229" duration="8786000" />
-      <workItem from="1775772826456" duration="14823000" />
+      <workItem from="1775772826456" duration="26583000" />
+      <workItem from="1776975502672" duration="11873000" />
+      <workItem from="1777246753317" duration="1085000" />
+      <workItem from="1778034986372" duration="5081000" />
     </task>
     <servers />
   </component>
@@ -127,5 +168,9 @@
         </entry>
       </map>
     </option>
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
   </component>
 </project>
