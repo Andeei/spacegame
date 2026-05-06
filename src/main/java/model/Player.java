@@ -66,10 +66,13 @@ public class Player extends GameModel implements Serializable {
     @JsonProperty("XP")
     private int XP = 0;
 
+    @JsonProperty("playerActivity")
+    private PlayerActivity data;
+
+    public PlayerActivity getData() { return data; };
+
     @JsonIgnore
     private int level;
-
-
 
     private Weapon equippedWeapon;
 
@@ -161,11 +164,6 @@ public class Player extends GameModel implements Serializable {
     public Armor getEquippedSuit() {return equippedSuit;}
 
     public void setEquippedSuit(Armor equippedSuit){this.equippedSuit = equippedSuit;}
-
-
-
-
-
 
 
 

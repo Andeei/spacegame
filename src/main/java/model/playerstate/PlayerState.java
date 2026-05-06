@@ -1,7 +1,9 @@
 package model.playerstate;
 
+import model.AchievementSystem;
 import model.CommandExe;
 import model.Player;
+import model.PlayerActivity;
 
 /*
     If a method is not valid within a certain concrete state,
@@ -18,6 +20,8 @@ import model.Player;
  */
 public abstract class PlayerState {
 
+    private AchievementSystem achievementSystem;
+
     public abstract boolean tryFight(Player player);
     public abstract boolean tryMove(Player player,  String dir);
     public abstract boolean tryTake(Player player, String input);
@@ -27,4 +31,12 @@ public abstract class PlayerState {
     public abstract boolean tryUse(Player player, String input);
     public abstract boolean tryLook(Player player);
     public abstract boolean tryUpgrade(Player player, int choice);
+
+    public void notifyChanges(PlayerActivity data){
+        this.achievementSystem.notify(data);
+    }
+
+    public AchievementSystem getAchievementSystem() {
+        return achievementSystem;
+    }
 }
