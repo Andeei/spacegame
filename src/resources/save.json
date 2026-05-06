@@ -2,18 +2,41 @@
   "player" : {
     "inventory" : [ {
       "type" : "weapon",
-      "name" : "sword",
-      "weight" : 4.0,
-      "description" : "A dull sword is nearby.",
-      "heldDescription" : "Not that sharp",
-      "baseDamage" : 0,
-      "bonusDamage" : 0
-    }, {
+      "name" : "rock",
+      "weight" : 1.0,
+      "description" : "There's a rock.",
+      "heldDescription" : "The rock fits well in your hand.",
+      "baseDamage" : 2,
+      "bonusDamage" : 2
+    } ],
+    "defensePower" : 0,
+    "attackPower" : 5,
+    "inventoryDisplay" : "Inventory:\n - rock\n\nEquipped:\n - Weapon: rock\n - Helmet: none\n - Suit: none\n",
+    "currentDescription" : "You are in a dark hallway with flickering torches.\n\nThere is a creature that looks like a large, mutated ant.\nThere is a creature that looks like a large, mutated ant.\nThere is a creature that looks like a large, mutated ant.\n",
+    "currentRoomName" : "hall",
+    "health" : 20,
+    "baseAttack" : 1,
+    "baseDefense" : 0
+  },
+  "rooms" : [ {
+    "roomName" : "start",
+    "roomTheme" : "OUTSKIRTS",
+    "viewedCutScene" : true,
+    "roomCutScene" : [ ],
+    "roomDescription" : "You are in a dark room with a glowing [terminal] in a corner.",
+    "roomItems" : [ {
       "type" : "misc",
       "name" : "lamp",
       "weight" : 2.0,
       "description" : "There is an old rusty lamp here.",
       "heldDescription" : "It sounds like there is some oil left"
+    }, {
+      "type" : "key",
+      "name" : "key",
+      "weight" : 1.0,
+      "description" : "There is a shiny key on the ground here.",
+      "heldDescription" : "A small gold key",
+      "keyId" : "treasureKey"
     }, {
       "type" : "armor",
       "name" : "bump helmet",
@@ -22,26 +45,6 @@
       "heldDescription" : "Feels protective.",
       "defenseBonus" : 2,
       "slot" : "HELMET"
-    } ],
-    "attackPower" : 1,
-    "currentDescription" : "You are in a dark hallway with flickering torches.\n\nA nasty goblin blocks your path.\n",
-    "defensePower" : 0,
-    "inventoryDisplay" : "Inventory:\n - sword\n - lamp\n - bump helmet\n\nEquipped:\n - Weapon: none\n - Helmet: none\n - Suit: none\n",
-    "currentRoomName" : "hall",
-    "health" : 20,
-    "baseAttack" : 1,
-    "baseDefense" : 0
-  },
-  "rooms" : [ {
-    "roomName" : "start",
-    "roomDescription" : "You are in a dark room with a glowing [terminal] in a corner.",
-    "roomItems" : [ {
-      "type" : "key",
-      "name" : "key",
-      "weight" : 1.0,
-      "description" : "There is a shiny key on the ground here.",
-      "heldDescription" : "A small gold key",
-      "keyId" : "treasureKey"
     }, {
       "type" : "armor",
       "name" : "kevlar suit",
@@ -83,6 +86,9 @@
     } ]
   }, {
     "roomName" : "hall",
+    "roomTheme" : "OUTSKIRTS",
+    "viewedCutScene" : true,
+    "roomCutScene" : [ ],
     "roomDescription" : "You are in a dark hallway with flickering torches.",
     "roomItems" : [ ],
     "roomExits" : {
@@ -99,17 +105,38 @@
     },
     "roomEnemies" : [ {
       "alive" : true,
-      "name" : "goblin",
-      "description" : "A nasty goblin blocks your path.",
-      "health" : 8,
+      "name" : "Worker Insect",
+      "description" : "There is a creature that looks like a large, mutated ant.",
+      "health" : 3,
+      "attack" : 4,
+      "defense" : 3,
+      "dropCount" : 2,
+      "roomId" : "hall"
+    }, {
+      "alive" : true,
+      "name" : "Worker Insect",
+      "description" : "There is a creature that looks like a large, mutated ant.",
+      "health" : 3,
+      "attack" : 2,
+      "defense" : 4,
+      "dropCount" : 2,
+      "roomId" : "hall"
+    }, {
+      "alive" : true,
+      "name" : "Worker Insect",
+      "description" : "There is a creature that looks like a large, mutated ant.",
+      "health" : 4,
       "attack" : 3,
-      "defense" : 1,
-      "dropCount" : 3,
+      "defense" : 4,
+      "dropCount" : 2,
       "roomId" : "hall"
     } ],
     "terminalRecipes" : [ ]
   }, {
     "roomName" : "treasure",
+    "roomTheme" : "OUTSKIRTS",
+    "viewedCutScene" : false,
+    "roomCutScene" : [ ],
     "roomDescription" : "You found the treasure! You win!",
     "roomItems" : [ ],
     "roomExits" : {

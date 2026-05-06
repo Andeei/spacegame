@@ -11,6 +11,7 @@ import model.playerstate.ShoppingState;
 import view.GameView;
 
 import java.io.IOException;
+import java.util.Objects;
 import java.util.Set;
 
 public enum GameEngine {
@@ -43,11 +44,9 @@ public enum GameEngine {
 
         String inpt = controller.getInput();
 
-        if (inpt.equals("load")) {
+        if (inpt.equals("load") || inpt.equals("load save")) {
             this.player = player.deserializeState(model);
             this.controller.setPlayer(this.player);
-
-
         }
         // sparkling message after game start
         view.showSparkleMessage("Would you like instructions? (Please type 'help' or 'h' now or anytime during the game) or type 'start' to begin");
@@ -66,6 +65,7 @@ public enum GameEngine {
 
         view.printMessage("-".repeat(50));
         renderCurrentScreen();
+        controller.flushInput();
         // int turns = 0;
 
         while (!model.isGameOver()) {
@@ -98,6 +98,7 @@ public enum GameEngine {
             // update current room
             if (shouldRenderCurrentScreen) {
                 renderCurrentScreen();
+                controller.flushInput();
             }
 
         }
@@ -111,6 +112,9 @@ public enum GameEngine {
             private void renderCurrentScreen() {
             if(player.getPlayerState() instanceof ExploringState) {
                  Room currentRoom = player.getCurrentRoom();
+
+                 // comment out if u wanna skip cutscene for testing
+                 view.printCutScene(currentRoom);
                  view.welcomeMessage(
                          currentRoom.getRoomDescription(),
                          colorItemDescriptions(currentRoom) + "\n"
@@ -138,6 +142,8 @@ public enum GameEngine {
             }
             return out;
         }
+
+
 
     }
 

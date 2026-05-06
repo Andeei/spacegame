@@ -70,6 +70,11 @@ public class GameModel {
             printAllRoomInfo( model );
 
             rooms = model.getRooms();
+            // initialize random enemies and weapons
+            for (Room room : rooms){
+                room.initializeRandEnemies();
+                room.initializeRandWeapons();
+            }
 
         } catch ( IOException e ) {
             System.err.println( "Failed to load from JSON: " + e.getMessage() );

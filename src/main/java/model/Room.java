@@ -1,8 +1,12 @@
 package model;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import model.enemy.Enemy;
+import model.entities.EntityFactory;
+import model.entities.EntityUtility;
+import model.entities.enemy.RandEnemy;
 import model.items.Item;
 
 import java.io.Serializable;
@@ -14,12 +18,22 @@ import java.util.Map;
 public class Room implements Serializable {
     @JsonProperty( "roomName" )
     private String roomName;
+    @JsonProperty("roomTheme")
+    private RoomTheme roomTheme;
+    @JsonProperty("viewedCutScene")
+    private boolean viewedCutScene;
+    @JsonProperty("roomCutScene")
+    private List<String> cutSceneLines = new ArrayList<>();
     @JsonProperty( "roomDescription" )
     private String roomDescription;
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    private int weaponChance;
     @JsonProperty( "roomItems" )
     private List<Item> roomItems = new ArrayList<>();
     @JsonProperty( "roomExits" )
     private Map<String, Exit> roomExits = new HashMap<>();
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    private int enemyChance;
     @JsonProperty("roomEnemies")
     private List<Enemy> roomEnemies = new ArrayList<>();
     @JsonProperty("terminalRecipes")
@@ -28,8 +42,15 @@ public class Room implements Serializable {
     /**************************************************
      *  [Room]
      *  |----[roomName] string
+     *  |----[roomTheme] RoomTheme
+     *  |----[viewedCutScene] boolean
+     *  |----[roomCutScene] List<String>
      *  |----[roomDescription] string
+     *  |----[terminalRecipes] List<Item>
+     *  |----[weaponChance] int
      *  |----[roomItems] List<Item>
+     *  |----[enemyChance] int
+     *  |----[roomEnemies] List<Enemy>
      *  |----[roomExits] Map<String,Exit> (
      *       |----[target] string (room name)
      *       |----[
@@ -47,6 +68,14 @@ public class Room implements Serializable {
         assignRoomIdToEnemies();
     }
 
+    public RoomTheme getRoomTheme() { return roomTheme; }
+
+    public void setRoomTheme( RoomTheme roomTheme ) {  this.roomTheme = roomTheme; }
+
+    public boolean getViewedCutScene() {return  viewedCutScene;}
+
+    public void setViewedCutScene( boolean viewedCutScene ) { this.viewedCutScene = viewedCutScene;}
+
     public String getRoomDescription() {
         return roomDescription;
     }
@@ -57,6 +86,10 @@ public class Room implements Serializable {
 
     public List<Item> getRoomItems() {
         return roomItems;
+    }
+
+    public int getWeaponChance(){
+        return weaponChance;
     }
 
     public void setRoomItems( List<Item> roomItems ) {
@@ -71,6 +104,10 @@ public class Room implements Serializable {
         return roomEnemies;
     }
 
+    public int getEnemyChance(){
+        return enemyChance;
+    }
+
     public List<TerminalRecipe> getTerminalRecipes(){return terminalRecipes;}
 
     public void setRoomEnemies(List<Enemy> roomEnemies){
@@ -78,15 +115,23 @@ public class Room implements Serializable {
         assignRoomIdToEnemies();
     }
 
-    public boolean removeEnemy(Enemy enemy) {
-        return roomEnemies != null && roomEnemies.remove(enemy);
+    public void initializeRandEnemies(){
+        // only load in random enemies if they haven't been yet
+        if (roomEnemies == null || roomEnemies.isEmpty()){
+            int roll = (int) ((Math.random() * 100) + 1);
+            if (enemyChance >= roll){
+                EntityFactory factory = EntityUtility.createFactory(this.roomTheme);
+                // arbitrarily adding three enemies, this can be changed to be based on a different value
+                for (int i = 0; i <= 2; i++){
+                    roomEnemies.add(factory.createEnemy());
+                }
+                assignRoomIdToEnemies();
+            }
+        }
     }
 
-    public void notifyEnemiesPlayerMoved() {
-        if (roomEnemies == null) return;
-        for (Enemy enemy : roomEnemies) {
-            enemy.onPlayerMoved(roomName);
-        }
+    public boolean removeEnemy(RandEnemy enemy) {
+        return roomEnemies != null && roomEnemies.remove(enemy);
     }
 
     private void assignRoomIdToEnemies() {
@@ -140,9 +185,6 @@ public class Room implements Serializable {
         return null;
     }
 
-
-
-
     public Item getItem( String itemName ) {
         for ( Item item : roomItems ) {
             if( item.getName().equals( itemName ) ) {
@@ -171,7 +213,20 @@ public class Room implements Serializable {
         return false;
     }
 
+    public void initializeRandWeapons(){
+        int roll = (int) ((Math.random() * 100) + 1);
+        if (weaponChance >= roll){
+            EntityFactory factory = EntityUtility.createFactory(this.roomTheme);
+            // just adds one this can be changed to be based on another factor
+            roomItems.add(factory.createWeapon());
+        }
+    }
 
+    @JsonIgnore
+    public String getNextCutSceneLine(){
+        if(cutSceneLines.isEmpty()) return "";
+        return cutSceneLines.removeFirst();
+    }
 
 
 }

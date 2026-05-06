@@ -1,6 +1,7 @@
 package model;
 
 import model.enemy.Enemy;
+import model.entities.enemy.RandEnemy;
 import view.SoundEffect;
 
 public class CombatSystem {
@@ -10,7 +11,7 @@ public class CombatSystem {
         }
 
         // StringBuilder out = new StringBuilder();
-        System.out.println(("A wild") + (enemy.getName()) + (" appears!\n"));
+        System.out.println(("A wild ") + (enemy.getName()) + (" appears!\n"));
 
         int playerAttack = player.getAttackPower();
         boolean firstLoop = true;
@@ -59,6 +60,7 @@ public class CombatSystem {
                     }
                     System.out.println(("\n") + (drops) + (" plastasteel dropped!"));
                 }
+
                 break;
             }
 

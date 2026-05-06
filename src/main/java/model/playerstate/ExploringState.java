@@ -2,6 +2,7 @@ package model.playerstate;
 
 import model.enemy.Enemy;
 import model.*;
+import model.entities.enemy.RandEnemy;
 
 /*
     ExploringState indicates that the player is not in
@@ -29,9 +30,6 @@ public class ExploringState extends PlayerState{
             return false;
         }
 
-        // Change player state to being in an encounter before initiating fight
-        player.setPlayerState(new EncounterState());
-
         CombatSystem.fight(player, enemy);
         String result = "";
 
@@ -45,8 +43,7 @@ public class ExploringState extends PlayerState{
         if (!player.isAlive()) {
             result += "\nGame Over!";
         }
-        // take player out of EncounterState
-        player.setPlayerState(new ExploringState());
+
         player.getModel().getView().printMessage(result);
         return true;
     }
@@ -59,7 +56,6 @@ public class ExploringState extends PlayerState{
         // check if valid direction
         if (room.getRoomExits().containsKey(dir)) {
             player.setCurrentRoom(room.getRoomExits().get(dir).getTarget());
-            player.getCurrentRoom().notifyEnemiesPlayerMoved();
             player.getModel().getView().printMessage("You moved " + dir + "." + "\n" +
                     "Current room: " + player.getCurrentRoom().getRoomName());
             return true;
