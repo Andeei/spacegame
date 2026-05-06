@@ -119,7 +119,15 @@ public class Player extends GameModel implements Serializable {
     }
 
     public int takeDamage(int amount) {
-        int dealt = Math.max(0,amount);
+
+        Random rand = new Random(System.currentTimeMillis());
+        if ( rand.nextInt(0,100) < this.getPlayerStats().getDodge()) {
+            amount = 0;
+            this.getModel().getView().printMessage("Dodged!");
+        }
+
+        int dealt = applyArmor(amount, getPlayerStats().getArmor());
+
         this.health = Math.max(0, health - dealt);
         return dealt;
     }
@@ -472,40 +480,27 @@ public class Player extends GameModel implements Serializable {
 
             Random rand = new Random(System.currentTimeMillis());
             int baseDamage = this.equippedWeapon.getAttackDamage();
-
             //System.out.println("Base damage: " + baseDamage);
 
             // apply 5% miss chance
             if(rand.nextInt(0, 100) < 5) {
                 baseDamage = 0;
+                this.getModel().getView().printMessage("Miss!");
             }
-            //System.out.println("Base damage: " + baseDamage);
-
             // apply bonus  damage (only ranged for now)
             baseDamage += this.getPlayerStats().getRangedDmg();
-
-            //System.out.println("Base damage: " + baseDamage);
-
-
             // apply bonus % damage
             baseDamage = (int) baseDamage * ((this.getPlayerStats().getAttackSpeed() + 100)/100);
-
-            //System.out.println("Base damage: " + baseDamage);
-
-
             // apply crit chance
             if(Math.random() * 100 < this.getPlayerStats().getCritPercent()) {
                 baseDamage *= 2;
             }
-
             //System.out.println("Base damage: " + baseDamage);
-
 
             // apply enemy defences
             baseDamage = applyArmor(baseDamage, enemy.getDefense());
 
             //System.out.println("Base damage: " + baseDamage);
-
             return baseDamage;
 
         } else {
@@ -534,12 +529,21 @@ public class Player extends GameModel implements Serializable {
 
     // regen 1 health ever X ms
     public int calculteHealthRegenMs() {
-        return (int) (this.getPlayerStats().getHealthRegen() / 11.25);
+       int hr = this.getPlayerStats().getHealthRegen();
+       int ms = (int)(float)(5.0 / (1.0 + ((hr - 1) / 2.25))) * 1000;
+       if (ms != 0) {
+           return ms;
+       }
+       return 3000;
     }
 
     public void applyHealthRegen() {
         health++;
         if(health > this.getPlayerStats().getMaxHP()) health = this.getPlayerStats().getMaxHP();
+    }
+
+    public void printHealth() {
+        this.getModel().getView().printMessage("Health: " + this.health);
     }
 
 

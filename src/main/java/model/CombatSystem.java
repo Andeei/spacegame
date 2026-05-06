@@ -34,7 +34,7 @@ public class CombatSystem {
             int enemyAttackMs = 2100;
 
             // Apply player damage to enemy
-            if (!firstLoop && !playerAttacked && ((now % playerAttackMs) == 0)) {
+            if (!firstLoop && now % playerAttackMs == 0) {
                 int playerDamage = player.calculateDamage(enemy);
                 enemy.takeDamage(playerDamage);
                 // System.out.println("now: " + now);
@@ -44,6 +44,11 @@ public class CombatSystem {
                 new SoundEffect().playLaserSound();
 
             }
+
+            if (!firstLoop && (now % player.calculteHealthRegenMs()) == 0) {
+                player.applyHealthRegen();
+            }
+
 
             // Looting logic (temporary)
             if (!enemy.isAlive()) {
@@ -86,7 +91,7 @@ public class CombatSystem {
             }
 
             // Apply enemy damage to player
-            if (!firstLoop && !enemyAttacked && ((now % enemyAttackMs) == 0)) {
+            if (!firstLoop && now % enemyAttackMs == 0) {
 
                 // System.out.println("now: " + now);
                 int enemyDamage = enemy.getAttackValue();

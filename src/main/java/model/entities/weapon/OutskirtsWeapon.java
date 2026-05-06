@@ -10,8 +10,8 @@ public class OutskirtsWeapon extends RandWeapon {
         this.setWeight(1.0f);
         this.setDescription("There's a rock.");
         this.setHeldDescription("The rock fits well in your hand.");
-        this.setBaseDamage(3);
-        this.setBonusDamage(2);
+        this.setBaseDamage(1);
+        this.setBonusDamage(1);
         this.setAttackSpeed(2.0);
     }
 
