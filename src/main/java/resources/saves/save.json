@@ -3,20 +3,12 @@
     "equippedWeapon" : null,
     "equippedHelmet" : null,
     "equippedSuit" : null,
-    "inventory" : [ {
-      "type" : "armor",
-      "name" : "kevlar suit",
-      "weight" : 2.0,
-      "description" : "A kevlar suit.",
-      "heldDescription" : "Feels warm.",
-      "defenseBonus" : 1,
-      "slot" : "SUIT"
-    } ],
-    "currentDescription" : "You are in a dark room with a glowing [terminal] in a corner.\nThere is an old rusty lamp here.\nThere is a shiny key on the ground here.\nA bump helmet.\n\nNo enemies in this room.",
+    "inventory" : [ ],
     "attackPower" : 1,
-    "inventoryDisplay" : "Inventory:\n - kevlar suit\n\nEquipped:\n - Weapon: none\n - Helmet: none\n - Suit: none\n",
     "defensePower" : 0,
-    "currentRoomName" : "start",
+    "currentDescription" : "You are in a dark hallway with flickering torches.\nThis pipe is rusty.\n\nThere is a creature that looks like a large, mutated ant.\nThere is a creature that looks like a large, mutated ant.\nThere is a creature that looks like a large, mutated ant.\n",
+    "inventoryDisplay" : "Inventory:\n - nothing\n\nEquipped:\n - Weapon: none\n - Helmet: none\n - Suit: none\n",
+    "currentRoomName" : "hall",
     "health" : 20,
     "baseAttack" : 1,
     "baseDefense" : 0,
@@ -49,6 +41,14 @@
       "heldDescription" : "Feels protective.",
       "defenseBonus" : 2,
       "slot" : "HELMET"
+    }, {
+      "type" : "armor",
+      "name" : "kevlar suit",
+      "weight" : 2.0,
+      "description" : "A kevlar suit.",
+      "heldDescription" : "Feels warm.",
+      "defenseBonus" : 1,
+      "slot" : "SUIT"
     } ],
     "roomExits" : {
       "north" : {
@@ -83,16 +83,16 @@
   }, {
     "roomName" : "hall",
     "roomTheme" : "OUTSKIRTS",
-    "viewedCutScene" : false,
+    "viewedCutScene" : true,
     "roomCutScene" : [ ],
     "roomDescription" : "You are in a dark hallway with flickering torches.",
     "roomItems" : [ {
       "type" : "weapon",
-      "name" : "rock",
-      "weight" : 1.0,
-      "description" : "There's a rock.",
-      "heldDescription" : "The rock fits well in your hand.",
-      "baseDamage" : 2,
+      "name" : "rusted pipe",
+      "weight" : 3.0,
+      "description" : "This pipe is rusty.",
+      "heldDescription" : "You feel weight on your hands.",
+      "baseDamage" : 3,
       "bonusDamage" : 2
     } ],
     "roomExits" : {
@@ -111,27 +111,27 @@
       "alive" : true,
       "name" : "Worker Insect",
       "description" : "There is a creature that looks like a large, mutated ant.",
-      "health" : 2,
+      "health" : 3,
       "attack" : 2,
+      "defense" : 2,
+      "dropCount" : 2,
+      "roomId" : "hall"
+    }, {
+      "alive" : true,
+      "name" : "Worker Insect",
+      "description" : "There is a creature that looks like a large, mutated ant.",
+      "health" : 3,
+      "attack" : 3,
+      "defense" : 4,
+      "dropCount" : 2,
+      "roomId" : "hall"
+    }, {
+      "alive" : true,
+      "name" : "Worker Insect",
+      "description" : "There is a creature that looks like a large, mutated ant.",
+      "health" : 2,
+      "attack" : 3,
       "defense" : 3,
-      "dropCount" : 2,
-      "roomId" : "hall"
-    }, {
-      "alive" : true,
-      "name" : "Worker Insect",
-      "description" : "There is a creature that looks like a large, mutated ant.",
-      "health" : 4,
-      "attack" : 2,
-      "defense" : 4,
-      "dropCount" : 2,
-      "roomId" : "hall"
-    }, {
-      "alive" : true,
-      "name" : "Worker Insect",
-      "description" : "There is a creature that looks like a large, mutated ant.",
-      "health" : 2,
-      "attack" : 4,
-      "defense" : 4,
       "dropCount" : 2,
       "roomId" : "hall"
     } ],

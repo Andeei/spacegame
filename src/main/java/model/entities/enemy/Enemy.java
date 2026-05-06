@@ -56,16 +56,18 @@ public class Enemy implements EnemyObserver, Serializable  {
         return name;
     }
 
+    @Override
     public String getDescription() {
-        return description;
+        return strategy.getDescription(description, name);
     }
 
     public int getHealth(){
         return health;
     }
 
+    @Override
     public int getAttack(){
-        return attack;
+        return strategy.getAttackDamage(attack);
     }
 
     public int getDefense(){
@@ -104,5 +106,14 @@ public class Enemy implements EnemyObserver, Serializable  {
         if (this.getHealth() <= 0) return true;
         return false;
     }
+
+    // Enables Enemy Strategy switch. Context is in exploringState.
+    private EnemyAttackStrategy strategy = new NormalAttackStrategy();
+
+    public void setStrategy(EnemyAttackStrategy strategy) {
+        this.strategy = strategy;
+    }
+
+
 
 }

@@ -1,14 +1,52 @@
 package model.entities.weapon;
 
+import java.util.Random;
+
 public class OutskirtsWeapon extends RandWeapon {
 
+    private static final Random RNG = new Random();
+
     public OutskirtsWeapon(){
-        this.setName("rock");
-        this.setWeight(1.0f);
-        this.setDescription("There's a rock.");
-        this.setHeldDescription("The rock fits well in your hand.");
-        this.setBaseDamage(2);
-        this.setBonusDamage(2);
+        int roll = RNG.nextInt(4);
+
+        switch(roll){
+            case 0:
+                this.setName("rock");
+                this.setWeight(1.0f);
+                this.setDescription("There's a rock.");
+                this.setHeldDescription("The rock fits well in your hand.");
+                this.setBaseDamage(2);
+                this.setBonusDamage(2);
+                break;
+
+            case 1:
+                this.setName("pipe");
+                this.setWeight(3.0f);
+                this.setDescription("You see a broken pipe.");
+                this.setHeldDescription("This pipe is rusty");
+                this.setBaseDamage(3);
+                this.setBonusDamage(2);
+                break;
+
+            case 2:
+                this.setName("broken bottle");
+                this.setWeight(1.0f);
+                this.setDescription("It's sharp. A broken bottle.");
+                this.setHeldDescription("Feels like desperation..");
+                this.setBaseDamage(2);
+                this.setBonusDamage(2);
+                break;
+
+            case 3:
+                this.setName("A glizzy");
+                this.setWeight(1.0f);
+                this.setDescription("A hot dog?!? A glizzy.");
+                this.setHeldDescription("....");
+                this.setBaseDamage(1);
+                this.setBonusDamage(0);
+                break;
+        }
+
     }
 
 }

@@ -17,6 +17,16 @@ public class PatrolEnemy implements EnemyObserver
         this.name = name;
         this.patrolRooms = patrolRooms;
     }
+    // I was going to delete this entire class but left this observer sub class here in case..-Drew
+    @Override
+    public String getDescription() {
+        return "";
+    }
+
+    @Override
+    public int getAttack() {
+        return 0;
+    }
 
     @Override
     public void onPlayerMoved(String newRoomId)

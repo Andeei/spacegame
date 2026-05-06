@@ -4,17 +4,28 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b2f734ce-46a3-4962-8e63-ac61bdd88233" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.ai/mcp/mcp.json" beforeDir="false" />
+    <list default="true" id="b2f734ce-46a3-4962-8e63-ac61bdd88233" name="Changes" comment="Tied in removeItem to handle item removal with command within inventory mode.">
+      <change afterPath="$PROJECT_DIR$/src/main/java/model/entities/enemy/EnemyAttackStrategy.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/model/entities/enemy/EnragedAttackStrategy.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/model/entities/enemy/NormalAttackStrategy.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/entities/enemy/ChaseEnemy.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/entities/enemy/ChaseEnemy.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/entities/enemy/Enemy.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/entities/enemy/Enemy.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/entities/enemy/EnemyObserver.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/entities/enemy/EnemyObserver.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/entities/enemy/PatrolEnemy.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/entities/enemy/PatrolEnemy.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/entities/weapon/OutskirtsWeapon.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/entities/weapon/OutskirtsWeapon.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/model/playerstate/ExploringState.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/playerstate/ExploringState.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/resources/saves/save.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/resources/saves/save.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/model/playerstate/ExploringState.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/playerstate/ExploringState.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/entities/weapon/OutskirtsWeapon.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/entities/weapon/OutskirtsWeapon.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="EmbeddingIndexingInfo">
+    <option name="cachedIndexableFilesCount" value="112" />
+    <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
@@ -39,8 +50,8 @@
 }</component>
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/andeei/spacegame&quot;,
-    &quot;accountId&quot;: &quot;381c31d7-5078-434b-8dbd-115f8373e6e4&quot;
+    &quot;url&quot;: &quot;https://github.com/Andeei/spacegame.git&quot;,
+    &quot;accountId&quot;: &quot;24446ca5-d36f-4f65-a462-eb2b4e4f1e57&quot;
   }
 }</component>
   <component name="McpProjectServerCommands">
@@ -55,30 +66,30 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.Spacegame.executor": "Run",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "main",
-    "junie.onboarding.icon.badge.shown": "true",
-    "kotlin-language-version-configured": "true",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "preferences.lookFeel",
-    "to.speed.mode.migration.done": "true",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.Spacegame.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;Andrew-Terminal&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/src" />
@@ -108,6 +119,8 @@
       <workItem from="1773786982627" duration="1215000" />
       <workItem from="1774409977229" duration="8786000" />
       <workItem from="1775772826456" duration="14823000" />
+      <workItem from="1778052329732" duration="708000" />
+      <workItem from="1778053051971" duration="3781000" />
     </task>
     <servers />
   </component>

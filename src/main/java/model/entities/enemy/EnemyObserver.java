@@ -7,5 +7,9 @@ package model.entities.enemy;
  */
 // Observer interface for enemy notifications.
 public interface EnemyObserver {
+    String getDescription();
+
+    int getAttack();
+
     void onPlayerMoved(String newRoomId);
 }

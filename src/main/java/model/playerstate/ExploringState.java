@@ -2,6 +2,7 @@ package model.playerstate;
 
 import model.*;
 import model.entities.enemy.Enemy;
+import model.entities.enemy.EnragedAttackStrategy;
 import model.entities.enemy.RandEnemy;
 import model.items.Consumable;
 import model.items.Item;
@@ -39,6 +40,15 @@ public class ExploringState extends PlayerState{
         if (!enemy.isAlive()) {
             currentRoom.getRoomEnemies().remove(enemy);
             result += "\n" + enemy.getName() + " is unalived!";
+        }
+
+        // Enemy context switch based on enemy count.
+        int triggerCount = 2;
+        if (currentRoom.getRoomEnemies().size() == triggerCount) {
+            for (Enemy remainingEnemy : currentRoom.getRoomEnemies()) {
+                remainingEnemy.setStrategy(new EnragedAttackStrategy());
+                player.getModel().getView().printMessage(remainingEnemy.getName() + " is now enraged!");
+            }
         }
 
         // Player loses
