@@ -23,8 +23,8 @@ public class Weapon extends Item {
     @JsonProperty( "bonusDamage" )
     private int bonusDamage;
 
-    // attack speed in seconds
-    private float attackSpeed;
+    // base attack speed in seconds
+    private double attackSpeed;
 
     public Weapon() {
 
@@ -46,4 +46,11 @@ public class Weapon extends Item {
         this.bonusDamage = bonusDamage;
     }
 
+    public double getAttackSpeed() {
+        return attackSpeed;
+    }
+
+    public void setAttackSpeed(double attackSpeed) {
+        this.attackSpeed = attackSpeed;
+    }
 }

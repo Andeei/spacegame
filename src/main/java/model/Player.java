@@ -19,9 +19,8 @@ import model.playerstate.*;
 import view.GameView;
 
 import java.io.*;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
+import java.util.*;
+import java.util.logging.Level;
 
 
 @JsonIgnoreProperties(value = {"gameOver", "rooms", "view", "model", "state"}, ignoreUnknown = true)
@@ -57,6 +56,11 @@ public class Player extends GameModel implements Serializable {
 
     @JsonProperty("XP")
     private int XP = 0;
+
+    @JsonIgnore
+    private int level;
+
+    private PlayerStats stats;
 
 
     private Weapon equippedWeapon;
@@ -166,7 +170,7 @@ public class Player extends GameModel implements Serializable {
     // Removes plastasteel items from inventory. When using Terminals.
     public void consumePlastasteel(int amount) {
         int consumed = 0;
-        java.util.Iterator<Item> it = inventory.iterator();
+        Iterator<Item> it = inventory.iterator();
         while (it.hasNext() && consumed < amount){
             Item item = it.next();
             if (item.getName().equalsIgnoreCase("plastasteel")) {
@@ -179,7 +183,9 @@ public class Player extends GameModel implements Serializable {
     public Player( GameModel model) {
         this.model = model;
         this.state = new ExploringState();
+        this.stats = new PlayerStats();
     }
+
 
     // default constructor for deserialization
     public Player(){}
@@ -394,6 +400,44 @@ public class Player extends GameModel implements Serializable {
     private void setState(PlayerState state) {
         this.state = state;
         this.playerState = state;
+    }
+
+
+    public int getLevel() {
+        return this.XP / 3;
+    }
+
+    public void addXP(int xp) {
+        this.XP += xp;
+    }
+
+    public void levelUp() {
+        level++;
+        this.model.getView().printMessage("You leveled up! " + (level-1) + " -> " + level);
+        List<StatUpgradeOption> upgradeOptions = new LevelUpChoiceGenerator().generateChoice(stats);
+        int i = 1;
+        for(StatUpgradeOption option : upgradeOptions) {
+            this.model.getView().printStatUpgradeOption(option, i);
+            i++;
+        }
+        this.model.getView().printMessage("Your skills increase! Select 1, 2, or 3 to choose an upgrade.");
+
+        Scanner scanner = new Scanner(System.in);
+        String input = scanner.nextLine();
+
+        if(input.equals("1")) {
+            System.out.println("1) " + upgradeOptions.get(0).name + "!");
+            upgradeOptions.get(0).apply();
+        }
+        if(input.equals("2")) {
+            System.out.println("2) " + upgradeOptions.get(1).name + "!");
+            upgradeOptions.get(1).apply();
+        }
+        if(input.equals("3")) {
+            System.out.println("3) " + upgradeOptions.get(2).name + "!");
+            upgradeOptions.get(2).apply();
+        }
+
     }
 
 

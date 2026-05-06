@@ -1,5 +1,6 @@
 package model.entities.enemy;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.io.Serializable;
@@ -26,9 +27,16 @@ public class Enemy implements EnemyObserver, Serializable  {
     @JsonProperty("roomId")
     private String roomId;
 
+    @JsonIgnore
+    private int xpValue;
+
+    @JsonIgnore
+    private int attackValue;
+
+
     public Enemy() {}
 
-    public Enemy(String name, String description, int health, int attack, int defense){
+    public Enemy(String name, String description, int health, int attack, int defense, int xpvalue){
         this.name = name;
         this.description = description;
         this.health = health;
@@ -104,5 +112,14 @@ public class Enemy implements EnemyObserver, Serializable  {
         if (this.getHealth() <= 0) return true;
         return false;
     }
+
+    public int getXPVALUE(){
+        return xpValue;
+    }
+
+    public int getAttackValue() {
+        return attackValue;
+    }
+
 
 }

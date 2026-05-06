@@ -22,7 +22,6 @@ public class HandlerChain {
         CommandHandler remove = new RemoveHandler(player);
         CommandHandler unknown = new UnknownHandler(player);
 
-
         // link handlers in chain
         move.setNext( take );
         take.setNext( inv );

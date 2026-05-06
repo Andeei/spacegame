@@ -66,6 +66,12 @@ public class ShoppingState extends PlayerState{
     }
 
     @Override
+    public boolean tryUpgrade(Player player, int choice) {
+        player.getModel().getView().printMessage(choice + " what?");
+        return false;
+    }
+
+    @Override
     public boolean trySalvage(Player player) {
         return false;
     }

@@ -1,6 +1,6 @@
 package model;
 
-public class Stats {
+public class PlayerStats {
 
     // the player's max HP
     public int maxHP;
