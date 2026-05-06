@@ -40,7 +40,6 @@ public class CombatSystem {
                 // System.out.println("now: " + now);
                 printCombat(player, enemy, ("You hit ") + (enemy.getName())
                          + " for " + (playerDamage) + (" damage!"));
-                playerAttacked = true;
 
                 new SoundEffect().playLaserSound();
 
@@ -76,7 +75,8 @@ public class CombatSystem {
                 player.takeDamage(enemyDamage);
                 printCombat(player, enemy, (enemy.getName()) + (" hits you for ")
                          + (enemyDamage) + (" damage!"));
-                enemyAttacked = true;
+
+                // shoudl be Player.getWeapon.getAttackSound()
                 new SoundEffect().playHitSound();
             }
 

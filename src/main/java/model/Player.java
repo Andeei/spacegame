@@ -145,8 +145,15 @@ public class Player extends GameModel implements Serializable {
     public void setEquippedSuit(Armor equippedSuit){this.equippedSuit = equippedSuit;}
 
 
+
+
+
+
+
+
     private final Set<Item> inventory = new HashSet<>();
     private final String saveFilePath = "/";
+
 
     // Counts total number of plastasteel items in inventory.
     public int countPlastasteel() {
