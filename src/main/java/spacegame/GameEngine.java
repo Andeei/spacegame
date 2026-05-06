@@ -44,11 +44,9 @@ public enum GameEngine {
 
         String inpt = controller.getInput();
 
-        if (inpt.equals("load")) {
+        if (inpt.equals("load") || inpt.equals("load save")) {
             this.player = player.deserializeState(model);
             this.controller.setPlayer(this.player);
-
-
         }
         // sparkling message after game start
         view.showSparkleMessage("Would you like instructions? (Please type 'help' or 'h' now or anytime during the game) or type 'start' to begin");
@@ -114,6 +112,7 @@ public enum GameEngine {
             private void renderCurrentScreen() {
             if(player.getPlayerState() instanceof ExploringState) {
                  Room currentRoom = player.getCurrentRoom();
+
                  // comment out if u wanna skip cutscene for testing
                  view.printCutScene(currentRoom);
                  view.welcomeMessage(
