@@ -39,6 +39,8 @@ public class ExploringState extends PlayerState{
         if (!enemy.isAlive()) {
             currentRoom.getRoomEnemies().remove(enemy);
             result += "\n" + enemy.getName() + " is unalived!";
+            player.getData().kills++;
+            getAchievementSystem().notify(player.getData());
         }
 
         // Player loses

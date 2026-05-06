@@ -58,6 +58,10 @@ public class Player extends GameModel implements Serializable {
     @JsonProperty("XP")
     private int XP = 0;
 
+    @JsonProperty("playerActivity")
+    private PlayerActivity data;
+
+    public PlayerActivity getData() { return data; };
 
     private Weapon equippedWeapon;
 
