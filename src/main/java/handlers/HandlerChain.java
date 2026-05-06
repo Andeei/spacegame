@@ -21,6 +21,7 @@ public class HandlerChain {
         CommandHandler equip = new EquipHandler(player);
         CommandHandler remove = new RemoveHandler(player);
         CommandHandler stats = new StatsHandler(player);
+        CommandHandler achieve = new AchievementHandler(player);
         CommandHandler unknown = new UnknownHandler(player);
 
         // link handlers in chain
@@ -34,7 +35,8 @@ public class HandlerChain {
         equip.setNext( remove );
         remove.setNext( buy );
         buy.setNext( stats );
-        stats.setNext( unknown );
+        stats.setNext( achieve );
+        achieve.setNext( unknown );
 
 
         // set chain start

@@ -201,6 +201,7 @@ public class Player extends GameModel implements Serializable {
         this.model = model;
         this.state = new ExploringState();
         this.stats = new PlayerStats();
+        this.data = new  PlayerActivity();
     }
 
 
