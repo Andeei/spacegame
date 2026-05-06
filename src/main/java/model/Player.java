@@ -119,14 +119,15 @@ public class Player extends GameModel implements Serializable {
     }
 
     public int takeDamage(int amount) {
-
         Random rand = new Random(System.currentTimeMillis());
         if ( rand.nextInt(0,100) < this.getPlayerStats().getDodge()) {
             amount = 0;
             this.getModel().getView().printMessage("Dodged!");
         }
-
-        int dealt = applyArmor(amount, getPlayerStats().getArmor());
+        int totalArmor = 0;
+        if (equippedHelmet != null) totalArmor += equippedHelmet.getDefenseBonus();
+        if (equippedSuit != null) totalArmor += equippedSuit.getDefenseBonus();
+        int dealt = applyArmor(amount,totalArmor);
 
         this.health = Math.max(0, health - dealt);
         return dealt;
