@@ -1,7 +1,7 @@
 package model.playerstate;
 
-import model.enemy.Enemy;
 import model.*;
+import model.entities.enemy.Enemy;
 import model.entities.enemy.RandEnemy;
 
 /*

@@ -64,7 +64,7 @@ public class GameModel {
         try {
 
             GameModel model = mapper.readValue(
-                    new File( "src/resources/scratch.json" ),
+                    new File( "src/main/resources/scratch.json" ),
                     GameModel.class
             );
             printAllRoomInfo( model );

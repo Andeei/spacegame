@@ -3,7 +3,7 @@ package model.entities.enemy;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
-import model.enemy.Enemy;
+import model.entities.enemy.Enemy;
 
 import java.io.Serializable;
 

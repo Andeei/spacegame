@@ -5,21 +5,29 @@ import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
 import javax.sound.sampled.LineEvent;
+import java.net.URL;
 
 public class SoundEffect {
 
-
     public void playSound(String resourcePath) {
-        try {
-            // resourcePath should be something like "/sounds/sfx/hitHurt1.wav"
-            java.io.InputStream is = getClass().getResourceAsStream(resourcePath);
 
-            if (is == null) {
-                System.err.println("Sound file not found: " + resourcePath);
+        // Important: start with "/" so it loads from the root of resources
+        try {
+
+            URL url = getClass().getResource("/" + resourcePath);
+
+            if (url == null) {
+                // Try alternative
+                url = getClass().getClassLoader().getResource(resourcePath);
+                System.out.println("ClassLoader result: " + url);
+            }
+
+            if (url == null) {
+                System.err.println("Sound not found: " + resourcePath);
                 return;
             }
 
-            AudioInputStream audioStream = AudioSystem.getAudioInputStream(is);
+            AudioInputStream audioStream = AudioSystem.getAudioInputStream(url);
             Clip clip = AudioSystem.getClip();
             clip.open(audioStream);
             clip.start();               // plays in background (non-blocking)
@@ -38,11 +46,15 @@ public class SoundEffect {
         }
     }
     public void playHitSound() {
-        playSound("/sfx/hitHurt1.wav");
+        playSound("sounds/sfx/hitHurt1.wav");
     }
 
     public void playLaserSound() {
-        playSound("/sfx/laser1.wav");
+        playSound("sounds/sfx/laser1.wav");
+    }
+
+    public void playVictorySound() {
+        playSound("sounds/sfx/win-sound2.wav");
     }
 
 }

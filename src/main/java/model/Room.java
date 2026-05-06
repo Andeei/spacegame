@@ -1,11 +1,10 @@
 package model;
 
-import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import model.enemy.Enemy;
 import model.entities.EntityFactory;
 import model.entities.EntityUtility;
+import model.entities.enemy.Enemy;
 import model.entities.enemy.RandEnemy;
 import model.items.Item;
 

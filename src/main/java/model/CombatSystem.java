@@ -1,6 +1,6 @@
 package model;
 
-import model.enemy.Enemy;
+import model.entities.enemy.Enemy;
 import model.entities.enemy.RandEnemy;
 import view.SoundEffect;
 
@@ -18,6 +18,10 @@ public class CombatSystem {
         boolean playerAttacked = false;
         boolean enemyAttacked = false;
 
+        // Print 3 empty lines so the cursor has space to move "up" into
+        // System.out.println("\n\n");
+
+        // Combat loop
         while (player.isAlive() && enemy.isAlive()) {
 
 
@@ -34,7 +38,7 @@ public class CombatSystem {
                 int playerDamage = Math.max(1, playerAttack - enemy.getDefense());
                 enemy.takeDamage(playerDamage);
                 // System.out.println("now: " + now);
-                System.out.println(("You hit ") + (enemy.getName())
+                printCombat(player, enemy, ("You hit ") + (enemy.getName())
                          + " for " + (playerDamage) + (" damage!"));
                 playerAttacked = true;
 
@@ -45,7 +49,7 @@ public class CombatSystem {
             // Looting logic (temporary)
             if (!enemy.isAlive()) {
 
-                System.out.println((enemy.getName()) + (" is defeated!"));
+                System.out.println("\n" + (enemy.getName()) + (" is defeated!"));
 
                 // Add Plastasteel drops
                 int drops = enemy.getDropCount();
@@ -70,7 +74,7 @@ public class CombatSystem {
                 // System.out.println("now: " + now);
                 int enemyDamage = Math.max(0, enemy.getAttack());
                 player.takeDamage(enemyDamage);
-                System.out.println((enemy.getName()) + (" hits you for ")
+                printCombat(player, enemy, (enemy.getName()) + (" hits you for ")
                          + (enemyDamage) + (" damage!"));
                 enemyAttacked = true;
                 new SoundEffect().playHitSound();
@@ -78,7 +82,7 @@ public class CombatSystem {
 
             // player death logic
             if (!player.isAlive()) {
-                System.out.println("You were defeated.");
+                System.out.println("\nYou were defeated.");
                 break;
             }
 
@@ -98,7 +102,26 @@ public class CombatSystem {
             enemyAttacked = false;
 
 
-        }
+        } // end of while loop
+
+    } // end of fight()
+
+
+    public static void printCombat(Player player, Enemy enemy, String str) {
+        int offset1 = 28;
+        int offset2 = 28;
+
+        String healthInfo1 = "Your health:  " + player.getHealth();
+        String healthInfo2 = "Enemy health: " + enemy.getHealth();
+
+        System.out.print("\r" + healthInfo1 + " ".repeat(offset1 - healthInfo1.length()));
+        System.out.print(healthInfo2 + " ".repeat(offset2 - healthInfo2.length()));
+        System.out.print(str);
 
     }
+
+
+
+
+
 }

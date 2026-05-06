@@ -55,6 +55,10 @@ public class Player extends GameModel implements Serializable {
     @JsonProperty("baseDefense")
     private int baseDefense = 0;
 
+    @JsonProperty("XP")
+    private int XP = 0;
+
+
     @JsonIgnore
     private Weapon equippedWeapon;
 
@@ -142,7 +146,7 @@ public class Player extends GameModel implements Serializable {
 
 
     private final Set<Item> inventory = new HashSet<>();
-    private final String saveFilePath = "src/resources/";
+    private final String saveFilePath = "/";
 
     // Counts total number of plastasteel items in inventory.
     public int countPlastasteel() {
