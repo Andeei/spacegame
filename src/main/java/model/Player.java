@@ -70,6 +70,12 @@ public class Player extends GameModel implements Serializable {
 
     private Armor equippedSuit;
 
+    @JsonProperty("playerActivity")
+    private PlayerActivity data;
+
+    public PlayerActivity getData() { return data; };
+
+
     public int getHealth() {
         return health;
     }
@@ -174,6 +180,7 @@ public class Player extends GameModel implements Serializable {
         this.model = model;
         this.state = new ExploringState();
         this.stats = new PlayerStats();
+        this.data = new  PlayerActivity();
     }
 
 

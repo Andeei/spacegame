@@ -10,24 +10,23 @@ import java.util.List;
 
 public class AchievementSystem  {
 
-    List<Achievement> unearnedAchievements = new ArrayList<Achievement>();
-    List<Achievement> earnedAchievements = new ArrayList<Achievement>();
+    List<Achievement> achieves = new ArrayList<Achievement>();
 
     public AchievementSystem(){
-        unearnedAchievements.add(new FirstKill());
-        unearnedAchievements.add(new SpendTenCurrency());
+        achieves.add(new FirstKill());
+        achieves.add(new SpendTenCurrency());
     }
 
     public void notify(PlayerActivity data){
-        for (Achievement achievement : unearnedAchievements){
+        for (Achievement achievement : achieves){
             boolean earned = achievement.checkEarned(data);
             achievement.setEarned(earned);
-            if (earned) earnedAchievements.add(achievement);
-            System.out.println("Achievement Unlocked! Type 'achievements' to view.");
+            if (earned) {
+                System.out.println("Achievement Unlocked! Type 'achievements' to view.");
+            }
         }
-        unearnedAchievements.removeIf(Achievement::isEarned);
     }
 
-    public List<Achievement> getEarnedAchievements() { return earnedAchievements; }
+    public List<Achievement> getEarnedAchievements() { return achieves; }
 
 }

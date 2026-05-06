@@ -20,7 +20,7 @@ import model.PlayerActivity;
  */
 public abstract class PlayerState {
 
-    private AchievementSystem achievementSystem;
+    private final AchievementSystem achievementSystem = new AchievementSystem();
 
     public abstract boolean tryFight(Player player);
 
