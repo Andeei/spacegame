@@ -1,10 +1,10 @@
 {
   "player" : {
     "inventory" : [ ],
-    "inventoryDisplay" : "Inventory:\n - nothing\n\nEquipped:\n - Weapon: none\n - Helmet: none\n - Suit: none\n",
-    "currentDescription" : "You are in a dark hallway with flickering torches.\nA dull sword is nearby.\n\nThere is a creature that looks like a large, mutated ant.\nThere is a creature that looks like a large, mutated ant.\nThere is a creature that looks like a large, mutated ant.\n",
-    "defensePower" : 0,
     "attackPower" : 1,
+    "defensePower" : 0,
+    "inventoryDisplay" : "Inventory:\n - nothing\n\nEquipped:\n - Weapon: none\n - Helmet: none\n - Suit: none\n",
+    "currentDescription" : "You are in a dark hallway with flickering torches.\nA dropped gun is on the ground.\n\nA zombie-like soldier stands in the room.\nA zombie-like soldier stands in the room.\nA zombie-like soldier stands in the room.\n",
     "currentRoomName" : "hall",
     "health" : 20,
     "baseAttack" : 1,
@@ -78,18 +78,18 @@
     } ]
   }, {
     "roomName" : "hall",
-    "roomTheme" : "OUTSKIRTS",
+    "roomTheme" : "MILITARY",
     "viewedCutScene" : true,
     "roomCutScene" : [ ],
     "roomDescription" : "You are in a dark hallway with flickering torches.",
     "roomItems" : [ {
       "type" : "weapon",
-      "name" : "sword",
-      "weight" : 4.0,
-      "description" : "A dull sword is nearby.",
-      "heldDescription" : "Not that sharp",
-      "baseDamage" : 0,
-      "bonusDamage" : 0
+      "name" : "dropped gun",
+      "weight" : 2.0,
+      "description" : "A dropped gun is on the ground.",
+      "heldDescription" : "You see that the gun still has ammo.",
+      "baseDamage" : 5,
+      "bonusDamage" : 3
     } ],
     "roomExits" : {
       "south" : {
@@ -104,34 +104,31 @@
       }
     },
     "roomEnemies" : [ {
-      "type" : "outskirts",
       "alive" : true,
-      "name" : "Worker Insect",
-      "description" : "There is a creature that looks like a large, mutated ant.",
-      "health" : 4,
-      "attack" : 3,
-      "defense" : 3,
-      "dropCount" : 2,
+      "name" : "Spore-Infected Soldier.",
+      "description" : "A zombie-like soldier stands in the room.",
+      "health" : 15,
+      "attack" : 13,
+      "defense" : 15,
+      "dropCount" : 8,
       "roomId" : "hall"
     }, {
-      "type" : "outskirts",
       "alive" : true,
-      "name" : "Worker Insect",
-      "description" : "There is a creature that looks like a large, mutated ant.",
-      "health" : 4,
-      "attack" : 4,
-      "defense" : 3,
-      "dropCount" : 2,
+      "name" : "Spore-Infected Soldier.",
+      "description" : "A zombie-like soldier stands in the room.",
+      "health" : 11,
+      "attack" : 10,
+      "defense" : 14,
+      "dropCount" : 8,
       "roomId" : "hall"
     }, {
-      "type" : "outskirts",
       "alive" : true,
-      "name" : "Worker Insect",
-      "description" : "There is a creature that looks like a large, mutated ant.",
-      "health" : 4,
-      "attack" : 2,
-      "defense" : 4,
-      "dropCount" : 2,
+      "name" : "Spore-Infected Soldier.",
+      "description" : "A zombie-like soldier stands in the room.",
+      "health" : 9,
+      "attack" : 9,
+      "defense" : 11,
+      "dropCount" : 8,
       "roomId" : "hall"
     } ],
     "terminalRecipes" : [ ]

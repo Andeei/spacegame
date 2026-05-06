@@ -297,6 +297,7 @@ public class Player extends GameModel implements Serializable {
     public Item stringToItem(String itemInput){
         for (Item item : inventory){
             if( item.getName().equals(itemInput) ) {
+
                 return item;
             }
         }

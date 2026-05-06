@@ -96,16 +96,10 @@
       "roomName": "hall",
       "roomTheme": "OUTSKIRTS",
       "roomDescription": "You are in a dark hallway with flickering torches.",
+      "weaponChance" : 100,
       "roomItems": [
-        {
-          "type": "weapon",
-          "name": "sword",
-          "weight": 4.0,
-          "description": "A dull sword is nearby.",
-          "heldDescription": "Not that sharp"
-        }
       ],
-      "enemyChance" : 0,
+      "enemyChance" : 100,
       "roomEnemies": [
 
       ],
