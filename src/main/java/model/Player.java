@@ -59,13 +59,10 @@ public class Player extends GameModel implements Serializable {
     private int XP = 0;
 
 
-    @JsonIgnore
     private Weapon equippedWeapon;
 
-    @JsonIgnore
     private Armor equippedHelmet;
 
-    @JsonIgnore
     private Armor equippedSuit;
 
     public int getHealth() {
@@ -152,7 +149,7 @@ public class Player extends GameModel implements Serializable {
 
 
     private final Set<Item> inventory = new HashSet<>();
-    private final String saveFilePath = "/";
+    private final String saveFilePath = "src/main/java/resources/saves/";
 
 
     // Counts total number of plastasteel items in inventory.
@@ -308,6 +305,7 @@ public class Player extends GameModel implements Serializable {
     public Item stringToItem(String itemInput){
         for (Item item : inventory){
             if( item.getName().equals(itemInput) ) {
+
                 return item;
             }
         }

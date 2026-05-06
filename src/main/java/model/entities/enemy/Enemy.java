@@ -36,6 +36,22 @@ public class Enemy implements EnemyObserver, Serializable  {
         this.defense = defense;
     }
 
+    public void setName(String name){ this.name = name; }
+
+    public void setDescription(String description){ this.description = description; }
+
+    public void setHealth(int health){ this.health = health; }
+
+    public void setAttack(int attack) {this.attack = attack; }
+
+    public void setDefense(int defense) {this.defense = defense; }
+
+    public void setDropCount(int dropCount) {this.dropCount = dropCount; }
+
+    public void setRoomId(String roomId) {
+        this.roomId = roomId;
+    }
+
     public String getName(){
         return name;
     }
@@ -66,10 +82,6 @@ public class Enemy implements EnemyObserver, Serializable  {
         return roomId;
     }
 
-    public void setRoomId(String roomId) {
-        this.roomId = roomId;
-    }
-
     @Override
     public void onPlayerMoved(String newRoomId) {
         if (isAlive() && roomId != null && roomId.equals(newRoomId)) {
@@ -82,6 +94,15 @@ public class Enemy implements EnemyObserver, Serializable  {
         int dealt = Math.max(0, amount);
         this.health = Math.max(0, this.health - dealt);
         return dealt;
+    }
+
+    // remove(object) uses .equals to find the correct object to remove
+    // overriden version ensures the enemy with no health was removed
+    // and not some other enemy
+    @Override
+    public boolean equals(Object o){
+        if (this.getHealth() <= 0) return true;
+        return false;
     }
 
 }

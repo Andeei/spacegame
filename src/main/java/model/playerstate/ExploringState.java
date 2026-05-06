@@ -1,6 +1,7 @@
 package model.playerstate;
 
 import model.*;
+import model.entities.enemy.Enemy;
 import model.entities.enemy.RandEnemy;
 
 /*
@@ -23,7 +24,7 @@ public class ExploringState extends PlayerState{
         }
 
         // Check to ensure the room has an enemy to fight.
-        RandEnemy enemy = currentRoom.getFirstAliveEnemy();
+        Enemy enemy = currentRoom.getFirstAliveEnemy();
         if (enemy == null) {
             player.getModel().getView().printMessage("There is nothing alive to fight here.");
             return false;

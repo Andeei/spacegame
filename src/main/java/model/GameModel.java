@@ -70,9 +70,10 @@ public class GameModel {
             printAllRoomInfo( model );
 
             rooms = model.getRooms();
-            // initialize random enemies
+            // initialize random enemies and weapons
             for (Room room : rooms){
                 room.initializeRandEnemies();
+                room.initializeRandWeapons();
             }
 
         } catch ( IOException e ) {

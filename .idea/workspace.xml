@@ -5,20 +5,32 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b2f734ce-46a3-4962-8e63-ac61bdd88233" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/main/java/commands/RemoveCommand.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/handlers/RemoveHandler.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/commands/RemoveCommand.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/handlers/RemoveHandler.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/model/entities/weapon/ColonyWeapon.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/model/entities/weapon/MilitaryWeapon.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/model/entities/weapon/OutskirtsWeapon.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/model/entities/weapon/RandWeapon.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/CombatSystem.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/CombatSystem.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/commands/InventoryCommand.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/commands/InventoryCommand.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/handlers/HandlerChain.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/handlers/HandlerChain.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/model/Player.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/Player.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/items/Armor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/items/Armor.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/view/SoundEffect.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/SoundEffect.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/model/CombatSystem.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/CombatSystem.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/resources/saves/save.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/resources/saves/save.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/commands/InventoryCommand.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/commands/InventoryCommand.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/handlers/HandlerChain.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/handlers/HandlerChain.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/model/Player.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/Player.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/scratch.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/Room.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/Room.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/entities/ColonyEntityFactory.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/entities/ColonyEntityFactory.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/entities/EntityFactory.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/entities/EntityFactory.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/entities/EntityUtility$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/entities/EntityUtility$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/entities/EntityUtility.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/entities/EntityUtility.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/entities/MilitaryEntityFactory.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/entities/MilitaryEntityFactory.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/entities/OutskirtsEntityFactory.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/entities/OutskirtsEntityFactory.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/entities/enemy/RandEnemy.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/entities/enemy/RandEnemy.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/sounds/sfx/beep1.wav" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/sounds/sfx/beep2.wav" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/sounds/sfx/blip1.wav" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/sounds/sfx/blip2.wav" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/sounds/sfx/blip3.wav" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/sounds/sfx/blip4.wav" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/sounds/sfx/explosion1.wav" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/sounds/sfx/hitHurt1.wav" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/sounds/sfx/hitHurt2.wav" beforeDir="false" />
@@ -34,17 +46,11 @@
       <change beforePath="$PROJECT_DIR$/target/classes/sounds/sfx/slice1.wav" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/sounds/sfx/slice2.wav" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/sounds/sfx/teleport1.wav" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/sounds/sfx/win-sound1.wav" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/sounds/sfx/win-sound2.wav" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/view/SoundEffect.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/view/SoundEffect.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
-  </component>
-  <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="96" />
   </component>
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
@@ -54,6 +60,11 @@
     </option>
   </component>
   <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="emma-random-entities" />
+      </map>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="GitHubPullRequestSearchHistory">{
@@ -83,8 +94,6 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "Application.Spacegame.executor": "Run",
-    "Application.Unnamed.executor": "Run",
-    "Maven.spacegame.executor": "Run",
     "RunOnceActivity.MCP Project settings loaded": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
@@ -93,7 +102,7 @@
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "combat2",
+    "git-widget-placeholder": "Merging main",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
     "node.js.detected.package.eslint": "true",
@@ -101,25 +110,15 @@
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "terminal",
+    "settings.editor.selected.configurable": "preferences.lookFeel",
     "to.speed.mode.migration.done": "true",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
-      <recent name="$PROJECT_DIR$/src/main" />
       <recent name="$PROJECT_DIR$/src" />
     </key>
-  </component>
-  <component name="RunManager">
-    <configuration name="Unnamed" type="Application" factoryName="Application" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="spacegame.Spacegame" />
-      <module name="spacegame" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
@@ -144,11 +143,7 @@
       <workItem from="1773779487021" duration="4000" />
       <workItem from="1773786982627" duration="1215000" />
       <workItem from="1774409977229" duration="8786000" />
-      <workItem from="1775772826456" duration="26583000" />
-      <workItem from="1776975502672" duration="11873000" />
-      <workItem from="1777246753317" duration="1085000" />
-      <workItem from="1778034986372" duration="6733000" />
-      <workItem from="1778044376107" duration="1626000" />
+      <workItem from="1775772826456" duration="14823000" />
     </task>
     <servers />
   </component>
@@ -177,17 +172,6 @@
         </entry>
       </map>
     </option>
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/view/SoundEffect.java</url>
-          <line>58</line>
-          <option name="timeStamp" value="1" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

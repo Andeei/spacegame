@@ -34,8 +34,10 @@ public class InventoryCommand implements Command {
         // Equipped armor
         player.getModel().getView().printMessage(player.getInventoryDisplay());
         player.setPlayerState(new EquippingState());
-        player.getModel().getView().printMessage("Inventory Mode: You can equip items by typing 'equip <item>' " +
-                "\nInventory Mode: You can close the inventory by typing 'use close'");
+        player.getModel().getView().printMessage("""
+                Inventory Mode: You can equip items by typing 'equip <item>'
+                Inventory Mode: You can remove items by typing 'remove <item>'
+                Inventory Mode: You can close the inventory by typing 'use close'""");
 
 
 

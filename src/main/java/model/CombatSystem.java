@@ -5,7 +5,7 @@ import model.entities.enemy.RandEnemy;
 import view.SoundEffect;
 
 public class CombatSystem {
-    public static void fight(Player player, RandEnemy enemy) {
+    public static void fight(Player player, Enemy enemy) {
         if (player == null || enemy == null) {
             System.out.println( "Combat cannot start." );
         }
@@ -107,7 +107,7 @@ public class CombatSystem {
     } // end of fight()
 
 
-    public static void printCombat(Player player, RandEnemy enemy, String str) {
+    public static void printCombat(Player player, Enemy enemy, String str) {
         int offset1 = 28;
         int offset2 = 28;
 
