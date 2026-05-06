@@ -7,7 +7,7 @@ import commands.EquipCommand;
 public class EquipHandler extends CommandHandler {
     private final Player player;
 
-    public EquipHandler( Player player ) {
+    public EquipHandler(Player player) {
         this.player = player;
     }
 
@@ -15,7 +15,7 @@ public class EquipHandler extends CommandHandler {
     public Command tryParse(String input) {
         String[] s = splitInput(input);
 
-        if(s.length >= 2 && s[0].equalsIgnoreCase("equip")){
+        if (s.length >= 2 && s[0].equalsIgnoreCase("equip")) {
             String target = input.substring(s[0].length()).trim();
             return new EquipCommand(player, target);
         }

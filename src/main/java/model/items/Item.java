@@ -15,27 +15,27 @@ import java.io.Serializable;
 
 
 // weapon subclasses go here
-@JsonSubTypes( {
-        @JsonSubTypes.Type( value = Weapon.class, name = "weapon" ),
-        @JsonSubTypes.Type( value = Consumable.class, name = "consumable" ),
-        @JsonSubTypes.Type( value = MiscItem.class, name = "misc" ),
-        @JsonSubTypes.Type( value = Key.class, name = "key" ),
-        @JsonSubTypes.Type( value = Armor.class, name = "armor" )
+@JsonSubTypes({
+        @JsonSubTypes.Type(value = Weapon.class, name = "weapon"),
+        @JsonSubTypes.Type(value = Consumable.class, name = "consumable"),
+        @JsonSubTypes.Type(value = MiscItem.class, name = "misc"),
+        @JsonSubTypes.Type(value = Key.class, name = "key"),
+        @JsonSubTypes.Type(value = Armor.class, name = "armor")
 
-} )
+})
 
 
 public abstract class Item implements Serializable {
-    @JsonProperty( "name" )
+    @JsonProperty("name")
     private String name;
 
-    @JsonProperty( "weight" )
+    @JsonProperty("weight")
     private float weight;
 
-    @JsonProperty( "description" )
+    @JsonProperty("description")
     private String description;
 
-    @JsonProperty( "heldDescription" )
+    @JsonProperty("heldDescription")
     private String heldDescription;
 
     public Item() {
@@ -50,7 +50,7 @@ public abstract class Item implements Serializable {
         return name;
     }
 
-    public void setName( String name ) {
+    public void setName(String name) {
         this.name = name;
     }
 
@@ -58,7 +58,7 @@ public abstract class Item implements Serializable {
         return weight;
     }
 
-    public void setWeight( float weight ) {
+    public void setWeight(float weight) {
         this.weight = weight;
     }
 
@@ -66,7 +66,7 @@ public abstract class Item implements Serializable {
         return description;
     }
 
-    public void setDescription( String description ) {
+    public void setDescription(String description) {
         this.description = description;
     }
 
@@ -74,14 +74,14 @@ public abstract class Item implements Serializable {
         return heldDescription;
     }
 
-    public void setHeldDescription( String heldDescription ) {
+    public void setHeldDescription(String heldDescription) {
         this.heldDescription = heldDescription;
     }
 
     @Override
     public String toString() {
 
-        return "\n" + "-".repeat( 50 ) +
+        return "\n" + "-".repeat(50) +
                 "\nITEM: " + name +
                 "\n\nname=" + name +
                 "\nweight=" + weight +

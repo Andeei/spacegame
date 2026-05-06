@@ -37,7 +37,10 @@ public class SoundEffect {
             clip.addLineListener(event -> {
                 if (event.getType() == LineEvent.Type.STOP) {
                     clip.close();
-                    try { audioStream.close(); } catch (Exception ignored) {}
+                    try {
+                        audioStream.close();
+                    } catch (Exception ignored) {
+                    }
                 }
             });
 
@@ -46,6 +49,7 @@ public class SoundEffect {
             e.printStackTrace();
         }
     }
+
     public void playHitSound() {
         playSound("sounds/sfx/hitHurt2.wav");
     }
@@ -62,7 +66,6 @@ public class SoundEffect {
     public void playVictorySound() {
         playSound("sounds/sfx/win-sound2.wav");
     }
-
 
 
 }

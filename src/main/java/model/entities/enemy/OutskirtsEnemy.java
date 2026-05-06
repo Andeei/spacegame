@@ -22,17 +22,17 @@ public class OutskirtsEnemy extends RandEnemy {
 
     protected int xpValue;
 
-    public OutskirtsEnemy(){
+    public OutskirtsEnemy() {
         this.setName("Worker Insect");
         this.setDescription("There is a creature that looks like a large, mutated ant.");
-        this.setHealth((int) ((ThreadLocalRandom.current().nextInt(0, 100)/100 * (MAX_HEALTH - MIN_HEALTH + 1)) + MIN_HEALTH));
-        this.setAttack((int) ((ThreadLocalRandom.current().nextInt(0, 100)/100 * (MAX_ATTACK - MIN_ATTACK + 1)) + MIN_ATTACK));
-        this.setDefense((int) ((ThreadLocalRandom.current().nextInt(0, 100)/100 * (MAX_DEFENSE - MIN_DEFENSE + 1)) + MIN_DEFENSE));
+        this.setHealth((int) ((ThreadLocalRandom.current().nextInt(0, 100) / 100 * (MAX_HEALTH - MIN_HEALTH + 1)) + MIN_HEALTH));
+        this.setAttack((int) ((ThreadLocalRandom.current().nextInt(0, 100) / 100 * (MAX_ATTACK - MIN_ATTACK + 1)) + MIN_ATTACK));
+        this.setDefense((int) ((ThreadLocalRandom.current().nextInt(0, 100) / 100 * (MAX_DEFENSE - MIN_DEFENSE + 1)) + MIN_DEFENSE));
         this.setDropCount(MAX_ATTACK);
         this.xpValue = 15;
     }
 
-    public int getXPVALUE(){
+    public int getXPVALUE() {
         return xpValue;
     }
 

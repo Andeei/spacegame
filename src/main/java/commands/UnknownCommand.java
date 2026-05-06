@@ -8,7 +8,7 @@ import model.Player;
 public class UnknownCommand implements Command {
     private final Player player;
 
-    public UnknownCommand(Player player ) {
+    public UnknownCommand(Player player) {
         this.player = player;
     }
 
@@ -16,6 +16,8 @@ public class UnknownCommand implements Command {
         player.getModel().getView().printMessage("I don't know what that means.\n\n");
     }
 
-    public String undo() { return "Removed UnknownCommand from stack.";}
+    public String undo() {
+        return "Removed UnknownCommand from stack.";
+    }
 
 }

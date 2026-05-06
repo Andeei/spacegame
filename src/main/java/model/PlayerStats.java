@@ -32,44 +32,56 @@ public class PlayerStats {
     public int getMaxHP() {
         return maxHP;
     }
-    public void setMaxHP( int maxHP ) {
+
+    public void setMaxHP(int maxHP) {
         this.maxHP = maxHP;
     }
+
     public int getArmor() {
         return armor;
     }
-    public void setArmor( int armor ) {
+
+    public void setArmor(int armor) {
         this.armor = armor;
     }
 
     public int getRangedDmg() {
         return rangedDmg;
     }
-    public void setRangedDmg( int rangedDmg ) {
+
+    public void setRangedDmg(int rangedDmg) {
         this.rangedDmg = rangedDmg;
     }
+
     public int getDamagePercent() {
         return damagePercent;
     }
-    public void setDamagePercent( int damagePercent ) {
+
+    public void setDamagePercent(int damagePercent) {
         this.damagePercent = damagePercent;
     }
+
     public int getHealthRegen() {
         return healthRegen;
     }
-    public void setHealthRegen( int healthRegen ) {
+
+    public void setHealthRegen(int healthRegen) {
         this.healthRegen = healthRegen;
     }
+
     public int getAttackSpeed() {
         return attackSpeed;
     }
-    public void setAttackSpeed( int attackSpeed ) {
+
+    public void setAttackSpeed(int attackSpeed) {
         this.attackSpeed = attackSpeed;
     }
+
     public int getDodge() {
         return dodge;
     }
-    public void setDodge( int dodge ) {
+
+    public void setDodge(int dodge) {
         this.dodge = dodge;
     }
 
@@ -80,6 +92,7 @@ public class PlayerStats {
     public void setCritPercent(int critPercent) {
         this.critPercent = critPercent;
     }
+
     public int getMeleeDmg() {
         return meleeDmg;
     }

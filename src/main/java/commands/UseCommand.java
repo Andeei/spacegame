@@ -1,11 +1,13 @@
 package commands;
+
 import model.Player;
 
 public class UseCommand implements Command {
     private final String target;
     private final Player player;
     private boolean executed = false;
-    public UseCommand( String target, Player player ) {
+
+    public UseCommand(String target, Player player) {
         this.target = target;
         this.player = player;
     }
@@ -17,7 +19,7 @@ public class UseCommand implements Command {
 
     @Override
     public String undo() {
-    return "You can't undo using something.";
+        return "You can't undo using something.";
     }
 
 }
