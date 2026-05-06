@@ -1,9 +1,11 @@
 package model.items;
+
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-@JsonTypeName( "armor" )
-public class Armor extends Item {
+@JsonTypeName("armor")
+public class
+Armor extends Item {
 
     public enum ArmorSlot {
         HELMET,
@@ -16,7 +18,8 @@ public class Armor extends Item {
     @JsonProperty("slot")
     private ArmorSlot armorSlot;
 
-    public Armor() {}
+    public Armor() {
+    }
 
     public int getDefenseBonus() {
         return defenseBonus;

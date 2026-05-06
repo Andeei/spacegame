@@ -15,7 +15,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class Room implements Serializable {
-    @JsonProperty( "roomName" )
+    @JsonProperty("roomName")
     private String roomName;
     @JsonProperty("roomTheme")
     private RoomTheme roomTheme;
@@ -23,13 +23,13 @@ public class Room implements Serializable {
     private boolean viewedCutScene;
     @JsonProperty("roomCutScene")
     private List<String> cutSceneLines = new ArrayList<>();
-    @JsonProperty( "roomDescription" )
+    @JsonProperty("roomDescription")
     private String roomDescription;
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private int weaponChance;
-    @JsonProperty( "roomItems" )
+    @JsonProperty("roomItems")
     private List<Item> roomItems = new ArrayList<>();
-    @JsonProperty( "roomExits" )
+    @JsonProperty("roomExits")
     private Map<String, Exit> roomExits = new HashMap<>();
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private int enemyChance;
@@ -62,24 +62,32 @@ public class Room implements Serializable {
         return roomName;
     }
 
-    public void setRoomName( String roomName ) {
+    public void setRoomName(String roomName) {
         this.roomName = roomName;
         assignRoomIdToEnemies();
     }
 
-    public RoomTheme getRoomTheme() { return roomTheme; }
+    public RoomTheme getRoomTheme() {
+        return roomTheme;
+    }
 
-    public void setRoomTheme( RoomTheme roomTheme ) {  this.roomTheme = roomTheme; }
+    public void setRoomTheme(RoomTheme roomTheme) {
+        this.roomTheme = roomTheme;
+    }
 
-    public boolean getViewedCutScene() {return  viewedCutScene;}
+    public boolean getViewedCutScene() {
+        return viewedCutScene;
+    }
 
-    public void setViewedCutScene( boolean viewedCutScene ) { this.viewedCutScene = viewedCutScene;}
+    public void setViewedCutScene(boolean viewedCutScene) {
+        this.viewedCutScene = viewedCutScene;
+    }
 
     public String getRoomDescription() {
         return roomDescription;
     }
 
-    public void setRoomDescription( String roomDescription ) {
+    public void setRoomDescription(String roomDescription) {
         this.roomDescription = roomDescription;
     }
 
@@ -87,11 +95,11 @@ public class Room implements Serializable {
         return roomItems;
     }
 
-    public int getWeaponChance(){
+    public int getWeaponChance() {
         return weaponChance;
     }
 
-    public void setRoomItems( List<Item> roomItems ) {
+    public void setRoomItems(List<Item> roomItems) {
         this.roomItems = roomItems;
     }
 
@@ -99,15 +107,17 @@ public class Room implements Serializable {
         return roomExits;
     }
 
-    public List<Enemy> getRoomEnemies(){
+    public List<Enemy> getRoomEnemies() {
         return roomEnemies;
     }
 
-    public int getEnemyChance(){
+    public int getEnemyChance() {
         return enemyChance;
     }
 
-    public List<TerminalRecipe> getTerminalRecipes(){return terminalRecipes;}
+    public List<TerminalRecipe> getTerminalRecipes() {
+        return terminalRecipes;
+    }
 
     private int minEnemies;
     private int maxEnemies;
@@ -120,11 +130,11 @@ public class Room implements Serializable {
         assignRoomIdToEnemies();
     }
 
-    public void initializeRandEnemies(){
+    public void initializeRandEnemies() {
         // only load in random enemies if they haven't been yet
-        if (roomEnemies == null || roomEnemies.isEmpty()){
+        if (roomEnemies == null || roomEnemies.isEmpty()) {
             int roll = (int) ((Math.random() * 100) + 1);
-            if (enemyChance >= roll){
+            if (enemyChance >= roll) {
                 EntityFactory factory = EntityUtility.createFactory(this.roomTheme);
                 // Currently, the scaling is a bit off, but we can get random Enemies numbers.
                 // Scaling is done withing the JSON. - Andrew
@@ -151,6 +161,7 @@ public class Room implements Serializable {
             }
         }
     }
+
     @JsonIgnore
     public boolean hasTerminal() {
         return terminalRecipes != null && !terminalRecipes.isEmpty();
@@ -158,25 +169,26 @@ public class Room implements Serializable {
 
 
     public String printRoomInfo() {
-        return ( "\nroomName=" + roomName +
+        return ("\nroomName=" + roomName +
                 "\nroomDescription=" + roomDescription +
                 "\nroomItems=" + roomItems +
                 "\nroomEnemies=" + roomEnemies +
-                "\n" + "-".repeat( 50 ) +
-                "\nroomExits=" + roomExits ) +
-                "\n" + "-".repeat( 50 );
+                "\n" + "-".repeat(50) +
+                "\nroomExits=" + roomExits) +
+                "\n" + "-".repeat(50);
     }
 
     public String printEnemyDescriptions() {
-        if (roomEnemies == null || roomEnemies.isEmpty()){
+        if (roomEnemies == null || roomEnemies.isEmpty()) {
             return "No enemies in this room.";
         }
         String out = "";
-        for(Enemy enemy : roomEnemies){
+        for (Enemy enemy : roomEnemies) {
             out += enemy.getDescription() + "\n";
         }
         return out;
     }
+
     @JsonIgnore
     public boolean hasAliveEnemies() {
         if (roomEnemies == null) return false;
@@ -185,6 +197,7 @@ public class Room implements Serializable {
         }
         return false;
     }
+
     @JsonIgnore
     public Enemy getFirstAliveEnemy() {
         if (roomEnemies == null) return null;
@@ -194,9 +207,9 @@ public class Room implements Serializable {
         return null;
     }
 
-    public Item getItem( String itemName ) {
-        for ( Item item : roomItems ) {
-            if( item.getName().equals( itemName ) ) {
+    public Item getItem(String itemName) {
+        for (Item item : roomItems) {
+            if (item.getName().equals(itemName)) {
                 return item;
             } else {
                 return null;
@@ -208,23 +221,23 @@ public class Room implements Serializable {
 
     public String printItemDescriptions() {
         String out = "";
-        for ( Item item : roomItems ) {
+        for (Item item : roomItems) {
             out += item.getDescription() + "\n";
         }
         return out;
     }
 
 
-    public boolean hasItem( String itemName ) {
-        for ( Item item : roomItems ) {
-            return item.getName().equals( itemName );
+    public boolean hasItem(String itemName) {
+        for (Item item : roomItems) {
+            return item.getName().equals(itemName);
         }
         return false;
     }
 
-    public void initializeRandWeapons(){
+    public void initializeRandWeapons() {
         int roll = (int) ((Math.random() * 100) + 1);
-        if (weaponChance >= roll){
+        if (weaponChance >= roll) {
             EntityFactory factory = EntityUtility.createFactory(this.roomTheme);
             // just adds one this can be changed to be based on another factor
             roomItems.add(factory.createWeapon());
@@ -232,8 +245,8 @@ public class Room implements Serializable {
     }
 
     @JsonIgnore
-    public String getNextCutSceneLine(){
-        if(cutSceneLines.isEmpty()) return "";
+    public String getNextCutSceneLine() {
+        if (cutSceneLines.isEmpty()) return "";
         return cutSceneLines.removeFirst();
     }
 

@@ -7,6 +7,7 @@ import model.entities.weapon.RandWeapon;
 public interface EntityFactory {
 
     public RandEnemy createEnemy();
+
     public RandWeapon createWeapon();
 
 }

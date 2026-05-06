@@ -26,9 +26,9 @@ public enum GameEngine {
 
     GameEngine() {
         this.view = new GameView();
-        this.model = new GameModel( view );
-        this.player = new Player( model);
-        this.controller = new GameController( player );
+        this.model = new GameModel(view);
+        this.player = new Player(model);
+        this.controller = new GameController(player);
     }
 
     public void run() throws IOException {
@@ -103,49 +103,47 @@ public enum GameEngine {
 
         }
     }
-           // print description of current room
+    // print description of current room
 
 
+    // Added to print out the current room
+    private void renderCurrentScreen() {
+        if (player.getState() instanceof ExploringState) {
+            Room currentRoom = player.getCurrentRoom();
 
-
-            // Added to print out the current room
-            private void renderCurrentScreen() {
-            if(player.getPlayerState() instanceof ExploringState) {
-                 Room currentRoom = player.getCurrentRoom();
-
-                 // comment out if u wanna skip cutscene for testing
-                 view.printCutScene(currentRoom);
-                 view.welcomeMessage(
-                         currentRoom.getRoomDescription(),
-                         colorItemDescriptions(currentRoom) + "\n"
-+ currentRoom.printEnemyDescriptions());
-                 view.printMessage( "-".repeat(50) );
-            } else if(player.getPlayerState() instanceof ShoppingState) {
-                view.printMessage("=== TERMINAL ===");
-                view.printMessage("Use your terminal shop commands here.");
-                view.printMessage("Type 'buy <item>' to buy an item.");
-                view.printMessage("Available items: " + view.colorItem("plasma-cutter"));
-                // TODO show items. Dynamically.
-                view.printMessage("Type 'use power' to turn off and leave the terminal.");
-                view.printMessage("-".repeat(50));
-            }
+            // comment out if u wanna skip cutscene for testing
+            view.printCutScene(currentRoom);
+            player.printHealth();
+            view.welcomeMessage(
+                    currentRoom.getRoomDescription(),
+                    colorItemDescriptions(currentRoom) + "\n"
+                            + currentRoom.printEnemyDescriptions());
+            view.printMessage("-".repeat(50));
+        } else if (player.getState() instanceof ShoppingState) {
+            view.printMessage("=== TERMINAL ===");
+            view.printMessage("Use your terminal shop commands here.");
+            view.printMessage("Type 'buy <item>' to buy an item.");
+            view.printMessage("Available items: " + view.colorItem("plasma-cutter"));
+            // TODO show items. Dynamically.
+            view.printMessage("Type 'use power' to turn off and leave the terminal.");
+            view.printMessage("-".repeat(50));
         }
-
-        private boolean isHelpCommand(String input) {
-            return input.equals("help") || input.equals("h");
-        }
-
-        private String colorItemDescriptions(Room room) {
-            String out = "";
-            for (Item item : room.getRoomItems()) {
-                out += view.colorItemDescription(item.getName(), item.getDescription()) + "\n";
-            }
-            return out;
-        }
-
-
-
     }
+
+    private boolean isHelpCommand(String input) {
+        return input.equals("help") || input.equals("h");
+    }
+
+    private String colorItemDescriptions(Room room) {
+        String out = "";
+        for (Item item : room.getRoomItems()) {
+            out += view.colorItemDescription(item.getName(), item.getDescription()) + "\n";
+        }
+        return out;
+    }
+
+
+}
 
 
 

@@ -5,22 +5,56 @@
     "equippedSuit" : null,
     "inventory" : [ {
       "type" : "armor",
-      "name" : "kevlar suit",
-      "weight" : 2.0,
-      "description" : "A kevlar suit.",
-      "heldDescription" : "Feels warm.",
-      "defenseBonus" : 1,
-      "slot" : "SUIT"
+      "name" : "bump helmet",
+      "weight" : 3.0,
+      "description" : "A bump helmet.",
+      "heldDescription" : "Feels protective.",
+      "defenseBonus" : 2,
+      "slot" : "HELMET"
+    }, {
+      "type" : "weapon",
+      "attackDamage" : 1,
+      "attackSpeed" : 0.0,
+      "name" : "A glizzy",
+      "weight" : 1.0,
+      "description" : "A hot dog?!? A glizzy.",
+      "heldDescription" : "....",
+      "baseDamage" : 1,
+      "bonusDamage" : 0
     } ],
-    "attackPower" : 1,
-    "defensePower" : 0,
-    "currentDescription" : "You are in a dark hallway with flickering torches.\nA hot dog?!? A glizzy.\n\nThere is a creature that looks like a large, mutated ant.\nThere is a creature that looks like a large, mutated ant.\nThere is a creature that looks like a large, mutated ant.\n",
-    "inventoryDisplay" : "Inventory:\n - kevlar suit\n\nEquipped:\n - Weapon: none\n - Helmet: none\n - Suit: none\n",
+    "playerStats" : {
+      "maxHP" : 15,
+      "armor" : 0,
+      "rangedDmg" : 0,
+      "damagePercent" : 0,
+      "critPercent" : 0,
+      "healthRegen" : 1,
+      "attackSpeed" : 0,
+      "meleeDmg" : 0,
+      "dodge" : 0
+    },
+    "inventoryDisplay" : "Inventory:\n - bump helmet\n - A glizzy\n\nEquipped:\n - Weapon: none\n - Helmet: none\n - Suit: none\n",
+    "currentDescription" : "You are in a dark hallway with flickering torches.\nA chunk of plastasteel\nA chunk of plastasteel\nA chunk of plastasteel\n\nThere is a creature that looks like a large, mutated ant. It is now extra powerful!\n",
     "currentRoomName" : "hall",
-    "health" : 20,
+    "health" : 15,
     "baseAttack" : 1,
     "baseDefense" : 0,
-    "XP" : 0
+    "XP" : 0,
+    "playerActivity" : {
+      "kills" : 1,
+      "currencySpent" : 0
+    },
+    "achievementSystem" : {
+      "achieves" : [ {
+        "type" : "firstKill",
+        "earned" : true,
+        "newlyEarned" : false
+      }, {
+        "type" : "spendTenCurrency",
+        "earned" : false,
+        "newlyEarned" : true
+      } ]
+    }
   },
   "rooms" : [ {
     "minEnemies" : 0,
@@ -45,12 +79,12 @@
       "keyId" : "treasureKey"
     }, {
       "type" : "armor",
-      "name" : "bump helmet",
-      "weight" : 3.0,
-      "description" : "A bump helmet.",
-      "heldDescription" : "Feels protective.",
-      "defenseBonus" : 2,
-      "slot" : "HELMET"
+      "name" : "kevlar suit",
+      "weight" : 2.0,
+      "description" : "A kevlar suit.",
+      "heldDescription" : "Feels warm.",
+      "defenseBonus" : 1,
+      "slot" : "SUIT"
     } ],
     "roomExits" : {
       "north" : {
@@ -63,6 +97,8 @@
     "terminalRecipes" : [ {
       "item" : {
         "type" : "weapon",
+        "attackDamage" : 0,
+        "attackSpeed" : 0.0,
         "name" : "plasma-cutter",
         "weight" : 3.0,
         "description" : "A plasma sword used for cutting.",
@@ -91,13 +127,23 @@
     "roomCutScene" : [ ],
     "roomDescription" : "You are in a dark hallway with flickering torches.",
     "roomItems" : [ {
-      "type" : "weapon",
-      "name" : "A glizzy",
-      "weight" : 1.0,
-      "description" : "A hot dog?!? A glizzy.",
-      "heldDescription" : "....",
-      "baseDamage" : 1,
-      "bonusDamage" : 0
+      "type" : "misc",
+      "name" : "plastasteel",
+      "weight" : 0.1,
+      "description" : "A chunk of plastasteel",
+      "heldDescription" : "Highly durable space material."
+    }, {
+      "type" : "misc",
+      "name" : "plastasteel",
+      "weight" : 0.1,
+      "description" : "A chunk of plastasteel",
+      "heldDescription" : "Highly durable space material."
+    }, {
+      "type" : "misc",
+      "name" : "plastasteel",
+      "weight" : 0.1,
+      "description" : "A chunk of plastasteel",
+      "heldDescription" : "Highly durable space material."
     } ],
     "roomExits" : {
       "south" : {
@@ -113,30 +159,13 @@
     },
     "roomEnemies" : [ {
       "alive" : true,
+      "xpvalue" : 0,
       "name" : "Worker Insect",
-      "description" : "There is a creature that looks like a large, mutated ant.",
-      "health" : 3,
-      "attack" : 4,
-      "defense" : 3,
-      "dropCount" : 2,
-      "roomId" : "hall"
-    }, {
-      "alive" : true,
-      "name" : "Worker Insect",
-      "description" : "There is a creature that looks like a large, mutated ant.",
-      "health" : 2,
-      "attack" : 4,
-      "defense" : 3,
-      "dropCount" : 2,
-      "roomId" : "hall"
-    }, {
-      "alive" : true,
-      "name" : "Worker Insect",
-      "description" : "There is a creature that looks like a large, mutated ant.",
-      "health" : 4,
-      "attack" : 2,
-      "defense" : 3,
-      "dropCount" : 2,
+      "description" : "There is a creature that looks like a large, mutated ant. It is now extra powerful!",
+      "health" : 8,
+      "attack" : 1,
+      "defense" : 0,
+      "dropCount" : 3,
       "roomId" : "hall"
     } ],
     "terminalRecipes" : [ ]

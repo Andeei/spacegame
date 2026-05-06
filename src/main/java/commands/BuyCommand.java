@@ -1,7 +1,8 @@
 package commands;
+
 import model.Player;
 
-public class BuyCommand implements Command{
+public class BuyCommand implements Command {
     private final Player player;
     private final String target;
     private boolean executed = false;
@@ -13,7 +14,7 @@ public class BuyCommand implements Command{
 
     @Override
     public void execute() {
-        this.executed = player.getPlayerState().tryBuy(player, target);
+        this.executed = player.getState().tryBuy(player, target);
     }
 
     @Override

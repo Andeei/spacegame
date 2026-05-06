@@ -11,17 +11,17 @@ public class TakeCommand implements Command {
     private final String input;
     private boolean executed = false;
 
-    public TakeCommand( String input, Player player ) {
+    public TakeCommand(String input, Player player) {
         this.input = input;
         this.player = player;
     }
 
     // attempt to take an item from the room
     public void execute() {
-        this.executed = player.getPlayerState().tryTake(player, input);
+        this.executed = player.getState().tryTake(player, input);
     }
 
-    public String undo(){
+    public String undo() {
         if (executed) {
             if (player.removeItem(input)) {
 

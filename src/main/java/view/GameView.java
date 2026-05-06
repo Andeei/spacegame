@@ -1,8 +1,10 @@
 package view;
 
 import model.Room;
+import model.StatUpgradeOption;
 
 import java.util.Objects;
+import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -17,18 +19,21 @@ public class GameView {
     private static final String BLUE = "\u001B[34m";
     private static final String WHITE = "\u001B[37m";
     private static final String SPARKLE = "\u2726";
+    private static final String PURPLE = "\u001B[35m";
+
     private static final int SPARKLE_MESSAGE_WIDTH = 112;
 
     // Colors for items
     public String colorItem(String itemName) {
         return switch (itemName.toLowerCase().trim()) {
-            case "lamp"     -> YELLOW + itemName + RESET;
-            case "key"      -> CYAN + itemName + RESET;
-            case "sword"    -> RED + itemName + RESET;
+            case "lamp" -> YELLOW + itemName + RESET;
+            case "key" -> CYAN + itemName + RESET;
+            case "sword" -> RED + itemName + RESET;
             case "plasma-cutter" -> BLUE + itemName + RESET;
-            default         -> GREEN + itemName + RESET;
+            default -> GREEN + itemName + RESET;
         };
     }
+
     // Colors for the item in the description
     public String colorItemDescription(String itemName, String itemDescription) {
         if (itemName == null || itemDescription == null) {
@@ -46,6 +51,7 @@ public class GameView {
 
         return coloredDescription.toString();
     }
+
     // Color for the terminal
     public String colorRoomDescription(String roomDescription) {
         if (roomDescription == null) {
@@ -72,7 +78,7 @@ public class GameView {
 
     // displays a message
     public void showMessage(String message) {
-        System.out.println("\n" +message);
+        System.out.println("\n" + message);
     }
 
     // sparkling message prompt
@@ -94,10 +100,12 @@ public class GameView {
         }
         System.out.println(YELLOW + border + RESET);
     }
+
     // sparkling to box width
     private String sparkleBorder(int width) {
         return SPARKLE + "-".repeat(width - 2) + SPARKLE;
     }
+
     // wrap message to fit in box width
     private String wrapMessage(String message, int maxWidth) {
         String[] words = message.split("\\s+");
@@ -117,27 +125,39 @@ public class GameView {
         return wrapped.append(line).toString();
     }
 
-    int count = 0;
-
-
-    public void printMessage( String message ) {
-        System.out.println( message );
+    public void printStatUpgradeOption(StatUpgradeOption upgrade, int i) {
+        String c = switch (upgrade.weight) {
+            case 120 -> GREEN;
+            case 40 -> BLUE;
+            case 30 -> PURPLE;
+            case 10 -> RED;
+            default -> RESET;
+        };
+        System.out.println(c + i + ") " + upgrade.name + RESET);
     }
 
 
-    public void welcomeMessage( String desc, String items ) {
-        System.out.println( colorRoomDescription(desc) );
-        System.out.println( items );
+    int count = 0;
+
+
+    public void printMessage(String message) {
+        System.out.println(message);
+    }
+
+
+    public void welcomeMessage(String desc, String items) {
+        System.out.println(colorRoomDescription(desc));
+        System.out.println(items);
     }
 
 
     public void showPrompt() {
-        System.out.print( "\n>" );
+        System.out.print("\n>");
     }
 
-    public void render( String lines ) {
+    public void render(String lines) {
         // i wanted to have this take a string array but it didnt work :<
-        System.out.println( "\n" + lines );
+        System.out.println("\n" + lines);
 
     }
 

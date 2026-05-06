@@ -27,4 +27,7 @@ import java.io.Serializable;
 // concrete weapon's constructor
 public abstract class RandWeapon extends Weapon implements Serializable {
 
+
 }
+
+

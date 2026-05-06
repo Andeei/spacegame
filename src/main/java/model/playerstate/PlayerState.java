@@ -1,7 +1,11 @@
 package model.playerstate;
 
-import model.CommandExe;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import model.AchievementSystem;
 import model.Player;
+import model.PlayerActivity;
 
 /*
     If a method is not valid within a certain concrete state,
@@ -19,12 +23,22 @@ import model.Player;
 public abstract class PlayerState {
 
     public abstract boolean tryFight(Player player);
-    public abstract boolean tryMove(Player player,  String dir);
+
+    public abstract boolean tryMove(Player player, String dir);
+
     public abstract boolean tryTake(Player player, String input);
+
     public abstract boolean tryBuy(Player player, String target);
+
     public abstract boolean tryEquip(Player player, String target);
+
     public abstract boolean trySalvage(Player player);
+
     public abstract boolean tryUse(Player player, String input);
+
     public abstract boolean tryLook(Player player);
+
+    public abstract boolean tryUpgrade(Player player, int choice);
+
 
 }

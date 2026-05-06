@@ -15,21 +15,21 @@ public class MoveCommand implements Command {
     private final Player player;
     private boolean executed = false;
 
-    public MoveCommand( String direction, Player player ) {
+    public MoveCommand(String direction, Player player) {
         this.direction = direction;
         this.room = player.getCurrentRoom();
         this.player = player;
     }
 
     public void execute() {
-            this.executed = this.player.getPlayerState().tryMove(player, this.direction);
+            this.executed = this.player.getState().tryMove(player, this.direction);
             // update room again to be able to undo later
             this.room = player.getCurrentRoom();
     }
 
-    public String undo(){
+    public String undo() {
 
-        if(this.executed) {
+        if (this.executed) {
             String goBack = swapDirection(direction);
             System.out.println("Room: " + room.getRoomName());
 
@@ -47,8 +47,8 @@ public class MoveCommand implements Command {
     }
 
     // used to undo a move command by swapping directions
-    private String swapDirection(String dir){
-        return switch ( dir ) {
+    private String swapDirection(String dir) {
+        return switch (dir) {
             case "north" -> "south";
             case "south" -> "north";
             case "east" -> "west";

@@ -3,7 +3,7 @@ package model.items;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-@JsonTypeName( "consumable" )
+@JsonTypeName("consumable")
 public class Consumable extends Item {
     @JsonProperty("healingAmount")
     private int healingAmount;
@@ -16,7 +16,7 @@ public class Consumable extends Item {
         return healingAmount;
     }
 
-    public void setHealingAmount(int healingAmount){
+    public void setHealingAmount(int healingAmount) {
         this.healingAmount = healingAmount;
     }
 }

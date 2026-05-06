@@ -13,19 +13,18 @@ public class CommandInvoker {
     }
 
 
-    public void invoke( Command command ) {
+    public void invoke(Command command) {
         undoStack.push(command);
         command.execute();
     }
 
-    public String undo(){
+    public String undo() {
         if (!undoStack.isEmpty()) {
 
             return undoStack.pop().undo();
         }
         return "Nothing to undo";
     }
-
 
 
 }

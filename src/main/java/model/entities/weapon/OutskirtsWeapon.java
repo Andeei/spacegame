@@ -1,15 +1,18 @@
 package model.entities.weapon;
 
 import java.util.Random;
+import java.util.concurrent.ThreadLocalRandom;
+
+
 
 public class OutskirtsWeapon extends RandWeapon {
 
     private static final Random RNG = new Random();
 
-    public OutskirtsWeapon(){
+    public OutskirtsWeapon() {
         int roll = RNG.nextInt(4);
 
-        switch(roll){
+        switch (roll) {
             case 0:
                 this.setName("rock");
                 this.setWeight(1.0f);
@@ -47,6 +50,13 @@ public class OutskirtsWeapon extends RandWeapon {
                 break;
         }
 
+    }
+
+    public int getAttackDamage() {
+        int MIN_ATTACK = this.getBaseDamage();
+        int MAX_ATTACK = this.getBaseDamage() + this.getBonusDamage();
+        Random rand = new Random(System.currentTimeMillis());
+        return (int) (rand.nextInt(0, 100) / 100 * (MAX_ATTACK - MIN_ATTACK + 1)) + MIN_ATTACK;
     }
 
 }

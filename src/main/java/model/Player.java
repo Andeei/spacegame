@@ -7,21 +7,21 @@ package model;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import commands.Command;
+import model.achievements.Achievement;
+import model.entities.enemy.Enemy;
 import model.items.Item;
 import model.items.Weapon;
 import model.items.Armor;
 import model.playerstate.*;
-import view.GameView;
+import view.SoundEffect;
 
 import java.io.*;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
+import java.util.*;
+import java.util.concurrent.ThreadLocalRandom;
 
 
 @JsonIgnoreProperties(value = {"gameOver", "rooms", "view", "model", "state"}, ignoreUnknown = true)
@@ -30,8 +30,11 @@ import java.util.Set;
  * @author Andrew Nguyen
  */
 public class Player extends GameModel implements Serializable {
-  //  private transient GameModel model;
+    //  private transient GameModel model;
     private PlayerState state;
+
+    private PlayerStats stats = new PlayerStats();
+
 
     // Band-aid fix, oracle suggest we refactor Player class to be decoupled with GameModel.
     @JsonIgnore
@@ -40,14 +43,12 @@ public class Player extends GameModel implements Serializable {
     @JsonIgnore
     private Room currentRoom;
 
-    @JsonIgnore
-    private PlayerState playerState;
-
     @JsonProperty("currentRoomName")
     private String currentRoomName;
 
     @JsonProperty("health")
-    private int health = 20;
+    private int health = stats.getMaxHP();
+
 
     @JsonProperty("baseAttack")
     private int baseAttack = 1;
@@ -57,6 +58,15 @@ public class Player extends GameModel implements Serializable {
 
     @JsonProperty("XP")
     private int XP = 0;
+
+    @JsonProperty("playerActivity")
+    private PlayerActivity data;
+
+    @JsonProperty("achievementSystem")
+    private AchievementSystem achievementSystem;
+
+    @JsonIgnore
+    private int level;
 
 
     private Weapon equippedWeapon;
@@ -69,7 +79,7 @@ public class Player extends GameModel implements Serializable {
         return health;
     }
 
-    public void setHealth(int health){
+    public void setHealth(int health) {
         this.health = health;
     }
 
@@ -77,37 +87,26 @@ public class Player extends GameModel implements Serializable {
         return baseAttack;
     }
 
-    public void setBaseAttack(int baseAttack){
+    public void setBaseAttack(int baseAttack) {
         this.baseAttack = baseAttack;
     }
 
-    public int getAttackPower() {
-        int weaponDamage = 0;
-        // If player has equipped weapon.
-        if(equippedWeapon != null) {
-            weaponDamage = equippedWeapon.getBaseDamage() + equippedWeapon.getBonusDamage();
-        }
-        return baseAttack + weaponDamage;
-    }
 
-    public int getDefensePower() {
-        int armorBonus = 0;
-
-        if(equippedHelmet != null) {
-            armorBonus += equippedHelmet.getDefenseBonus();
-        }
-        if(equippedSuit != null) {
-            armorBonus += equippedSuit.getDefenseBonus();
-        }
-        return baseDefense + armorBonus;
-    }
     @JsonIgnore
     public boolean isAlive() {
         return health > 0;
     }
 
     public int takeDamage(int amount) {
-        int dealt = Math.max(0,amount);
+        if (this.calculateDodge()) {
+            amount = 0;
+            this.getModel().getView().printMessage("Dodged!");
+        }
+        int totalArmor = 0;
+        if (equippedHelmet != null) totalArmor += equippedHelmet.getDefenseBonus();
+        if (equippedSuit != null) totalArmor += equippedSuit.getDefenseBonus();
+        int dealt = applyArmor(amount, totalArmor);
+
         this.health = Math.max(0, health - dealt);
         return dealt;
     }
@@ -125,7 +124,7 @@ public class Player extends GameModel implements Serializable {
         return equippedWeapon;
     }
 
-    public void setEquippedWeapon(Weapon equippedWeapon){
+    public void setEquippedWeapon(Weapon equippedWeapon) {
         this.equippedWeapon = equippedWeapon;
     }
 
@@ -133,17 +132,23 @@ public class Player extends GameModel implements Serializable {
         return equippedHelmet;
     }
 
-    public void setEquippedHelmet(Armor equippedHelmet){
+    public void setEquippedHelmet(Armor equippedHelmet) {
         this.equippedHelmet = equippedHelmet;
     }
 
-    public Armor getEquippedSuit() {return equippedSuit;}
+    public Armor getEquippedSuit() {
+        return equippedSuit;
+    }
 
     public void setEquippedSuit(Armor equippedSuit){this.equippedSuit = equippedSuit;}
 
+    public PlayerActivity getData() { return data; };
+
+    public void setData(PlayerActivity data) { this.data = data; }
 
     private final Set<Item> inventory = new HashSet<>();
     private final String saveFilePath = "src/main/java/resources/saves/";
+
 
     // Counts total number of plastasteel items in inventory.
     public int countPlastasteel() {
@@ -159,8 +164,8 @@ public class Player extends GameModel implements Serializable {
     // Removes plastasteel items from inventory. When using Terminals.
     public void consumePlastasteel(int amount) {
         int consumed = 0;
-        java.util.Iterator<Item> it = inventory.iterator();
-        while (it.hasNext() && consumed < amount){
+        Iterator<Item> it = inventory.iterator();
+        while (it.hasNext() && consumed < amount) {
             Item item = it.next();
             if (item.getName().equalsIgnoreCase("plastasteel")) {
                 it.remove();
@@ -169,28 +174,36 @@ public class Player extends GameModel implements Serializable {
         }
     }
 
-    public Player( GameModel model) {
+    public Player(GameModel model) {
+        stats.setMaxHP(15);
+        stats.setHealthRegen(1);
         this.model = model;
         this.state = new ExploringState();
+        this.stats = new PlayerStats();
+        this.data = new  PlayerActivity();
+        this.achievementSystem = new AchievementSystem(1);
     }
 
-    // default constructor for deserialization
-    public Player(){}
 
-    /** Only use for deserialized player objects
+    // default constructor for deserialization
+    public Player() {
+    }
+
+    /**
+     * Only use for deserialized player objects
      */
-    public void setModel(GameModel model){
+    public void setModel(GameModel model) {
         this.model = model;
     }
 
     @JsonIgnore
     public GameModel getModel(){ return this.model; }
 
-    public void setPlayerState(PlayerState state){
+    public void setState(PlayerState state) {
         this.state = state;
     }
 
-    public PlayerState getPlayerState(){
+    public PlayerState getState(){
         return this.state;
     }
 
@@ -209,16 +222,16 @@ public class Player extends GameModel implements Serializable {
     }
 
     @JsonIgnore
-    public void setCurrentRoom( String r ) {
+    public void setCurrentRoom(String r) {
 
-        this.currentRoom = model.getRoom( r );
+        this.currentRoom = model.getRoom(r);
         this.currentRoomName = r;
-        if( currentRoom != null ) {
+        if (currentRoom != null) {
 
-            System.out.println( "Set room to: " + r );
+            System.out.println("Set room to: " + r);
         } else {
-            System.out.println( "Error setting room to: " + r );
-            System.out.println( "You are in purgatory forever. gg." );
+            System.out.println("Error setting room to: " + r);
+            System.out.println("You are in purgatory forever. gg.");
 
         }
     }
@@ -256,11 +269,11 @@ public class Player extends GameModel implements Serializable {
 
 
     // put item in inventory, remove item from room
-    public boolean takeItem( String itemInput ) {
+    public boolean takeItem(String itemInput) {
         return takeItems(itemInput) > 0;
     }
 
-    public int takeItems( String itemInput ) {
+    public int takeItems(String itemInput) {
         if (currentRoom == null || itemInput == null) {
             return 0;
         }
@@ -269,8 +282,8 @@ public class Player extends GameModel implements Serializable {
         Iterator<Item> roomItems = currentRoom.getRoomItems().iterator();
         while (roomItems.hasNext()) {
             Item item = roomItems.next();
-            if( item.getName().equalsIgnoreCase( itemInput.trim() ) ) {
-                inventory.add( item );
+            if (item.getName().equalsIgnoreCase(itemInput.trim())) {
+                inventory.add(item);
                 roomItems.remove();
                 takenCount++;
             }
@@ -290,29 +303,33 @@ public class Player extends GameModel implements Serializable {
         }
     }
 
-    public boolean hasItem( Item item ) {
-        return inventory.contains( item );
+    public boolean hasItem(Item item) {
+        return inventory.contains(item);
     }
 
     // get item from inventory based on string input
-    public Item stringToItem(String itemInput){
-        for (Item item : inventory){
-            if( item.getName().equals(itemInput) ) {
+    public Item stringToItem(String itemInput) {
+        for (Item item : inventory) {
+            if (item.getName().equals(itemInput)) {
 
                 return item;
             }
         }
         return null;
     }
+
     // Increase player's health by a certain amount.
-    public void heal(int amount){
-        this.health = Math.min(20, this.health + amount);
-        this.model.getView().printMessage("You are healed for " + amount + " HP. " + " Current health: " + this.health);
+    public void heal(int amount) {
+        this.health += amount;
+        if (this.health > this.getPlayerStats().getMaxHP()) {
+            this.health = this.getPlayerStats().getMaxHP();
+        }
+        this.getModel().getView().printMessage("You are healed for " + amount + " health.");
     }
 
     // input: a direction, output: room that is that direction from the player's room
     public Room getRoomTo(String direction) {
-        return model.getRoom( currentRoom.getRoomExits().get(direction).getTarget() );
+        return model.getRoom(currentRoom.getRoomExits().get(direction).getTarget());
     }
 
     // same as getRoomTo but returns string instead of room
@@ -321,14 +338,14 @@ public class Player extends GameModel implements Serializable {
     }
 
     // Description of everything in current room
-    public String getCurrentDescription(){
+    public String getCurrentDescription() {
         return this.getCurrentRoom().getRoomDescription() + "\n" + this.getCurrentRoom().printItemDescriptions()
                 + "\n" + this.getCurrentRoom().printEnemyDescriptions();
     }
 
-    public String serializeState(){
+    public String serializeState() {
         //TODO fix filename thing
-       // String filename = this.saveFilePath + "save.ser";
+        // String filename = this.saveFilePath + "save.ser";
         try {
             this.currentRoomName = (currentRoom == null) ? this.currentRoomName : currentRoom.getRoomName();
 
@@ -384,10 +401,152 @@ public class Player extends GameModel implements Serializable {
         return savedPlayer;
     }
 
-    private void setState(PlayerState state) {
-        this.state = state;
-        this.playerState = state;
+
+    public int getLevel() {
+        return this.XP / 3;
     }
 
+
+    public PlayerStats getPlayerStats() {
+        return stats;
+    }
+
+    public void addXP(int xp) {
+        this.XP += xp;
+    }
+
+    public void levelUp() {
+        level++;
+        this.model.getView().printMessage("You leveled up! " + (level - 1) + " -> " + level);
+        List<StatUpgradeOption> upgradeOptions = new LevelUpChoiceGenerator().generateChoice(this, stats);
+
+        boolean incorrectInput = true;
+        while (incorrectInput) {
+            int i = 1;
+            for (StatUpgradeOption option : upgradeOptions) {
+                this.model.getView().printStatUpgradeOption(option, i);
+                i++;
+            }
+            this.model.getView().printMessage("Your skills increase! Select 1, 2, or 3 to choose an upgrade.");
+
+            Scanner scanner = new Scanner(System.in);
+
+
+            String input = scanner.nextLine();
+
+            if (input.equals("1")) {
+                incorrectInput = false;
+                this.getModel().getView().printMessage(upgradeOptions.get(0).name + "!");
+                upgradeOptions.get(0).apply();
+                new SoundEffect().playUpgradeSound();
+            } else if (input.equals("2")) {
+                incorrectInput = false;
+                this.getModel().getView().printMessage(upgradeOptions.get(1).name + "!");
+                upgradeOptions.get(1).apply();
+                new SoundEffect().playUpgradeSound();
+            } else if (input.equals("3")) {
+                incorrectInput = false;
+                this.getModel().getView().printMessage(upgradeOptions.get(2).name + "!");
+                upgradeOptions.get(2).apply();
+                new SoundEffect().playUpgradeSound();
+            }
+
+        }
+
+    }
+
+    public int calculateDamage(Enemy enemy) {
+        if (equippedWeapon != null) {
+            // this will get a RANDOM number - only base weapon damage
+
+            Random rand = new Random(System.currentTimeMillis());
+            int baseDamage = this.equippedWeapon.getAttackDamage();
+            //System.out.println("Base damage: " + baseDamage);
+
+            // apply 5% miss chance
+            if (rand.nextInt(0, 100) < 5) {
+                baseDamage = 0;
+                this.getModel().getView().printMessage("Miss!");
+            }
+            // apply bonus  damage (only ranged for now)
+            baseDamage += this.getPlayerStats().getRangedDmg();
+            // apply bonus % damage
+            baseDamage = baseDamage * ((this.getPlayerStats().getAttackSpeed() + 100) / 100);
+            // apply crit chance
+            if (Math.random() * 100 < this.getPlayerStats().getCritPercent()) {
+                baseDamage *= 2;
+            }
+            //System.out.println("Base damage: " + baseDamage);
+
+            // apply enemy defences
+            baseDamage = applyArmor(baseDamage, enemy.getDefense());
+
+            //System.out.println("Base damage: " + baseDamage);
+            return baseDamage;
+
+        } else {
+            return ((int) ((Math.random() * (2)) + 1));
+        }
+    }
+
+    // return ms between player attacks
+    public int calculateAttackSpeed() {
+        if (equippedWeapon != null) {
+            double weaponAttackSpeed = this.equippedWeapon.getAttackSpeed();
+            return (int) ((double) 100 / (100 + this.getPlayerStats().getAttackSpeed()) * weaponAttackSpeed) * 1000;
+        } else {
+            return (2500);
+        }
+    }
+
+    public int applyArmor(int damage, int armor) {
+        if (armor > 75) armor = 75;
+        return (int) (damage - (armor * 0.0666));
+    }
+
+    public boolean calculateDodge() {
+        return ThreadLocalRandom.current().nextInt(0, 100) < this.getPlayerStats().getDodge();
+    }
+
+    // regen 1 health ever X ms
+    public int calculteHealthRegenMs() {
+        int hr = this.getPlayerStats().getHealthRegen();
+        int ms = (int) (float) (5.0 / (1.0 + ((hr - 1) / 2.25))) * 1000;
+        if (ms != 0) {
+            return ms;
+        }
+        return 3000;
+    }
+
+    public void applyHealthRegen() {
+        health++;
+        if (health > this.getPlayerStats().getMaxHP()) health = this.getPlayerStats().getMaxHP();
+    }
+
+    public void printHealth() {
+        this.getModel().getView().printMessage("Health: " + this.health);
+    }
+
+
+    public void updateKills(){
+        this.data.kills++;
+        notifyChanges();
+
+    }
+
+    public void updateSpent(int amt){
+        this.data.currencySpent+=amt;
+        notifyChanges();
+    }
+
+    public void notifyChanges(){
+        this.achievementSystem.notify(this.data);
+    }
+
+    public void setAchievementSystem(AchievementSystem achievementSystem) { this.achievementSystem = achievementSystem; }
+
+    public AchievementSystem getAchievementSystem() {
+        return achievementSystem;
+    }
 
 }

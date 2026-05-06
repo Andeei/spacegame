@@ -17,13 +17,13 @@ import java.util.Random;
     Fighting, taking items, and moving are available inputs
     while the player is in this state.
  */
-public class ExploringState extends PlayerState{
+public class ExploringState extends PlayerState {
 
     // Attempt to initiate a fight with enemies in a room.
     @Override
-    public boolean tryFight(Player player)  {
+    public boolean tryFight(Player player) {
         Room currentRoom = player.getCurrentRoom();
-        if(currentRoom == null){
+        if (currentRoom == null) {
             player.getModel().getView().printMessage("You are nowhere. This is awkward.");
             return false;
         }
@@ -42,6 +42,7 @@ public class ExploringState extends PlayerState{
         if (!enemy.isAlive()) {
             currentRoom.getRoomEnemies().remove(enemy);
             result += "\n" + enemy.getName() + " is unalived!";
+            player.updateKills();
         }
 
         // Enemy context switch based on enemy count.
@@ -65,7 +66,7 @@ public class ExploringState extends PlayerState{
     // Attempt to move in a given direction
     // String dir - the direction to move towards
     @Override
-    public boolean tryMove(Player player,  String dir) {
+    public boolean tryMove(Player player, String dir) {
         Room room = player.getCurrentRoom();
         // check if valid direction
         if (room.getRoomExits().containsKey(dir)) {
@@ -85,7 +86,7 @@ public class ExploringState extends PlayerState{
     @Override
     public boolean tryTake(Player player, String input) {
         int takenCount = player.takeItems(input);
-        if( takenCount > 0 ) {
+        if (takenCount > 0) {
             if (takenCount == 1) {
                 player.getModel().getView().printMessage(input + " added to your inventory.");
             } else {
@@ -122,7 +123,7 @@ public class ExploringState extends PlayerState{
         if (target.equalsIgnoreCase("terminal")) {
             if (player.getCurrentRoom().hasTerminal()) {
                 ShoppingState shoppingState = new ShoppingState();
-                player.setPlayerState(shoppingState);
+                player.setState(shoppingState);
                 player.getModel().getView().printMessage("Connecting to terminal....[Access Granted].");
                 player.getModel().getView().printMessage("Type 'use switch' to power the terminal off.");
                 shoppingState.tryLook(player);
@@ -148,17 +149,23 @@ public class ExploringState extends PlayerState{
     // Look functional enabled for exploring state.
     @Override
     public boolean tryLook(Player player) {
-      Room currentRoom = player.getCurrentRoom();
-      // Check if player is in a room.
-      if(currentRoom == null) {
-          player.getModel().getView().printMessage("You are nowhere. This is awkward.");
-          return false;
-      }
-      // Output room description and item descriptions.
-      player.getModel().getView().welcomeMessage(
-              currentRoom.getRoomDescription(),
-              currentRoom.printItemDescriptions() + "\n" +currentRoom.printEnemyDescriptions()
-      );
-      return true;
+        Room currentRoom = player.getCurrentRoom();
+        // Check if player is in a room.
+        if (currentRoom == null) {
+            player.getModel().getView().printMessage("You are nowhere. This is awkward.");
+            return false;
+        }
+        // Output room description and item descriptions.
+        player.getModel().getView().welcomeMessage(
+                currentRoom.getRoomDescription(),
+                currentRoom.printItemDescriptions() + "\n" + currentRoom.printEnemyDescriptions()
+        );
+        return true;
+    }
+
+    @Override
+    public boolean tryUpgrade(Player player, int choice) {
+        player.getModel().getView().printMessage(choice + " what?");
+        return false;
     }
 }

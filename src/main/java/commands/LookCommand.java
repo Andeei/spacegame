@@ -25,7 +25,7 @@ public class LookCommand implements Command {
         for (Item item : currentRoom.getRoomItems()) {
             output.append(view.colorItemDescription(item.getName(), item.getDescription())).append("\n");
         }
-        this.executed = player.getPlayerState().tryLook(player);
+        this.executed = player.getState().tryLook(player);
         view.printMessage(output.toString());
     }
 

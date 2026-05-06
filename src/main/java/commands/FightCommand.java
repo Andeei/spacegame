@@ -1,4 +1,5 @@
 package commands;
+
 import model.*;
 
 /*
@@ -14,12 +15,12 @@ public class FightCommand implements Command {
 
     @Override
     public void execute() {
-        this.executed = player.getPlayerState().tryFight(player);
+        this.executed = player.getState().tryFight(player);
     }
 
     @Override
     public String undo() {
-        if(executed){
+        if (executed) {
             // TODO find a way to bring enemy back
             return "The fight is ";
         }

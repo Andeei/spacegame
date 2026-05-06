@@ -1,11 +1,9 @@
 package view;
 
 
-import javax.sound.sampled.AudioInputStream;
-import javax.sound.sampled.AudioSystem;
-import javax.sound.sampled.Clip;
-import javax.sound.sampled.LineEvent;
+import javax.sound.sampled.*;
 import java.net.URL;
+import java.util.Objects;
 
 public class SoundEffect {
 
@@ -30,13 +28,19 @@ public class SoundEffect {
             AudioInputStream audioStream = AudioSystem.getAudioInputStream(url);
             Clip clip = AudioSystem.getClip();
             clip.open(audioStream);
+            FloatControl gainControl =
+                    (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN);
+            gainControl.setValue(-20.0f);
             clip.start();               // plays in background (non-blocking)
 
             // Optional: close resources properly when done
             clip.addLineListener(event -> {
                 if (event.getType() == LineEvent.Type.STOP) {
                     clip.close();
-                    try { audioStream.close(); } catch (Exception ignored) {}
+                    try {
+                        audioStream.close();
+                    } catch (Exception ignored) {
+                    }
                 }
             });
 
@@ -45,9 +49,15 @@ public class SoundEffect {
             e.printStackTrace();
         }
     }
+
     public void playHitSound() {
-        playSound("sounds/sfx/hitHurt1.wav");
+        playSound("sounds/sfx/hitHurt2.wav");
     }
+
+    public void playUpgradeSound() {
+        playSound("sounds/sfx/powerUp1.wav");
+    }
+
 
     public void playLaserSound() {
         playSound("sounds/sfx/laser1.wav");
@@ -56,5 +66,6 @@ public class SoundEffect {
     public void playVictorySound() {
         playSound("sounds/sfx/win-sound2.wav");
     }
+
 
 }

@@ -16,7 +16,7 @@ public class EquipCommand implements Command {
 
     @Override
     public void execute() {
-        this.executed = player.getPlayerState().tryEquip(player, target);
+        this.executed = player.getState().tryEquip(player, target);
     }
 
     @Override
