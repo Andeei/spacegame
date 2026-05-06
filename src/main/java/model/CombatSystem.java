@@ -13,10 +13,7 @@ public class CombatSystem {
         // StringBuilder out = new StringBuilder();
         System.out.println(("A wild") + (enemy.getName()) + (" appears!\n"));
 
-        int playerAttack = player.getAttackPower();
         boolean firstLoop = true;
-        boolean playerAttacked = false;
-        boolean enemyAttacked = false;
 
         // Print 3 empty lines so the cursor has space to move "up" into
         // System.out.println("\n\n");
@@ -81,7 +78,7 @@ public class CombatSystem {
                 }
 
                 if (levelsGained > 0) {
-                    for(int i = 0; i < levelsGained; i++) {
+                    for (int i = 0; i < levelsGained; i++) {
                         player.levelUp();
                     }
                 }
@@ -121,10 +118,6 @@ public class CombatSystem {
                 // busy wait until next ms
             }
 
-            playerAttacked = false;
-            enemyAttacked = false;
-
-
         } // end of while loop
 
     } // end of fight()
@@ -137,9 +130,9 @@ public class CombatSystem {
         String healthInfo1 = "Your health:  " + player.getHealth();
         String healthInfo2 = "Enemy health: " + enemy.getHealth();
 
-        System.out.print("\r" + healthInfo1 + " ".repeat(offset1 - healthInfo1.length()));
+        System.out.print(healthInfo1 + " ".repeat(offset1 - healthInfo1.length()));
         System.out.print(healthInfo2 + " ".repeat(offset2 - healthInfo2.length()));
-        System.out.print(str);
+        System.out.print(str + "\n");
 
     }
 

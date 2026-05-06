@@ -6,7 +6,8 @@ public class GameState {
     private Player player;
     private List<Room> rooms;
 
-    public GameState() {}
+    public GameState() {
+    }
 
     public GameState(Player player, List<Room> rooms) {
         this.player = player;

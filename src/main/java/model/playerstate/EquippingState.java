@@ -9,7 +9,7 @@ import model.items.Weapon;
     EquippingState is for when the player is in the
     menu asking if they want to equip or salvage a weapon
  */
-public class EquippingState extends PlayerState{
+public class EquippingState extends PlayerState {
 
     @Override
     public boolean tryFight(Player player) {
@@ -36,7 +36,7 @@ public class EquippingState extends PlayerState{
     public boolean tryEquip(Player player, String target) {
         Item item = player.stringToItem(target);
         // If item is null, then the item is not available.
-        if (item == null){
+        if (item == null) {
             player.getModel().getView().printMessage("That item is not available.");
             return false;
         }
@@ -48,23 +48,23 @@ public class EquippingState extends PlayerState{
         }
 
         if (item instanceof Armor armor) {
-           if(armor.getArmorSlot() == null) {
-               player.getModel().getView().printMessage("That item is not armor.");
-               return false;
-           }
+            if (armor.getArmorSlot() == null) {
+                player.getModel().getView().printMessage("That item is not armor.");
+                return false;
+            }
 
-           switch (armor.getArmorSlot()) {
-               case HELMET -> {
-                   player.setEquippedHelmet(armor);
-                   player.getModel().getView().printMessage("You equipped " + armor.getName() + ".");
-                   return true;
-               }
-               case SUIT -> {
-                   player.setEquippedSuit(armor);
-                   player.getModel().getView().printMessage("You equipped " + armor.getName() + ".");
-                   return true;
-               }
-           }
+            switch (armor.getArmorSlot()) {
+                case HELMET -> {
+                    player.setEquippedHelmet(armor);
+                    player.getModel().getView().printMessage("You equipped " + armor.getName() + ".");
+                    return true;
+                }
+                case SUIT -> {
+                    player.setEquippedSuit(armor);
+                    player.getModel().getView().printMessage("You equipped " + armor.getName() + ".");
+                    return true;
+                }
+            }
         }
         player.getModel().getView().printMessage("That item is not available. For some reason.");
         return false;
@@ -78,7 +78,7 @@ public class EquippingState extends PlayerState{
 
     @Override
     public boolean tryUse(Player player, String input) {
-        if (input.equalsIgnoreCase("close")){
+        if (input.equalsIgnoreCase("close")) {
             player.getModel().getView().printMessage("You closed your inventory.");
             player.setState(new ExploringState());
             return true;

@@ -12,15 +12,15 @@ package model.items;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 
-@JsonTypeName( "weapon" )
+@JsonTypeName("weapon")
 public class Weapon extends Item {
 
     // if baseDmg=5 and bonusDmg=3, damage is
     // random number between 5-8
-    @JsonProperty( "baseDamage" )
+    @JsonProperty("baseDamage")
     private int baseDamage;
 
-    @JsonProperty( "bonusDamage" )
+    @JsonProperty("bonusDamage")
     private int bonusDamage;
 
     private int attackDamage;
@@ -56,5 +56,7 @@ public class Weapon extends Item {
         this.attackSpeed = attackSpeed;
     }
 
-    public int getAttackDamage() { return attackDamage; }
+    public int getAttackDamage() {
+        return attackDamage;
+    }
 }

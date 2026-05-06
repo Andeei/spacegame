@@ -31,8 +31,8 @@ public class RemoveCommand implements Command {
 
     @Override
     public String undo() {
-        if (executed){
-            if(player.takeItem(target)){
+        if (executed) {
+            if (player.takeItem(target)) {
                 return "You took " + target + " from the room.";
             } else {
                 return "You couldn't take " + target + " from the room.";

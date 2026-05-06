@@ -28,7 +28,6 @@ import java.io.Serializable;
 public abstract class RandWeapon extends Weapon implements Serializable {
 
 
-
 }
 
 

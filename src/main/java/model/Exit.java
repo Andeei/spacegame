@@ -11,16 +11,16 @@ public class Exit implements Serializable {
     // the direction here
 
     // target=where the exit goes
-    @JsonProperty( "target" )
+    @JsonProperty("target")
     private String target;
 
-    @JsonProperty( "locked" )
+    @JsonProperty("locked")
     // since most doors will probably not be locked hopefully this defaults
     // them to being unlocked
     private boolean locked = false;
 
     // which key opens the door
-    @JsonProperty( "exitKeyId" )
+    @JsonProperty("exitKeyId")
     private String exitKeyId = "";
 
 
@@ -35,7 +35,7 @@ public class Exit implements Serializable {
         return exitKeyId;
     }
 
-    public void setExitKeyId( String exitKeyId ) {
+    public void setExitKeyId(String exitKeyId) {
         this.exitKeyId = exitKeyId;
     }
 
@@ -43,7 +43,7 @@ public class Exit implements Serializable {
         return locked;
     }
 
-    public void setLocked( boolean locked ) {
+    public void setLocked(boolean locked) {
         this.locked = locked;
     }
 
@@ -51,7 +51,7 @@ public class Exit implements Serializable {
         return target;
     }
 
-    public void setTarget( String target ) {
+    public void setTarget(String target) {
         this.target = target;
     }
 
@@ -59,7 +59,7 @@ public class Exit implements Serializable {
     @Override
     public String toString() {
 
-        return "\n" + "-".repeat( 50 ) +
+        return "\n" + "-".repeat(50) +
                 "\nEXIT INFO:" +
                 "\n\ntarget=" + target +
                 "\nlocked=" + locked +

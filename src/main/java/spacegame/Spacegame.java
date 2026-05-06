@@ -16,8 +16,8 @@ public class Spacegame {
         // just call the game engine
         try {
             GameEngine.INSTANCE.run();
-        } catch ( IOException e ) {
-            throw new RuntimeException( e );
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
 }

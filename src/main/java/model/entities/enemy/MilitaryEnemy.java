@@ -21,17 +21,17 @@ public class MilitaryEnemy extends RandEnemy {
     protected int xpValue;
 
 
-    public MilitaryEnemy(){
+    public MilitaryEnemy() {
         this.setName("Spore-Infected Soldier.");
         this.setDescription("A zombie-like soldier stands in the room.");
-        this.setHealth((int) ((ThreadLocalRandom.current().nextInt(0, 100)/100 * (MAX_HEALTH - MIN_HEALTH + 1)) + MIN_HEALTH));
-        this.setAttack((int) ((ThreadLocalRandom.current().nextInt(0, 100)/100 * (MAX_ATTACK - MIN_ATTACK + 1)) + MIN_ATTACK));
-        this.setDefense((int) ((ThreadLocalRandom.current().nextInt(0, 100)/100 * (MAX_DEFENSE - MIN_DEFENSE + 1)) + MIN_DEFENSE));
+        this.setHealth((int) ((ThreadLocalRandom.current().nextInt(0, 100) / 100 * (MAX_HEALTH - MIN_HEALTH + 1)) + MIN_HEALTH));
+        this.setAttack((int) ((ThreadLocalRandom.current().nextInt(0, 100) / 100 * (MAX_ATTACK - MIN_ATTACK + 1)) + MIN_ATTACK));
+        this.setDefense((int) ((ThreadLocalRandom.current().nextInt(0, 100) / 100 * (MAX_DEFENSE - MIN_DEFENSE + 1)) + MIN_DEFENSE));
         this.setDropCount(MAX_ATTACK);
         this.xpValue = 25;
     }
 
-    public int getXPVALUE(){
+    public int getXPVALUE() {
         return xpValue;
     }
 

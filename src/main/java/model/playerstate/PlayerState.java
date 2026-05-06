@@ -23,13 +23,21 @@ import model.PlayerActivity;
 public abstract class PlayerState {
 
     public abstract boolean tryFight(Player player);
-    public abstract boolean tryMove(Player player,  String dir);
+
+    public abstract boolean tryMove(Player player, String dir);
+
     public abstract boolean tryTake(Player player, String input);
+
     public abstract boolean tryBuy(Player player, String target);
+
     public abstract boolean tryEquip(Player player, String target);
+
     public abstract boolean trySalvage(Player player);
+
     public abstract boolean tryUse(Player player, String input);
+
     public abstract boolean tryLook(Player player);
+
     public abstract boolean tryUpgrade(Player player, int choice);
 
 

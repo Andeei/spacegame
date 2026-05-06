@@ -13,17 +13,17 @@ public class InventoryCommand implements Command {
     private final Player player;
     private boolean executed = false;
 
-    public InventoryCommand( Player player ) {
+    public InventoryCommand(Player player) {
         this.player = player;
     }
 
     // prints the player's inventory one item per line
     public void execute() {
-        if( !player.getInventory().isEmpty() ) {
+        if (!player.getInventory().isEmpty()) {
             String itemString = "";
-            for ( Item item : player.getInventory() ) {
+            for (Item item : player.getInventory()) {
                 //list all items
-                itemString += ( player.getModel().getView().colorItem(item.getName()) + "\n" );
+                itemString += (player.getModel().getView().colorItem(item.getName()) + "\n");
             }
             this.executed = true;
             player.getModel().getView().printMessage(itemString);
@@ -40,10 +40,9 @@ public class InventoryCommand implements Command {
                 Inventory Mode: You can close the inventory by typing 'use close'""");
 
 
-
     }
 
-    public String undo(){
+    public String undo() {
         // just displays room info again
         return "Sorry, can't delete what's already in the console.";
     }

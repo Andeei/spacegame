@@ -1,6 +1,9 @@
 package model;
+
 import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.io.Serializable;
+
 import model.items.Item;
 
 public class TerminalRecipe implements Serializable {
@@ -10,8 +13,15 @@ public class TerminalRecipe implements Serializable {
     @JsonProperty("cost")
     private int cost;
 
-    public TerminalRecipe(){}
-    public Item getItem(){return item;}
-    public int getCost(){return cost;}
+    public TerminalRecipe() {
+    }
+
+    public Item getItem() {
+        return item;
+    }
+
+    public int getCost() {
+        return cost;
+    }
 
 }

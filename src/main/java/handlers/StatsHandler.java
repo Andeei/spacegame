@@ -14,20 +14,19 @@ public class StatsHandler extends CommandHandler {
     }
 
     @Override
-    public Command tryParse(String input ) {
-        String[] s = splitInput( input );
+    public Command tryParse(String input) {
+        String[] s = splitInput(input);
 
         // check if first word is an inventory word
-        if( s.length == 1 ) {
-            if( s[0].equals( "stats" ) ) {
-                return new StatsCommand( player );
+        if (s.length == 1) {
+            if (s[0].equals("stats")) {
+                return new StatsCommand(player);
             } else {
-                return passToNext( input );
+                return passToNext(input);
             }
         }
-        return passToNext( input );
+        return passToNext(input);
     }
-
 
 
 }

@@ -1,9 +1,10 @@
 package handlers;
+
 import commands.Command;
 import commands.BuyCommand;
 import model.Player;
 
-public class BuyHandler extends CommandHandler{
+public class BuyHandler extends CommandHandler {
     private final Player player;
 
     public BuyHandler(Player player) {

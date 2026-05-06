@@ -18,21 +18,23 @@ public class GameModel {
     private boolean quitRequested = false;
     private final boolean victory = false;
 
-    @JsonProperty( "rooms" )
+    @JsonProperty("rooms")
     private List<Room> rooms;     //<- basically the whole game
 
     public final List<Room> getRooms() {
         return rooms;
     }
 
-    public GameView getView() { return this.view; }
+    public GameView getView() {
+        return this.view;
+    }
 
     // default constructor i think the json needs this
     public GameModel() {
     }
 
     // other, cooler constructor
-    public GameModel( GameView view ) {
+    public GameModel(GameView view) {
         this.view = view;
     }
 
@@ -58,26 +60,26 @@ public class GameModel {
      **********************************************************************************/
     public void loadFromJSON() throws IOException {
 
-        System.out.println( "Loading model data from JSON..." );
+        System.out.println("Loading model data from JSON...");
         ObjectMapper mapper = new ObjectMapper();
 
         try {
 
             GameModel model = mapper.readValue(
-                    new File( "src/main/resources/scratch.json" ),
+                    new File("src/main/resources/scratch.json"),
                     GameModel.class
             );
-            printAllRoomInfo( model );
+            printAllRoomInfo(model);
 
             rooms = model.getRooms();
             // initialize random enemies and weapons
-            for (Room room : rooms){
+            for (Room room : rooms) {
                 room.initializeRandEnemies();
                 room.initializeRandWeapons();
             }
 
-        } catch ( IOException e ) {
-            System.err.println( "Failed to load from JSON: " + e.getMessage() );
+        } catch (IOException e) {
+            System.err.println("Failed to load from JSON: " + e.getMessage());
             e.printStackTrace();
         }
     }
@@ -92,20 +94,20 @@ public class GameModel {
         // Cyan    = \u001B[36m
         // White   = \u001B[37m
 
-       // System.out.println( "\u001B[34m" + "+10% attack speed" + "\u001B[0m");
-       // System.out.println( "\u001B[32m" + "+2% life steal" + "\u001B[0m");
-       // System.out.println( "\u001B[35m" + "+2 ranged damage" + "\u001B[0m");
+        // System.out.println( "\u001B[34m" + "+10% attack speed" + "\u001B[0m");
+        // System.out.println( "\u001B[32m" + "+2% life steal" + "\u001B[0m");
+        // System.out.println( "\u001B[35m" + "+2 ranged damage" + "\u001B[0m");
 
     }
 
 
-    public void printAllRoomInfo( GameModel model ) {
-        System.out.println( "-".repeat( 50 ) );
-        System.out.println( "\u001B[31m" + "All room info:" + "\u001B[0m" );
-        for ( Room room : model.getRooms() ) {
-            System.out.println( "-".repeat( 50 ) );
-            System.out.println( "ROOM: " + room.getRoomName() );
-            System.out.println( room.printRoomInfo() );
+    public void printAllRoomInfo(GameModel model) {
+        System.out.println("-".repeat(50));
+        System.out.println("\u001B[31m" + "All room info:" + "\u001B[0m");
+        for (Room room : model.getRooms()) {
+            System.out.println("-".repeat(50));
+            System.out.println("ROOM: " + room.getRoomName());
+            System.out.println(room.printRoomInfo());
         }
     }
 
@@ -114,14 +116,14 @@ public class GameModel {
         return victory || quitRequested;
     }
 
-    public void setQuitRequested( boolean quit ) {
+    public void setQuitRequested(boolean quit) {
         quitRequested = quit;
     }
 
     // get room object from string name
-    public Room getRoom( String roomName ) {
-        for ( Room room : rooms ) {
-            if( room.getRoomName().equals( roomName ) ) {
+    public Room getRoom(String roomName) {
+        for (Room room : rooms) {
+            if (room.getRoomName().equals(roomName)) {
                 return room;
             }
         }
@@ -129,7 +131,7 @@ public class GameModel {
     }
 
 
-    public void setRooms( List<Room> rooms ) {
+    public void setRooms(List<Room> rooms) {
         this.rooms = rooms;
     }
 

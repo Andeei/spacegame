@@ -26,13 +26,14 @@ public class GameView {
     // Colors for items
     public String colorItem(String itemName) {
         return switch (itemName.toLowerCase().trim()) {
-            case "lamp"     -> YELLOW + itemName + RESET;
-            case "key"      -> CYAN + itemName + RESET;
-            case "sword"    -> RED + itemName + RESET;
+            case "lamp" -> YELLOW + itemName + RESET;
+            case "key" -> CYAN + itemName + RESET;
+            case "sword" -> RED + itemName + RESET;
             case "plasma-cutter" -> BLUE + itemName + RESET;
-            default         -> GREEN + itemName + RESET;
+            default -> GREEN + itemName + RESET;
         };
     }
+
     // Colors for the item in the description
     public String colorItemDescription(String itemName, String itemDescription) {
         if (itemName == null || itemDescription == null) {
@@ -50,6 +51,7 @@ public class GameView {
 
         return coloredDescription.toString();
     }
+
     // Color for the terminal
     public String colorRoomDescription(String roomDescription) {
         if (roomDescription == null) {
@@ -76,7 +78,7 @@ public class GameView {
 
     // displays a message
     public void showMessage(String message) {
-        System.out.println("\n" +message);
+        System.out.println("\n" + message);
     }
 
     // sparkling message prompt
@@ -98,10 +100,12 @@ public class GameView {
         }
         System.out.println(YELLOW + border + RESET);
     }
+
     // sparkling to box width
     private String sparkleBorder(int width) {
         return SPARKLE + "-".repeat(width - 2) + SPARKLE;
     }
+
     // wrap message to fit in box width
     private String wrapMessage(String message, int maxWidth) {
         String[] words = message.split("\\s+");
@@ -136,24 +140,24 @@ public class GameView {
     int count = 0;
 
 
-    public void printMessage( String message ) {
-        System.out.println( message );
+    public void printMessage(String message) {
+        System.out.println(message);
     }
 
 
-    public void welcomeMessage( String desc, String items ) {
-        System.out.println( colorRoomDescription(desc) );
-        System.out.println( items );
+    public void welcomeMessage(String desc, String items) {
+        System.out.println(colorRoomDescription(desc));
+        System.out.println(items);
     }
 
 
     public void showPrompt() {
-        System.out.print( "\n>" );
+        System.out.print("\n>");
     }
 
-    public void render( String lines ) {
+    public void render(String lines) {
         // i wanted to have this take a string array but it didnt work :<
-        System.out.println( "\n" + lines );
+        System.out.println("\n" + lines);
 
     }
 

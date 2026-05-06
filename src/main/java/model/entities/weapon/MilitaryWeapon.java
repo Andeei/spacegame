@@ -4,7 +4,7 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public class MilitaryWeapon extends RandWeapon {
 
-    public MilitaryWeapon(){
+    public MilitaryWeapon() {
         this.setName("dropped gun");
         this.setWeight(2.0f);
         this.setDescription("A dropped gun is on the ground.");
@@ -16,7 +16,7 @@ public class MilitaryWeapon extends RandWeapon {
     public int getAttackDamage() {
         int MIN_ATTACK = this.getBaseDamage();
         int MAX_ATTACK = this.getBaseDamage() + this.getBonusDamage();
-        return (int) (ThreadLocalRandom.current().nextInt(0, 100)/100 * (MAX_ATTACK - MIN_ATTACK + 1)) + MIN_ATTACK;
+        return (int) (ThreadLocalRandom.current().nextInt(0, 100) / 100 * (MAX_ATTACK - MIN_ATTACK + 1)) + MIN_ATTACK;
     }
 
 }
