@@ -473,24 +473,24 @@ public class Player extends GameModel implements Serializable {
             Random rand = new Random(System.currentTimeMillis());
             int baseDamage = this.equippedWeapon.getAttackDamage();
 
-            System.out.println("Base damage: " + baseDamage);
+            //System.out.println("Base damage: " + baseDamage);
 
             // apply 5% miss chance
             if(rand.nextInt(0, 100) < 5) {
                 baseDamage = 0;
             }
-            System.out.println("Base damage: " + baseDamage);
+            //System.out.println("Base damage: " + baseDamage);
 
             // apply bonus  damage (only ranged for now)
             baseDamage += this.getPlayerStats().getRangedDmg();
 
-            System.out.println("Base damage: " + baseDamage);
+            //System.out.println("Base damage: " + baseDamage);
 
 
             // apply bonus % damage
             baseDamage = (int) baseDamage * ((this.getPlayerStats().getAttackSpeed() + 100)/100);
 
-            System.out.println("Base damage: " + baseDamage);
+            //System.out.println("Base damage: " + baseDamage);
 
 
             // apply crit chance
@@ -498,13 +498,13 @@ public class Player extends GameModel implements Serializable {
                 baseDamage *= 2;
             }
 
-            System.out.println("Base damage: " + baseDamage);
+            //System.out.println("Base damage: " + baseDamage);
 
 
             // apply enemy defences
             baseDamage = applyArmor(baseDamage, enemy.getDefense());
 
-            System.out.println("Base damage: " + baseDamage);
+            //System.out.println("Base damage: " + baseDamage);
 
             return baseDamage;
 
