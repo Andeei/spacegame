@@ -1,8 +1,12 @@
 package model;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import model.enemy.Enemy;
+import model.entities.EntityFactory;
+import model.entities.EntityUtility;
+import model.entities.enemy.RandEnemy;
 import model.items.Item;
 
 import java.io.Serializable;
@@ -14,6 +18,8 @@ import java.util.Map;
 public class Room implements Serializable {
     @JsonProperty( "roomName" )
     private String roomName;
+    @JsonProperty("roomTheme")
+    private RoomTheme roomTheme;
     @JsonProperty("viewedCutScene")
     private boolean viewedCutScene;
     @JsonProperty("roomCutScene")
@@ -24,8 +30,10 @@ public class Room implements Serializable {
     private List<Item> roomItems = new ArrayList<>();
     @JsonProperty( "roomExits" )
     private Map<String, Exit> roomExits = new HashMap<>();
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    private int enemyChance;
     @JsonProperty("roomEnemies")
-    private List<Enemy> roomEnemies = new ArrayList<>();
+    private List<RandEnemy> roomEnemies = new ArrayList<>();
     @JsonProperty("terminalRecipes")
     private List<TerminalRecipe> terminalRecipes = new ArrayList<>();
 
@@ -51,6 +59,10 @@ public class Room implements Serializable {
         assignRoomIdToEnemies();
     }
 
+    public RoomTheme getRoomTheme() { return roomTheme; }
+
+    public void setRoomTheme( RoomTheme roomTheme ) {  this.roomTheme = roomTheme; }
+
     public boolean getViewedCutScene() {return  viewedCutScene;}
 
     public void setViewedCutScene( boolean viewedCutScene ) { this.viewedCutScene = viewedCutScene;}
@@ -75,31 +87,42 @@ public class Room implements Serializable {
         return roomExits;
     }
 
-    public List<Enemy> getRoomEnemies(){
+    public List<RandEnemy> getRoomEnemies(){
         return roomEnemies;
+    }
+
+    public int getEnemyChance(){
+        return enemyChance;
     }
 
     public List<TerminalRecipe> getTerminalRecipes(){return terminalRecipes;}
 
-    public void setRoomEnemies(List<Enemy> roomEnemies){
+    public void setRoomEnemies(List<RandEnemy> roomEnemies){
         this.roomEnemies = roomEnemies;
         assignRoomIdToEnemies();
     }
 
-    public boolean removeEnemy(Enemy enemy) {
-        return roomEnemies != null && roomEnemies.remove(enemy);
+    public void initializeRandEnemies(){
+        // only load in random enemies if they haven't been yet
+        if (roomEnemies == null || roomEnemies.isEmpty()){
+            int roll = (int) ((Math.random() * 100) + 1);
+            if (enemyChance >= roll){
+                EntityFactory factory = EntityUtility.createFactory(this.roomTheme);
+                for (int i = 0; i <= 2; i++){
+                    roomEnemies.add(factory.createEnemy());
+                }
+                assignRoomIdToEnemies();
+            }
+        }
     }
 
-    public void notifyEnemiesPlayerMoved() {
-        if (roomEnemies == null) return;
-        for (Enemy enemy : roomEnemies) {
-            enemy.onPlayerMoved(roomName);
-        }
+    public boolean removeEnemy(RandEnemy enemy) {
+        return roomEnemies != null && roomEnemies.remove(enemy);
     }
 
     private void assignRoomIdToEnemies() {
         if (roomName == null || roomEnemies == null) return;
-        for (Enemy enemy : roomEnemies) {
+        for (RandEnemy enemy : roomEnemies) {
             if (enemy.getRoomId() == null) {
                 enemy.setRoomId(roomName);
             }
@@ -126,7 +149,7 @@ public class Room implements Serializable {
             return "No enemies in this room.";
         }
         String out = "";
-        for(Enemy enemy : roomEnemies){
+        for(RandEnemy enemy : roomEnemies){
             out += enemy.getDescription() + "\n";
         }
         return out;
@@ -134,22 +157,19 @@ public class Room implements Serializable {
     @JsonIgnore
     public boolean hasAliveEnemies() {
         if (roomEnemies == null) return false;
-        for (Enemy enemy : roomEnemies) {
+        for (RandEnemy enemy : roomEnemies) {
             if (enemy.isAlive()) return true;
         }
         return false;
     }
     @JsonIgnore
-    public Enemy getFirstAliveEnemy() {
+    public RandEnemy getFirstAliveEnemy() {
         if (roomEnemies == null) return null;
-        for (Enemy enemy : roomEnemies) {
+        for (RandEnemy enemy : roomEnemies) {
             if (enemy.isAlive()) return enemy;
         }
         return null;
     }
-
-
-
 
     public Item getItem( String itemName ) {
         for ( Item item : roomItems ) {

@@ -1,10 +1,11 @@
 package model;
 
 import model.enemy.Enemy;
+import model.entities.enemy.RandEnemy;
 import view.SoundEffect;
 
 public class CombatSystem {
-    public static void fight(Player player, Enemy enemy) {
+    public static void fight(Player player, RandEnemy enemy) {
         if (player == null || enemy == null) {
             System.out.println( "Combat cannot start." );
         }
@@ -63,6 +64,7 @@ public class CombatSystem {
                     }
                     System.out.println(("\n") + (drops) + (" plastasteel dropped!"));
                 }
+
                 break;
             }
 

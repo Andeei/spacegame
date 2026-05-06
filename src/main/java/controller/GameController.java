@@ -26,7 +26,7 @@ public class GameController {
         return scanner.readLine().trim().toLowerCase();
     }
 
-    // used to flush any potential player inputs that occur during cutscenes
+    // used to flush any potential player inputs that occur during autoplays
     public void flushInput() throws IOException {
         while (scanner.ready()) {
             scanner.readLine();

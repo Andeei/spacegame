@@ -1,7 +1,5 @@
 package commands;
 import model.*;
-import model.playerstate.EncounterState;
-import model.playerstate.PlayerState;
 
 /*
     Attempt to enter combat with an enemy.
