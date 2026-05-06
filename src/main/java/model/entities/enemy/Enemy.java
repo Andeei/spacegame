@@ -1,4 +1,4 @@
-package model.enemy;
+package model.entities.enemy;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 

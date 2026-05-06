@@ -1,6 +1,6 @@
 package model;
 
-import model.enemy.Enemy;
+import model.entities.enemy.Enemy;
 import model.entities.enemy.RandEnemy;
 import view.SoundEffect;
 
@@ -107,7 +107,7 @@ public class CombatSystem {
     } // end of fight()
 
 
-    public static void printCombat(Player player, Enemy enemy, String str) {
+    public static void printCombat(Player player, RandEnemy enemy, String str) {
         int offset1 = 28;
         int offset2 = 28;
 

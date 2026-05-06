@@ -5,27 +5,29 @@ import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
 import javax.sound.sampled.LineEvent;
+import java.net.URL;
 
 public class SoundEffect {
 
-
     public void playSound(String resourcePath) {
 
-        // Make sure the path starts with "/" so it's absolute from the classpath root
-        if (!resourcePath.startsWith("/")) {
-            resourcePath = "/" + resourcePath;
-        }
-
+        // Important: start with "/" so it loads from the root of resources
         try {
-            // resourcePath should be something like "/sounds/sfx/hitHurt1.wav"
-            java.io.InputStream is = getClass().getResourceAsStream(resourcePath);
 
-            if (is == null) {
-                System.err.println("Sound file not found: " + resourcePath);
+            URL url = getClass().getResource("/" + resourcePath);
+
+            if (url == null) {
+                // Try alternative
+                url = getClass().getClassLoader().getResource(resourcePath);
+                System.out.println("ClassLoader result: " + url);
+            }
+
+            if (url == null) {
+                System.err.println("Sound not found: " + resourcePath);
                 return;
             }
 
-            AudioInputStream audioStream = AudioSystem.getAudioInputStream(is);
+            AudioInputStream audioStream = AudioSystem.getAudioInputStream(url);
             Clip clip = AudioSystem.getClip();
             clip.open(audioStream);
             clip.start();               // plays in background (non-blocking)
