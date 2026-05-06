@@ -1,8 +1,10 @@
 package view;
 
 import model.Room;
+import model.StatUpgradeOption;
 
 import java.util.Objects;
+import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -17,6 +19,8 @@ public class GameView {
     private static final String BLUE = "\u001B[34m";
     private static final String WHITE = "\u001B[37m";
     private static final String SPARKLE = "\u2726";
+    private static final String PURPLE = "\u001B[35m";
+
     private static final int SPARKLE_MESSAGE_WIDTH = 112;
 
     // Colors for items
@@ -116,6 +120,18 @@ public class GameView {
         }
         return wrapped.append(line).toString();
     }
+
+    public void printStatUpgradeOption(StatUpgradeOption upgrade, int i) {
+        String c = switch (upgrade.weight) {
+            case 120 -> GREEN;
+            case 40 -> BLUE;
+            case 30 -> PURPLE;
+            case 10 -> RED;
+            default -> RESET;
+        };
+        System.out.println(c + i + ") " + upgrade.name + RESET);
+    }
+
 
     int count = 0;
 

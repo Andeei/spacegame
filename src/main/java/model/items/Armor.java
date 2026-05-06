@@ -3,7 +3,8 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonTypeName( "armor" )
-public class Armor extends Item {
+public class
+Armor extends Item {
 
     public enum ArmorSlot {
         HELMET,

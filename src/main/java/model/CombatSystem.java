@@ -1,13 +1,13 @@
 package model;
 
 import model.entities.enemy.Enemy;
-import model.entities.enemy.RandEnemy;
+import model.playerstate.ExploringState;
 import view.SoundEffect;
 
 public class CombatSystem {
     public static void fight(Player player, Enemy enemy) {
         if (player == null || enemy == null) {
-            System.out.println( "Combat cannot start." );
+            System.out.println("Combat cannot start.");
         }
 
         // StringBuilder out = new StringBuilder();
@@ -30,26 +30,38 @@ public class CombatSystem {
 
             // System.out.println("now: " + now);
             // test attack speeds, will change later
-            int playerAttackMs = 1500;
+            int playerAttackMs = player.calculateAttackSpeed();
             int enemyAttackMs = 2100;
 
             // Apply player damage to enemy
-            if (!firstLoop && !playerAttacked && ((now % playerAttackMs) == 0) ) {
-                int playerDamage = Math.max(1, playerAttack - enemy.getDefense());
+            if (!firstLoop && now % playerAttackMs == 0) {
+                int playerDamage = player.calculateDamage(enemy);
                 enemy.takeDamage(playerDamage);
                 // System.out.println("now: " + now);
                 printCombat(player, enemy, ("You hit ") + (enemy.getName())
-                         + " for " + (playerDamage) + (" damage!"));
-                playerAttacked = true;
+                        + " for " + (playerDamage) + (" damage!"));
 
                 new SoundEffect().playLaserSound();
 
             }
 
+            if (!firstLoop && (now % player.calculteHealthRegenMs()) == 0) {
+                player.applyHealthRegen();
+            }
+
+
             // Looting logic (temporary)
             if (!enemy.isAlive()) {
 
                 System.out.println("\n" + (enemy.getName()) + (" is defeated!"));
+                new SoundEffect().playVictorySound();
+
+                int tempLevel = player.getLevel();
+
+                // add XP
+                player.addXP(enemy.getXPVALUE());
+                int levelsGained = (player.getLevel() - tempLevel);
+
 
                 // Add Plastasteel drops
                 int drops = enemy.getDropCount();
@@ -63,20 +75,31 @@ public class CombatSystem {
                         player.getCurrentRoom().getRoomItems().add(plastasteel);
                     }
                     System.out.println(("\n") + (drops) + (" plastasteel dropped!"));
+                    System.out.println("You earned " + enemy.getXPVALUE() + " xp!");
+                    System.out.println("You are level " + player.getLevel() + ". Gained " + levelsGained + " levels.");
+
                 }
+
+                if (levelsGained > 0) {
+                    for(int i = 0; i < levelsGained; i++) {
+                        player.levelUp();
+                    }
+                }
+
 
                 break;
             }
 
             // Apply enemy damage to player
-            if (!firstLoop && !enemyAttacked && ((now % enemyAttackMs) == 0)) {
+            if (!firstLoop && now % enemyAttackMs == 0) {
 
                 // System.out.println("now: " + now);
-                int enemyDamage = Math.max(0, enemy.getAttack());
+                int enemyDamage = enemy.getAttackValue();
                 player.takeDamage(enemyDamage);
                 printCombat(player, enemy, (enemy.getName()) + (" hits you for ")
-                         + (enemyDamage) + (" damage!"));
-                enemyAttacked = true;
+                        + (enemyDamage) + (" damage!"));
+
+                // shoudl be Player.getWeapon.getAttackSound()
                 new SoundEffect().playHitSound();
             }
 
@@ -92,7 +115,7 @@ public class CombatSystem {
             }
 
             long nowTemp = now;
-            while(nowTemp == now) {
+            while (nowTemp == now) {
                 now = System.currentTimeMillis();
                 // System.out.println("now: " + now + " ; nowTemp: " + nowTemp);
                 // busy wait until next ms
@@ -119,9 +142,6 @@ public class CombatSystem {
         System.out.print(str);
 
     }
-
-
-
 
 
 }

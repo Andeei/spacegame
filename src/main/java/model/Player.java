@@ -12,16 +12,18 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import commands.Command;
+import model.entities.enemy.Enemy;
 import model.items.Item;
 import model.items.Weapon;
 import model.items.Armor;
 import model.playerstate.*;
 import view.GameView;
+import view.SoundEffect;
 
 import java.io.*;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
+import java.util.*;
+import java.util.concurrent.ThreadLocalRandom;
+import java.util.logging.Level;
 
 
 @JsonIgnoreProperties(value = {"gameOver", "rooms", "view", "model", "state"}, ignoreUnknown = true)
@@ -32,6 +34,10 @@ import java.util.Set;
 public class Player extends GameModel implements Serializable {
   //  private transient GameModel model;
     private PlayerState state;
+
+    private PlayerStats stats = new PlayerStats();
+
+
 
     // Band-aid fix, oracle suggest we refactor Player class to be decoupled with GameModel.
     @JsonIgnore
@@ -47,7 +53,9 @@ public class Player extends GameModel implements Serializable {
     private String currentRoomName;
 
     @JsonProperty("health")
-    private int health = 20;
+    private int health = stats.getMaxHP();
+
+
 
     @JsonProperty("baseAttack")
     private int baseAttack = 1;
@@ -62,6 +70,9 @@ public class Player extends GameModel implements Serializable {
     private PlayerActivity data;
 
     public PlayerActivity getData() { return data; };
+
+    @JsonIgnore
+    private int level;
 
     private Weapon equippedWeapon;
 
@@ -111,7 +122,15 @@ public class Player extends GameModel implements Serializable {
     }
 
     public int takeDamage(int amount) {
-        int dealt = Math.max(0,amount);
+
+        Random rand = new Random(System.currentTimeMillis());
+        if ( rand.nextInt(0,100) < this.getPlayerStats().getDodge()) {
+            amount = 0;
+            this.getModel().getView().printMessage("Dodged!");
+        }
+
+        int dealt = applyArmor(amount, getPlayerStats().getArmor());
+
         this.health = Math.max(0, health - dealt);
         return dealt;
     }
@@ -146,8 +165,10 @@ public class Player extends GameModel implements Serializable {
     public void setEquippedSuit(Armor equippedSuit){this.equippedSuit = equippedSuit;}
 
 
+
     private final Set<Item> inventory = new HashSet<>();
     private final String saveFilePath = "src/main/java/resources/saves/";
+
 
     // Counts total number of plastasteel items in inventory.
     public int countPlastasteel() {
@@ -163,7 +184,7 @@ public class Player extends GameModel implements Serializable {
     // Removes plastasteel items from inventory. When using Terminals.
     public void consumePlastasteel(int amount) {
         int consumed = 0;
-        java.util.Iterator<Item> it = inventory.iterator();
+        Iterator<Item> it = inventory.iterator();
         while (it.hasNext() && consumed < amount){
             Item item = it.next();
             if (item.getName().equalsIgnoreCase("plastasteel")) {
@@ -174,9 +195,13 @@ public class Player extends GameModel implements Serializable {
     }
 
     public Player( GameModel model) {
+        stats.setMaxHP(15);
+        stats.setHealthRegen(1);
         this.model = model;
         this.state = new ExploringState();
+        this.stats = new PlayerStats();
     }
+
 
     // default constructor for deserialization
     public Player(){}
@@ -310,8 +335,11 @@ public class Player extends GameModel implements Serializable {
     }
     // Increase player's health by a certain amount.
     public void heal(int amount){
-        this.health = Math.min(20, this.health + amount);
-        this.model.getView().printMessage("You are healed for " + amount + " HP. " + " Current health: " + this.health);
+        this.health += amount;
+        if(this.health > this.getPlayerStats().getMaxHP()) {
+            this.health = this.getPlayerStats().getMaxHP();
+        }
+        this.getModel().getView().printMessage("You are healed for " + amount + " health.");
     }
 
     // input: a direction, output: room that is that direction from the player's room
@@ -392,6 +420,131 @@ public class Player extends GameModel implements Serializable {
         this.state = state;
         this.playerState = state;
     }
+
+
+    public int getLevel() {
+        return this.XP / 3;
+    }
+
+
+    public PlayerStats getPlayerStats() {
+        return stats;
+    }
+
+    public void addXP(int xp) {
+        this.XP += xp;
+    }
+
+    public void levelUp() {
+        level++;
+        this.model.getView().printMessage("You leveled up! " + (level-1) + " -> " + level);
+        List<StatUpgradeOption> upgradeOptions = new LevelUpChoiceGenerator().generateChoice(this, stats);
+        int i = 1;
+        for(StatUpgradeOption option : upgradeOptions) {
+            this.model.getView().printStatUpgradeOption(option, i);
+            i++;
+        }
+        this.model.getView().printMessage("Your skills increase! Select 1, 2, or 3 to choose an upgrade.");
+
+        Scanner scanner = new Scanner(System.in);
+        boolean incorrectInput = true;
+        while (incorrectInput) {
+        String input = scanner.nextLine();
+
+        if(input.equals("1")) {
+            incorrectInput = false;
+            this.getModel().getView().printMessage(upgradeOptions.get(0).name + "!");
+            upgradeOptions.get(0).apply();
+            new SoundEffect().playUpgradeSound();
+        } else if(input.equals("2")) {
+            incorrectInput = false;
+            this.getModel().getView().printMessage(upgradeOptions.get(1).name + "!");
+            upgradeOptions.get(1).apply();
+            new SoundEffect().playUpgradeSound();
+        } else if(input.equals("3")) {
+            incorrectInput = false;
+            this.getModel().getView().printMessage(upgradeOptions.get(2).name + "!");
+            upgradeOptions.get(2).apply();
+            new SoundEffect().playUpgradeSound();
+        } else {
+        }
+        }
+
+    }
+
+    public int calculateDamage(Enemy enemy) {
+        if (equippedWeapon != null) {
+            // this will get a RANDOM number - only base weapon damage
+
+            Random rand = new Random(System.currentTimeMillis());
+            int baseDamage = this.equippedWeapon.getAttackDamage();
+            //System.out.println("Base damage: " + baseDamage);
+
+            // apply 5% miss chance
+            if(rand.nextInt(0, 100) < 5) {
+                baseDamage = 0;
+                this.getModel().getView().printMessage("Miss!");
+            }
+            // apply bonus  damage (only ranged for now)
+            baseDamage += this.getPlayerStats().getRangedDmg();
+            // apply bonus % damage
+            baseDamage = (int) baseDamage * ((this.getPlayerStats().getAttackSpeed() + 100)/100);
+            // apply crit chance
+            if(Math.random() * 100 < this.getPlayerStats().getCritPercent()) {
+                baseDamage *= 2;
+            }
+            //System.out.println("Base damage: " + baseDamage);
+
+            // apply enemy defences
+            baseDamage = applyArmor(baseDamage, enemy.getDefense());
+
+            //System.out.println("Base damage: " + baseDamage);
+            return baseDamage;
+
+        } else {
+            return ((int) ((Math.random() * (2)) + 1));
+        }
+    }
+
+    // return ms between player attacks
+    public int calculateAttackSpeed() {
+        if (equippedWeapon != null) {
+            double weaponAttackSpeed = this.equippedWeapon.getAttackSpeed();
+            return (int) ((double) 100 / (100 + this.getPlayerStats().getAttackSpeed()) * weaponAttackSpeed) * 1000;
+        } else {
+            return (2500);
+        }
+    }
+
+    public int applyArmor(int damage, int armor) {
+        if(armor > 75) armor = 75;
+        return (int)(damage - (armor * 0.0666));
+    }
+
+    public boolean calculteDodge() {
+        return ThreadLocalRandom.current().nextInt(0, 100) < this.getPlayerStats().getDodge();
+    }
+
+    // regen 1 health ever X ms
+    public int calculteHealthRegenMs() {
+       int hr = this.getPlayerStats().getHealthRegen();
+       int ms = (int)(float)(5.0 / (1.0 + ((hr - 1) / 2.25))) * 1000;
+       if (ms != 0) {
+           return ms;
+       }
+       return 3000;
+    }
+
+    public void applyHealthRegen() {
+        health++;
+        if(health > this.getPlayerStats().getMaxHP()) health = this.getPlayerStats().getMaxHP();
+    }
+
+    public void printHealth() {
+        this.getModel().getView().printMessage("Health: " + this.health);
+    }
+
+
 
 
 }

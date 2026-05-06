@@ -2,21 +2,44 @@ package model.entities.enemy;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
+import java.util.concurrent.ThreadLocalRandom;
+
 public class ColonyEnemy extends RandEnemy{
 
     @JsonIgnore
-    private final int MAX = 10;
+    private final int MAX_HEALTH = 20;
     @JsonIgnore
-    private final int MIN = 5;
+    private final int MIN_HEALTH = 12;
+    @JsonIgnore
+    private final int MAX_ATTACK = 5;
+    @JsonIgnore
+    private final int MIN_ATTACK = 3;
+    @JsonIgnore
+    private final int MAX_DEFENSE = 4;
+    @JsonIgnore
+    private final int MIN_DEFENSE = 1;
+
+
+
+    protected int xpValue;
 
     public ColonyEnemy(){
         this.setName("Flying Carrion Creature");
-        this.setDescription("A creature that looks and smells like rotting flesh is flying around overhead.");
-        this.setHealth((int) ((Math.random() * (MAX - MIN + 1)) + MIN));
-        this.setAttack((int) ((Math.random() * (MAX - MIN + 1)) + MIN));
-        this.setDefense((int) ((Math.random() * (MAX - MIN + 1)) + MIN));
-        this.setDropCount(MIN);
+        this.setHealth((int) (ThreadLocalRandom.current().nextInt(0, 100)/100 * (MAX_HEALTH - MIN_HEALTH + 1)) + MIN_HEALTH);
+        this.setAttack((int) (ThreadLocalRandom.current().nextInt(0, 100)/100 * (MAX_ATTACK - MIN_ATTACK + 1)) + MIN_ATTACK);
+        this.setDefense((int) (ThreadLocalRandom.current().nextInt(0, 100)/100 * (MAX_DEFENSE - MIN_DEFENSE + 1)) + MIN_DEFENSE);
+        this.setDropCount(MAX_ATTACK);
+        this.xpValue = 20;
     }
+
+    public int getXPVALUE(){
+        return xpValue;
+    }
+
+    public int getAttackValue() {
+        return (int) (Math.random() * (MAX_ATTACK - MIN_ATTACK + 1)) + MIN_ATTACK;
+    }
+
 
 
 }

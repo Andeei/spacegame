@@ -94,4 +94,10 @@ public class EquippingState extends PlayerState{
         player.getModel().getView().printMessage("You're too busy looking at your stuff to notice anything else.");
         return false;
     }
+
+    @Override
+    public boolean tryUpgrade(Player player, int choice) {
+        player.getModel().getView().printMessage(choice + " what?");
+        return false;
+    }
 }

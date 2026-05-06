@@ -151,4 +151,10 @@ public class ExploringState extends PlayerState{
       );
       return true;
     }
+
+    @Override
+    public boolean tryUpgrade(Player player, int choice) {
+        player.getModel().getView().printMessage(choice + " what?");
+        return false;
+    }
 }
