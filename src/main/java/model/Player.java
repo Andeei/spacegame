@@ -146,7 +146,7 @@ public class Player extends GameModel implements Serializable {
 
 
     private final Set<Item> inventory = new HashSet<>();
-    private final String saveFilePath = "/";
+    private final String saveFilePath = "src/main/java/resources/saves/";
 
     // Counts total number of plastasteel items in inventory.
     public int countPlastasteel() {
