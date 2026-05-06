@@ -130,9 +130,9 @@ public class CombatSystem {
         String healthInfo1 = "Your health:  " + player.getHealth();
         String healthInfo2 = "Enemy health: " + enemy.getHealth();
 
-        System.out.print("\r" + healthInfo1 + " ".repeat(offset1 - healthInfo1.length()));
+        System.out.print(healthInfo1 + " ".repeat(offset1 - healthInfo1.length()));
         System.out.print(healthInfo2 + " ".repeat(offset2 - healthInfo2.length()));
-        System.out.print(str);
+        System.out.print(str + "\n");
 
     }
 

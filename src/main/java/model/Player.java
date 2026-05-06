@@ -418,16 +418,19 @@ public class Player extends GameModel implements Serializable {
         level++;
         this.model.getView().printMessage("You leveled up! " + (level - 1) + " -> " + level);
         List<StatUpgradeOption> upgradeOptions = new LevelUpChoiceGenerator().generateChoice(this, stats);
-        int i = 1;
-        for (StatUpgradeOption option : upgradeOptions) {
-            this.model.getView().printStatUpgradeOption(option, i);
-            i++;
-        }
-        this.model.getView().printMessage("Your skills increase! Select 1, 2, or 3 to choose an upgrade.");
 
-        Scanner scanner = new Scanner(System.in);
         boolean incorrectInput = true;
         while (incorrectInput) {
+            int i = 1;
+            for (StatUpgradeOption option : upgradeOptions) {
+                this.model.getView().printStatUpgradeOption(option, i);
+                i++;
+            }
+            this.model.getView().printMessage("Your skills increase! Select 1, 2, or 3 to choose an upgrade.");
+
+            Scanner scanner = new Scanner(System.in);
+
+
             String input = scanner.nextLine();
 
             if (input.equals("1")) {
