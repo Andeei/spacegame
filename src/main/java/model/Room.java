@@ -14,6 +14,8 @@ import java.util.Map;
 public class Room implements Serializable {
     @JsonProperty( "roomName" )
     private String roomName;
+    @JsonProperty("viewedCutScene")
+    private boolean viewedCutScene;
     @JsonProperty("roomCutScene")
     private List<String> cutSceneLines = new ArrayList<>();
     @JsonProperty( "roomDescription" )
@@ -48,6 +50,10 @@ public class Room implements Serializable {
         this.roomName = roomName;
         assignRoomIdToEnemies();
     }
+
+    public boolean getViewedCutScene() {return  viewedCutScene;}
+
+    public void setViewedCutScene( boolean viewedCutScene ) { this.viewedCutScene = viewedCutScene;}
 
     public String getRoomDescription() {
         return roomDescription;

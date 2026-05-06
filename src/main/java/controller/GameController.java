@@ -5,13 +5,15 @@ import commands.CommandInvoker;
 import handlers.HandlerChain;
 import model.Player;
 
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
 import java.util.Scanner;
 
 public class GameController {
     private HandlerChain chain;
     private final CommandInvoker invoker = new CommandInvoker();
-    private final Scanner scanner = new Scanner( System.in );
-
+    private final BufferedReader scanner = new BufferedReader(new InputStreamReader(System.in));
 
     public GameController( Player player ) {
         chain = new HandlerChain( player );
@@ -20,9 +22,17 @@ public class GameController {
         this.chain = new HandlerChain(player);
     }
 
-    public String getInput() {
-        return scanner.nextLine().trim().toLowerCase();
+    public String getInput() throws IOException {
+        return scanner.readLine().trim().toLowerCase();
     }
+
+    // used to flush any potential player inputs that occur during cutscenes
+    public void flushInput() throws IOException {
+        while (scanner.ready()) {
+            scanner.readLine();
+        }
+    }
+
 
     public Command parseInput( String input ) {
         return chain.parse( input );
