@@ -24,6 +24,7 @@ public class ColonyEnemy extends RandEnemy {
 
     public ColonyEnemy() {
         this.setName("Flying Carrion Creature");
+        this.setDescription("A large, flying creature is standing in the room.");
         this.setHealth((int) (ThreadLocalRandom.current().nextInt(0, 100) / 100 * (MAX_HEALTH - MIN_HEALTH + 1)) + MIN_HEALTH);
         this.setAttack((int) (ThreadLocalRandom.current().nextInt(0, 100) / 100 * (MAX_ATTACK - MIN_ATTACK + 1)) + MIN_ATTACK);
         this.setDefense((int) (ThreadLocalRandom.current().nextInt(0, 100) / 100 * (MAX_DEFENSE - MIN_DEFENSE + 1)) + MIN_DEFENSE);

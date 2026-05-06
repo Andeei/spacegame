@@ -5,9 +5,9 @@ import java.util.concurrent.ThreadLocalRandom;
 public class ColonyWeapon extends RandWeapon {
 
     public ColonyWeapon() {
-        this.setName("pipe");
+        this.setName("CrowBar");
         this.setWeight(2.0f);
-        this.setDescription("A broken off piece of pipe is on the ground.");
+        this.setDescription("A broken off piece of CrowBar is on the ground.");
         this.setHeldDescription("Feels good for swinging!");
         this.setBaseDamage(5);
         this.setBonusDamage(3);
