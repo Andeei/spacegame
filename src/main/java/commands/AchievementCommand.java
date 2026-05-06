@@ -14,7 +14,7 @@ public class AchievementCommand implements Command {
 
     @Override
     public void execute() {
-        List<Achievement> achieves = player.getPlayerState().getAchievementSystem().getEarnedAchievements();
+        List<Achievement> achieves = player.getAchievementSystem().getAchieves();
         for (Achievement achievement : achieves ){
             player.getModel().getView().printMessage(achievement.toString() + "\n");
         }

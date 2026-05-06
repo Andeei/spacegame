@@ -12,7 +12,7 @@ public class UseCommand implements Command {
 
     @Override
     public void execute() {
-        this.executed = this.player.getPlayerState().tryUse(player, target);
+        this.executed = this.player.getState().tryUse(player, target);
     }
 
     @Override

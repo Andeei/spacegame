@@ -51,8 +51,7 @@ public class ShoppingState extends PlayerState{
                 player.consumePlastasteel(cost);
                 player.getInventory().add(item);
                 player.getModel().getView().printMessage("You have crafted " + item.getName() + " for " + cost + " plastasteel.");
-                player.getData().currencySpent += cost;
-                notifyChanges(player.getData());
+                player.updateSpent(cost);
                 return true;
             }
         }
@@ -83,7 +82,7 @@ public class ShoppingState extends PlayerState{
         // Power off command
         if(target.equalsIgnoreCase("power")){
             player.getModel().getView().printMessage("The terminal powers off and hums a soft 'meow'.");
-            player.setPlayerState(new ExploringState());
+            player.setState(new ExploringState());
             return true;
         }
         // Connect to terminal command

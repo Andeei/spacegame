@@ -1,7 +1,9 @@
 package model.playerstate;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import model.AchievementSystem;
-import model.CommandExe;
 import model.Player;
 import model.PlayerActivity;
 
@@ -20,8 +22,6 @@ import model.PlayerActivity;
  */
 public abstract class PlayerState {
 
-    private final AchievementSystem achievementSystem = new AchievementSystem();
-
     public abstract boolean tryFight(Player player);
     public abstract boolean tryMove(Player player,  String dir);
     public abstract boolean tryTake(Player player, String input);
@@ -32,11 +32,5 @@ public abstract class PlayerState {
     public abstract boolean tryLook(Player player);
     public abstract boolean tryUpgrade(Player player, int choice);
 
-    public void notifyChanges(PlayerActivity data){
-        this.achievementSystem.notify(data);
-    }
 
-    public AchievementSystem getAchievementSystem() {
-        return achievementSystem;
-    }
 }

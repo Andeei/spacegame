@@ -22,7 +22,7 @@ public class MoveCommand implements Command {
     }
 
     public void execute() {
-            this.executed = this.player.getPlayerState().tryMove(player, this.direction);
+            this.executed = this.player.getState().tryMove(player, this.direction);
             // update room again to be able to undo later
             this.room = player.getCurrentRoom();
     }

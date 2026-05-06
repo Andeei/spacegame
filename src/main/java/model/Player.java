@@ -12,6 +12,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import commands.Command;
+import model.achievements.Achievement;
 import model.entities.enemy.Enemy;
 import model.items.Item;
 import model.items.Weapon;
@@ -32,12 +33,10 @@ import java.util.logging.Level;
  * @author Andrew Nguyen
  */
 public class Player extends GameModel implements Serializable {
-  //  private transient GameModel model;
+
     private PlayerState state;
 
     private PlayerStats stats = new PlayerStats();
-
-
 
     // Band-aid fix, oracle suggest we refactor Player class to be decoupled with GameModel.
     @JsonIgnore
@@ -46,16 +45,11 @@ public class Player extends GameModel implements Serializable {
     @JsonIgnore
     private Room currentRoom;
 
-    @JsonIgnore
-    private PlayerState playerState;
-
     @JsonProperty("currentRoomName")
     private String currentRoomName;
 
     @JsonProperty("health")
     private int health = stats.getMaxHP();
-
-
 
     @JsonProperty("baseAttack")
     private int baseAttack = 1;
@@ -69,7 +63,8 @@ public class Player extends GameModel implements Serializable {
     @JsonProperty("playerActivity")
     private PlayerActivity data;
 
-    public PlayerActivity getData() { return data; };
+    @JsonProperty("achievementSystem")
+    private AchievementSystem achievementSystem;
 
     @JsonIgnore
     private int level;
@@ -165,7 +160,9 @@ public class Player extends GameModel implements Serializable {
 
     public void setEquippedSuit(Armor equippedSuit){this.equippedSuit = equippedSuit;}
 
+    public PlayerActivity getData() { return data; };
 
+    public void setData(PlayerActivity data) { this.data = data; }
 
     private final Set<Item> inventory = new HashSet<>();
     private final String saveFilePath = "src/main/java/resources/saves/";
@@ -202,6 +199,7 @@ public class Player extends GameModel implements Serializable {
         this.state = new ExploringState();
         this.stats = new PlayerStats();
         this.data = new  PlayerActivity();
+        this.achievementSystem = new AchievementSystem(1);
     }
 
 
@@ -216,12 +214,11 @@ public class Player extends GameModel implements Serializable {
 
     @JsonIgnore
     public GameModel getModel(){ return this.model; }
-
-    public void setPlayerState(PlayerState state){
+    public void setState(PlayerState state) {
         this.state = state;
     }
 
-    public PlayerState getPlayerState(){
+    public PlayerState getState(){
         return this.state;
     }
 
@@ -418,11 +415,6 @@ public class Player extends GameModel implements Serializable {
         return savedPlayer;
     }
 
-    private void setState(PlayerState state) {
-        this.state = state;
-        this.playerState = state;
-    }
-
 
     public int getLevel() {
         return this.XP / 3;
@@ -547,6 +539,25 @@ public class Player extends GameModel implements Serializable {
     }
 
 
+    public void updateKills(){
+        this.data.kills++;
+        notifyChanges();
 
+    }
+
+    public void updateSpent(int amt){
+        this.data.currencySpent+=amt;
+        notifyChanges();
+    }
+
+    public void notifyChanges(){
+        this.achievementSystem.notify(this.data);
+    }
+
+    public void setAchievementSystem(AchievementSystem achievementSystem) { this.achievementSystem = achievementSystem; }
+
+    public AchievementSystem getAchievementSystem() {
+        return achievementSystem;
+    }
 
 }

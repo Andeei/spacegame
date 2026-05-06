@@ -39,8 +39,7 @@ public class ExploringState extends PlayerState{
         if (!enemy.isAlive()) {
             currentRoom.getRoomEnemies().remove(enemy);
             result += "\n" + enemy.getName() + " is unalived!";
-            player.getData().kills++;
-            notifyChanges(player.getData());
+            player.updateKills();
         }
 
         // Player loses
@@ -112,7 +111,7 @@ public class ExploringState extends PlayerState{
         if (target.equalsIgnoreCase("terminal")) {
             if (player.getCurrentRoom().hasTerminal()) {
                 ShoppingState shoppingState = new ShoppingState();
-                player.setPlayerState(shoppingState);
+                player.setState(shoppingState);
                 player.getModel().getView().printMessage("Connecting to terminal....[Access Granted].");
                 player.getModel().getView().printMessage("Type 'use switch' to power the terminal off.");
                 shoppingState.tryLook(player);

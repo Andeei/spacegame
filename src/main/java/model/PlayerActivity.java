@@ -1,7 +1,11 @@
 package model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public class PlayerActivity {
 
-    public int kills = 0;
-    public int currencySpent = 0;
+    @JsonProperty("kills")
+    public int kills;
+    @JsonProperty("currencySpent")
+    public int currencySpent;
 }

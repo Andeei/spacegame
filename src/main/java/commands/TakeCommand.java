@@ -18,7 +18,7 @@ public class TakeCommand implements Command {
 
     // attempt to take an item from the room
     public void execute() {
-        this.executed = player.getPlayerState().tryTake(player, input);
+        this.executed = player.getState().tryTake(player, input);
     }
 
     public String undo(){

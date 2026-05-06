@@ -108,7 +108,7 @@ public enum GameEngine {
 
     // Added to print out the current room
     private void renderCurrentScreen() {
-        if (player.getPlayerState() instanceof ExploringState) {
+        if (player.getState() instanceof ExploringState) {
             Room currentRoom = player.getCurrentRoom();
 
             // comment out if u wanna skip cutscene for testing
@@ -119,7 +119,7 @@ public enum GameEngine {
                     colorItemDescriptions(currentRoom) + "\n"
                             + currentRoom.printEnemyDescriptions());
             view.printMessage("-".repeat(50));
-        } else if (player.getPlayerState() instanceof ShoppingState) {
+        } else if (player.getState() instanceof ShoppingState) {
             view.printMessage("=== TERMINAL ===");
             view.printMessage("Use your terminal shop commands here.");
             view.printMessage("Type 'buy <item>' to buy an item.");

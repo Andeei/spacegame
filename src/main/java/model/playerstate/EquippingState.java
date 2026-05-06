@@ -1,9 +1,6 @@
 package model.playerstate;
 
-import model.CommandExe;
-import model.Player;
-import model.Room;
-import model.TerminalRecipe;
+import model.*;
 import model.items.Armor;
 import model.items.Item;
 import model.items.Weapon;
@@ -83,7 +80,7 @@ public class EquippingState extends PlayerState{
     public boolean tryUse(Player player, String input) {
         if (input.equalsIgnoreCase("close")){
             player.getModel().getView().printMessage("You closed your inventory.");
-            player.setPlayerState(new ExploringState());
+            player.setState(new ExploringState());
             return true;
         }
         return false;
