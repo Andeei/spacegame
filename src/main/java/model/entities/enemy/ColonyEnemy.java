@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import java.util.concurrent.ThreadLocalRandom;
 
-public class ColonyEnemy extends RandEnemy{
+public class ColonyEnemy extends RandEnemy {
 
     @JsonIgnore
     private final int MAX_HEALTH = 20;
@@ -20,26 +20,24 @@ public class ColonyEnemy extends RandEnemy{
     private final int MIN_DEFENSE = 1;
 
 
-
     protected int xpValue;
 
-    public ColonyEnemy(){
+    public ColonyEnemy() {
         this.setName("Flying Carrion Creature");
-        this.setHealth((int) (ThreadLocalRandom.current().nextInt(0, 100)/100 * (MAX_HEALTH - MIN_HEALTH + 1)) + MIN_HEALTH);
-        this.setAttack((int) (ThreadLocalRandom.current().nextInt(0, 100)/100 * (MAX_ATTACK - MIN_ATTACK + 1)) + MIN_ATTACK);
-        this.setDefense((int) (ThreadLocalRandom.current().nextInt(0, 100)/100 * (MAX_DEFENSE - MIN_DEFENSE + 1)) + MIN_DEFENSE);
+        this.setHealth((int) (ThreadLocalRandom.current().nextInt(0, 100) / 100 * (MAX_HEALTH - MIN_HEALTH + 1)) + MIN_HEALTH);
+        this.setAttack((int) (ThreadLocalRandom.current().nextInt(0, 100) / 100 * (MAX_ATTACK - MIN_ATTACK + 1)) + MIN_ATTACK);
+        this.setDefense((int) (ThreadLocalRandom.current().nextInt(0, 100) / 100 * (MAX_DEFENSE - MIN_DEFENSE + 1)) + MIN_DEFENSE);
         this.setDropCount(MAX_ATTACK);
         this.xpValue = 20;
     }
 
-    public int getXPVALUE(){
+    public int getXPVALUE() {
         return xpValue;
     }
 
     public int getAttackValue() {
         return (int) (Math.random() * (MAX_ATTACK - MIN_ATTACK + 1)) + MIN_ATTACK;
     }
-
 
 
 }

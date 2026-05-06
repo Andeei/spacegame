@@ -6,6 +6,9 @@ public class CommandExe {
     public boolean isExecuted() {
         return this.executed;
     }
-    public void setExecuted() {this.executed = true;}
+
+    public void setExecuted() {
+        this.executed = true;
+    }
 
 }

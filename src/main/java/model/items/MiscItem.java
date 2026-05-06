@@ -3,6 +3,6 @@ package model.items;
 
 import com.fasterxml.jackson.annotation.JsonTypeName;
 
-@JsonTypeName( "misc" )
+@JsonTypeName("misc")
 public class MiscItem extends Item {
 }

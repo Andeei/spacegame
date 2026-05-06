@@ -5,7 +5,7 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public class OutskirtsWeapon extends RandWeapon {
 
-    public OutskirtsWeapon(){
+    public OutskirtsWeapon() {
         this.setName("rock");
         this.setWeight(1.0f);
         this.setDescription("There's a rock.");
@@ -19,7 +19,7 @@ public class OutskirtsWeapon extends RandWeapon {
         int MIN_ATTACK = this.getBaseDamage();
         int MAX_ATTACK = this.getBaseDamage() + this.getBonusDamage();
         Random rand = new Random(System.currentTimeMillis());
-        return (int) (rand.nextInt(0, 100)/100 * (MAX_ATTACK - MIN_ATTACK + 1)) + MIN_ATTACK;
+        return (int) (rand.nextInt(0, 100) / 100 * (MAX_ATTACK - MIN_ATTACK + 1)) + MIN_ATTACK;
     }
 
 }

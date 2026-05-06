@@ -1,7 +1,8 @@
 package commands;
+
 import model.Player;
 
-public class BuyCommand implements Command{
+public class BuyCommand implements Command {
     private final Player player;
     private final String target;
     private boolean executed = false;

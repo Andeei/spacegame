@@ -15,9 +15,10 @@ public class GameController {
     private final CommandInvoker invoker = new CommandInvoker();
     private final BufferedReader scanner = new BufferedReader(new InputStreamReader(System.in));
 
-    public GameController( Player player ) {
-        chain = new HandlerChain( player );
+    public GameController(Player player) {
+        chain = new HandlerChain(player);
     }
+
     public void setPlayer(Player player) {
         this.chain = new HandlerChain(player);
     }
@@ -34,13 +35,15 @@ public class GameController {
     }
 
 
-    public Command parseInput( String input ) {
-        return chain.parse( input );
+    public Command parseInput(String input) {
+        return chain.parse(input);
     }
 
-    public void invokeCommand( Command cmd ) {
+    public void invokeCommand(Command cmd) {
         invoker.invoke(cmd);
     }
 
-    public String undo() { return this.invoker.undo(); }
+    public String undo() {
+        return this.invoker.undo();
+    }
 }

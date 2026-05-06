@@ -1,4 +1,5 @@
 package commands;
+
 import model.*;
 
 /*
@@ -19,7 +20,7 @@ public class FightCommand implements Command {
 
     @Override
     public String undo() {
-        if(executed){
+        if (executed) {
             // TODO find a way to bring enemy back
             return "The fight is ";
         }
