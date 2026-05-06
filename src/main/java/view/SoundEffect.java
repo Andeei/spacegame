@@ -10,6 +10,12 @@ public class SoundEffect {
 
 
     public void playSound(String resourcePath) {
+
+        // Make sure the path starts with "/" so it's absolute from the classpath root
+        if (!resourcePath.startsWith("/")) {
+            resourcePath = "/" + resourcePath;
+        }
+
         try {
             // resourcePath should be something like "/sounds/sfx/hitHurt1.wav"
             java.io.InputStream is = getClass().getResourceAsStream(resourcePath);
@@ -38,15 +44,15 @@ public class SoundEffect {
         }
     }
     public void playHitSound() {
-        playSound("/sfx/hitHurt1.wav");
+        playSound("sounds/sfx/hitHurt1.wav");
     }
 
     public void playLaserSound() {
-        playSound("/sfx/laser1.wav");
+        playSound("sounds/sfx/laser1.wav");
     }
 
     public void playVictorySound() {
-        playSound("/sfx/win-sound2.wav");
+        playSound("sounds/sfx/win-sound2.wav");
     }
 
 }

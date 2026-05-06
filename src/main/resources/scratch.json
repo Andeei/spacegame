@@ -1,0 +1,143 @@
+{
+  "rooms": [
+    {
+      "roomName": "start",
+      "roomCutScene": [
+        "Date: 25 Jan. 42026",
+        "You were resting in your cell when you heard the jangling of keys. An officer opens your door.",
+        "“Get up. Someone’s here to speak with you.”",
+        "You are escorted to an interview room. Inside, waiting for you, appears to be a government official.",
+        "“Inmate No. 234. Imprisoned for [REDACTED], [REDACTED], [REDACTED], and [REDACTED].”",
+        "“... You are worthy of your sentence. But today, I offer you a second chance at life.”",
+        "“If you recall, before your imprisonment, there was great anticipation for the drilling \nproject that was about to begin with the Auberion moon mining colony.”",
+        "“However, we lost contact with the colony right after the drill started, and since then, \nwe have been unable to detect any signs of life.”",
+        "“Some teams of military personnel have been sent to investigate, but we too lost contact \nwith them and are no longer detecting bio-signatures from them.”",
+        "“This is where you come in. Rather than continue to sacrifice valued personnel, \nwe have decided to utilize death row inmates to investigate what happened to the colony.”",
+        "“If you return alive with the information we seek, you will be granted your \nfreedom and the resources you need to reintegrate back into society.”",
+        "You try asking more questions, but are stopped.",
+        "“Until you accept this mission, more details cannot be provided. So, what do you say?”",
+        "The official extends his hand.",
+        "You reach out and grab it.",
+        "“Good. Now follow me.”",
+        "Date: 28 Jan. 42026",
+        "In front of you is a glowing portal. Although humanity has made many advances in space-travel, \nyou and the rest of the public were told that portals were an impossible concept to actualize.",
+        "You enter the portal."
+      ],
+      "roomDescription": "You are in a dark room with a glowing [terminal] in a corner.",
+      "terminalRecipes": [
+        {
+          "cost": 2,
+          "item": {
+            "type": "weapon",
+            "name": "plasma-cutter",
+            "weight": 3.0,
+            "description": "A plasma sword used for cutting.",
+            "heldDescription": "The sword hums and is warm to use",
+            "baseDamage" :  12
+          }
+        },
+        {
+          "cost": 1,
+          "item": {
+            "type": "consumable",
+            "name": "nano-vial",
+            "weight": 0.5,
+            "description": "A health vial filled with medical nanobots.",
+            "heldDescription": "Disposable vial heals 10 hp.",
+            "healingAmount": 10
+          }
+        }
+      ],
+      "roomItems": [
+        {
+          "type": "misc",
+          "name": "lamp",
+          "weight": 2.0,
+          "description": "There is an old rusty lamp here.",
+          "heldDescription": "It sounds like there is some oil left"
+        },
+        {
+          "type": "key",
+          "name": "key",
+          "weight": 1.0,
+          "description": "There is a shiny key on the ground here.",
+          "heldDescription": "A small gold key",
+          "keyId": "treasureKey"
+        },
+        {
+          "type": "armor",
+          "name": "bump helmet",
+          "weight": 3.0,
+          "description": "A bump helmet.",
+          "heldDescription": "Feels protective.",
+          "defenseBonus": 2,
+          "slot": "HELMET"
+        }
+        ,
+        {
+          "type": "armor",
+          "name": "kevlar suit",
+          "weight": 2.0,
+          "description": "A kevlar suit.",
+          "heldDescription": "Feels warm.",
+          "defenseBonus": 1,
+          "slot": "SUIT"
+        }
+      ],
+      "roomExits": {
+        "north": {
+          "target": "hall"
+        }
+      }
+    },
+    {
+      "roomName": "hall",
+      "roomDescription": "You are in a dark hallway with flickering torches.",
+      "roomItems": [
+        {
+          "type": "weapon",
+          "name": "sword",
+          "weight": 4.0,
+          "description": "A dull sword is nearby.",
+          "heldDescription": "Not that sharp"
+        }
+      ],
+      "roomEnemies": [
+        {
+          "name": "goblin",
+          "description": "A nasty goblin blocks your path.",
+          "health": 8,
+          "attack": 3,
+          "defense": 1,
+          "dropCount": 3
+        }
+      ],
+      "roomExits": {
+        "south": {
+          "target": "start"
+        },
+        "east": {
+          "target": "treasure",
+          "locked": true,
+          "exitKeyId": "treasureKey"
+        }
+      }
+    },
+    {
+      "roomName": "treasure",
+      "roomDescription": "You found the treasure! You win!",
+      "roomItems": [
+      ],
+      "roomExits": {
+        "west": {
+          "target": "hall",
+          "locked": true,
+          "exitKeyId": "treasureKey"
+        }
+      }
+    }
+  ]
+}
+
+
+
