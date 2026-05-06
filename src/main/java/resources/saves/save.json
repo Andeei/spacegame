@@ -1,26 +1,28 @@
 {
   "player" : {
-    "equippedWeapon" : null,
+    "equippedWeapon" : {
+      "type" : "weapon",
+      "attackDamage" : 2,
+      "attackSpeed" : 0.0,
+      "name" : "broken bottle",
+      "weight" : 1.0,
+      "description" : "It's sharp. A broken bottle.",
+      "heldDescription" : "Feels like desperation..",
+      "baseDamage" : 2,
+      "bonusDamage" : 2
+    },
     "equippedHelmet" : null,
     "equippedSuit" : null,
     "inventory" : [ {
-      "type" : "armor",
-      "name" : "bump helmet",
-      "weight" : 3.0,
-      "description" : "A bump helmet.",
-      "heldDescription" : "Feels protective.",
-      "defenseBonus" : 2,
-      "slot" : "HELMET"
-    }, {
       "type" : "weapon",
-      "attackDamage" : 1,
+      "attackDamage" : 2,
       "attackSpeed" : 0.0,
-      "name" : "A glizzy",
+      "name" : "broken bottle",
       "weight" : 1.0,
-      "description" : "A hot dog?!? A glizzy.",
-      "heldDescription" : "....",
-      "baseDamage" : 1,
-      "bonusDamage" : 0
+      "description" : "It's sharp. A broken bottle.",
+      "heldDescription" : "Feels like desperation..",
+      "baseDamage" : 2,
+      "bonusDamage" : 2
     } ],
     "playerStats" : {
       "maxHP" : 15,
@@ -33,22 +35,22 @@
       "meleeDmg" : 0,
       "dodge" : 0
     },
-    "inventoryDisplay" : "Inventory:\n - bump helmet\n - A glizzy\n\nEquipped:\n - Weapon: none\n - Helmet: none\n - Suit: none\n",
-    "currentDescription" : "You are in a dark hallway with flickering torches.\nA chunk of plastasteel\nA chunk of plastasteel\nA chunk of plastasteel\n\nThere is a creature that looks like a large, mutated ant. It is now extra powerful!\n",
-    "currentRoomName" : "hall",
+    "currentDescription" : "You've reached the exterior walls, you are shocked at the state of affairs......\nNo signs of life, no sign of military personnel, no sign of anything.\nYou hear load bangs in the distances.\n\nThere is a creature that looks like a large, mutated ant.\nThere is a creature that looks like a large, mutated ant.\nThere is a creature that looks like a large, mutated ant.\n",
+    "inventoryDisplay" : "Inventory:\n - broken bottle\n\nEquipped:\n - Weapon: broken bottle\n - Helmet: none\n - Suit: none\n",
+    "currentRoomName" : "colony-wall",
     "health" : 15,
     "baseAttack" : 1,
     "baseDefense" : 0,
     "XP" : 0,
     "playerActivity" : {
-      "kills" : 1,
+      "kills" : 0,
       "currencySpent" : 0
     },
     "achievementSystem" : {
       "achieves" : [ {
         "type" : "firstKill",
-        "earned" : true,
-        "newlyEarned" : false
+        "earned" : false,
+        "newlyEarned" : true
       }, {
         "type" : "spendTenCurrency",
         "earned" : false,
@@ -77,6 +79,14 @@
       "description" : "There is a shiny key on the ground here.",
       "heldDescription" : "A small gold key",
       "keyId" : "treasureKey"
+    }, {
+      "type" : "armor",
+      "name" : "bump helmet",
+      "weight" : 3.0,
+      "description" : "A bump helmet.",
+      "heldDescription" : "Feels protective.",
+      "defenseBonus" : 2,
+      "slot" : "HELMET"
     }, {
       "type" : "armor",
       "name" : "kevlar suit",
@@ -127,23 +137,15 @@
     "roomCutScene" : [ ],
     "roomDescription" : "You are in a dark hallway with flickering torches.",
     "roomItems" : [ {
-      "type" : "misc",
-      "name" : "plastasteel",
-      "weight" : 0.1,
-      "description" : "A chunk of plastasteel",
-      "heldDescription" : "Highly durable space material."
-    }, {
-      "type" : "misc",
-      "name" : "plastasteel",
-      "weight" : 0.1,
-      "description" : "A chunk of plastasteel",
-      "heldDescription" : "Highly durable space material."
-    }, {
-      "type" : "misc",
-      "name" : "plastasteel",
-      "weight" : 0.1,
-      "description" : "A chunk of plastasteel",
-      "heldDescription" : "Highly durable space material."
+      "type" : "weapon",
+      "attackDamage" : 1,
+      "attackSpeed" : 0.0,
+      "name" : "A glizzy",
+      "weight" : 1.0,
+      "description" : "A hot dog?!? A glizzy.",
+      "heldDescription" : "....",
+      "baseDamage" : 1,
+      "bonusDamage" : 0
     } ],
     "roomExits" : {
       "south" : {
@@ -151,17 +153,37 @@
         "locked" : false,
         "exitKeyId" : ""
       },
-      "east" : {
-        "target" : "treasure",
-        "locked" : true,
-        "exitKeyId" : "treasureKey"
+      "north" : {
+        "target" : "colony-approach",
+        "locked" : false,
+        "exitKeyId" : ""
       }
     },
     "roomEnemies" : [ {
+      "xpvalue" : 15,
       "alive" : true,
-      "xpvalue" : 0,
       "name" : "Worker Insect",
-      "description" : "There is a creature that looks like a large, mutated ant. It is now extra powerful!",
+      "description" : "There is a creature that looks like a large, mutated ant.",
+      "health" : 8,
+      "attack" : 1,
+      "defense" : 0,
+      "dropCount" : 3,
+      "roomId" : "hall"
+    }, {
+      "xpvalue" : 15,
+      "alive" : true,
+      "name" : "Worker Insect",
+      "description" : "There is a creature that looks like a large, mutated ant.",
+      "health" : 8,
+      "attack" : 1,
+      "defense" : 0,
+      "dropCount" : 3,
+      "roomId" : "hall"
+    }, {
+      "xpvalue" : 15,
+      "alive" : true,
+      "name" : "Worker Insect",
+      "description" : "There is a creature that looks like a large, mutated ant.",
       "health" : 8,
       "attack" : 1,
       "defense" : 0,
@@ -170,22 +192,262 @@
     } ],
     "terminalRecipes" : [ ]
   }, {
-    "minEnemies" : 0,
-    "maxEnemies" : 0,
-    "roomName" : "treasure",
+    "minEnemies" : 2,
+    "maxEnemies" : 4,
+    "roomName" : "colony-approach",
     "roomTheme" : "OUTSKIRTS",
-    "viewedCutScene" : false,
+    "viewedCutScene" : true,
     "roomCutScene" : [ ],
-    "roomDescription" : "You found the treasure! You win!",
-    "roomItems" : [ ],
+    "roomDescription" : "You step out onto the cracked roadway leading toward the distant colony walls.\nThe air is still, but the smell of decay hangs heavy......\nScattered along the route are the partially eaten remains of what used to be a military security team — armor torn open,\ngear strewn across the asphalt. Something attacked them recently.................High above, near the colony walls,\nlarge insect-like shapes drift lazily in the air, watching but not yet approaching.",
+    "roomItems" : [ {
+      "type" : "weapon",
+      "attackDamage" : 1,
+      "attackSpeed" : 0.0,
+      "name" : "A glizzy",
+      "weight" : 1.0,
+      "description" : "A hot dog?!? A glizzy.",
+      "heldDescription" : "....",
+      "baseDamage" : 1,
+      "bonusDamage" : 0
+    } ],
     "roomExits" : {
-      "west" : {
+      "south" : {
         "target" : "hall",
+        "locked" : false,
+        "exitKeyId" : ""
+      },
+      "north" : {
+        "target" : "colony-wall",
+        "locked" : false,
+        "exitKeyId" : ""
+      },
+      "east" : {
+        "target" : "security-checkpoint",
         "locked" : true,
         "exitKeyId" : "treasureKey"
       }
     },
+    "roomEnemies" : [ {
+      "xpvalue" : 15,
+      "alive" : true,
+      "name" : "Worker Insect",
+      "description" : "There is a creature that looks like a large, mutated ant.",
+      "health" : 8,
+      "attack" : 1,
+      "defense" : 0,
+      "dropCount" : 3,
+      "roomId" : "colony-approach"
+    }, {
+      "xpvalue" : 15,
+      "alive" : true,
+      "name" : "Worker Insect",
+      "description" : "There is a creature that looks like a large, mutated ant.",
+      "health" : 8,
+      "attack" : 1,
+      "defense" : 0,
+      "dropCount" : 3,
+      "roomId" : "colony-approach"
+    }, {
+      "xpvalue" : 15,
+      "alive" : true,
+      "name" : "Worker Insect",
+      "description" : "There is a creature that looks like a large, mutated ant.",
+      "health" : 8,
+      "attack" : 1,
+      "defense" : 0,
+      "dropCount" : 3,
+      "roomId" : "colony-approach"
+    } ],
+    "terminalRecipes" : [ ]
+  }, {
+    "minEnemies" : 0,
+    "maxEnemies" : 0,
+    "roomName" : "security-checkpoint",
+    "roomTheme" : "OUTSKIRTS",
+    "viewedCutScene" : false,
+    "roomCutScene" : [ ],
+    "roomDescription" : "You found the loot! Might be useful later!",
+    "roomItems" : [ {
+      "type" : "weapon",
+      "attackDamage" : 0,
+      "attackSpeed" : 0.0,
+      "name" : "riot baton",
+      "weight" : 3.0,
+      "description" : "A reinforced polymer baton used by colony security.",
+      "heldDescription" : "Solid and impact-ready.",
+      "baseDamage" : 5,
+      "bonusDamage" : 0
+    }, {
+      "type" : "weapon",
+      "attackDamage" : 3,
+      "attackSpeed" : 0.0,
+      "name" : "pipe",
+      "weight" : 3.0,
+      "description" : "You see a broken pipe.",
+      "heldDescription" : "This pipe is rusty",
+      "baseDamage" : 3,
+      "bonusDamage" : 2
+    } ],
+    "roomExits" : {
+      "west" : {
+        "target" : "colony-approach",
+        "locked" : false,
+        "exitKeyId" : ""
+      },
+      "east" : {
+        "target" : "colony-walls",
+        "locked" : false,
+        "exitKeyId" : ""
+      }
+    },
     "roomEnemies" : [ ],
     "terminalRecipes" : [ ]
+  }, {
+    "minEnemies" : 2,
+    "maxEnemies" : 5,
+    "roomName" : "colony-wall",
+    "roomTheme" : "OUTSKIRTS",
+    "viewedCutScene" : true,
+    "roomCutScene" : [ ],
+    "roomDescription" : "You've reached the exterior walls, you are shocked at the state of affairs......\nNo signs of life, no sign of military personnel, no sign of anything.\nYou hear load bangs in the distances.",
+    "roomItems" : [ ],
+    "roomExits" : {
+      "east" : {
+        "target" : "Colony-Entrance",
+        "locked" : true,
+        "exitKeyId" : "boss1Key"
+      },
+      "west" : {
+        "target" : "colony-approach",
+        "locked" : false,
+        "exitKeyId" : ""
+      }
+    },
+    "roomEnemies" : [ {
+      "xpvalue" : 15,
+      "alive" : true,
+      "name" : "Worker Insect",
+      "description" : "There is a creature that looks like a large, mutated ant.",
+      "health" : 8,
+      "attack" : 1,
+      "defense" : 0,
+      "dropCount" : 3,
+      "roomId" : "colony-wall"
+    }, {
+      "xpvalue" : 15,
+      "alive" : true,
+      "name" : "Worker Insect",
+      "description" : "There is a creature that looks like a large, mutated ant.",
+      "health" : 8,
+      "attack" : 1,
+      "defense" : 0,
+      "dropCount" : 3,
+      "roomId" : "colony-wall"
+    }, {
+      "xpvalue" : 15,
+      "alive" : true,
+      "name" : "Worker Insect",
+      "description" : "There is a creature that looks like a large, mutated ant.",
+      "health" : 8,
+      "attack" : 1,
+      "defense" : 0,
+      "dropCount" : 3,
+      "roomId" : "colony-wall"
+    } ],
+    "terminalRecipes" : [ ]
+  }, {
+    "minEnemies" : 1,
+    "maxEnemies" : 2,
+    "roomName" : "Colony-Entrance",
+    "roomTheme" : "COLONY",
+    "viewedCutScene" : false,
+    "roomCutScene" : [ ],
+    "roomDescription" : "You step in exhausted. You can see various buildings in the distance; dormitories to the east, and an supply building to the south. ",
+    "roomItems" : [ {
+      "type" : "weapon",
+      "attackDamage" : 5,
+      "attackSpeed" : 0.0,
+      "name" : "CrowBar",
+      "weight" : 2.0,
+      "description" : "A broken off piece of CrowBar is on the ground.",
+      "heldDescription" : "Feels good for swinging!",
+      "baseDamage" : 5,
+      "bonusDamage" : 3
+    } ],
+    "roomExits" : {
+      "east" : {
+        "target" : "Dormitories",
+        "locked" : false,
+        "exitKeyId" : ""
+      },
+      "west" : {
+        "target" : "colony-wall",
+        "locked" : false,
+        "exitKeyId" : ""
+      },
+      "south" : {
+        "target" : "Supply-Building",
+        "locked" : false,
+        "exitKeyId" : ""
+      }
+    },
+    "roomEnemies" : [ ],
+    "terminalRecipes" : [ ]
+  }, {
+    "minEnemies" : 1,
+    "maxEnemies" : 2,
+    "roomName" : "Supply-Building",
+    "roomTheme" : "COLONY",
+    "viewedCutScene" : false,
+    "roomCutScene" : [ ],
+    "roomDescription" : "You walk into the building and find a stockpile of supplies. And a terminal crafting station. ",
+    "roomItems" : [ {
+      "type" : "weapon",
+      "attackDamage" : 5,
+      "attackSpeed" : 0.0,
+      "name" : "CrowBar",
+      "weight" : 2.0,
+      "description" : "A broken off piece of CrowBar is on the ground.",
+      "heldDescription" : "Feels good for swinging!",
+      "baseDamage" : 5,
+      "bonusDamage" : 3
+    } ],
+    "roomExits" : {
+      "west" : {
+        "target" : "Colony-Entrance",
+        "locked" : false,
+        "exitKeyId" : ""
+      },
+      "east" : {
+        "target" : "dormitories",
+        "locked" : false,
+        "exitKeyId" : ""
+      }
+    },
+    "roomEnemies" : [ ],
+    "terminalRecipes" : [ {
+      "item" : {
+        "type" : "weapon",
+        "attackDamage" : 0,
+        "attackSpeed" : 0.0,
+        "name" : "plasma-cutter",
+        "weight" : 3.0,
+        "description" : "A plasma sword used for cutting.",
+        "heldDescription" : "The sword hums and is warm to use",
+        "baseDamage" : 12,
+        "bonusDamage" : 0
+      },
+      "cost" : 2
+    }, {
+      "item" : {
+        "type" : "consumable",
+        "name" : "nano-vial",
+        "weight" : 0.5,
+        "description" : "A health vial filled with medical nanobots.",
+        "heldDescription" : "Disposable vial heals 10 hp.",
+        "healingAmount" : 10
+      },
+      "cost" : 1
+    } ]
   } ]
 }

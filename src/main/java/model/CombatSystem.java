@@ -31,7 +31,7 @@ public class CombatSystem {
             int enemyAttackMs = 2100;
 
             // Apply player damage to enemy
-            if (!firstLoop && now % playerAttackMs == 0) {
+            if (!firstLoop && playerAttackMs == 0) {
                 int playerDamage = player.calculateDamage(enemy);
                 enemy.takeDamage(playerDamage);
                 // System.out.println("now: " + now);
