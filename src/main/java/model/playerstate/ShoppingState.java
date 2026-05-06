@@ -52,7 +52,7 @@ public class ShoppingState extends PlayerState{
                 player.getInventory().add(item);
                 player.getModel().getView().printMessage("You have crafted " + item.getName() + " for " + cost + " plastasteel.");
                 player.getData().currencySpent += cost;
-                getAchievementSystem().notify(player.getData());
+                notifyChanges(player.getData());
                 return true;
             }
         }
