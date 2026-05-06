@@ -5,18 +5,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b2f734ce-46a3-4962-8e63-ac61bdd88233" name="Changes" comment="Tied in removeItem to handle item removal with command within inventory mode.">
-      <change afterPath="$PROJECT_DIR$/src/main/java/model/entities/enemy/EnemyAttackStrategy.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/model/entities/enemy/EnragedAttackStrategy.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/model/entities/enemy/NormalAttackStrategy.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/entities/enemy/ChaseEnemy.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/entities/enemy/ChaseEnemy.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/entities/enemy/Enemy.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/entities/enemy/Enemy.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/entities/enemy/EnemyObserver.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/entities/enemy/EnemyObserver.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/entities/enemy/PatrolEnemy.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/entities/enemy/PatrolEnemy.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/entities/weapon/OutskirtsWeapon.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/entities/weapon/OutskirtsWeapon.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/Room.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/Room.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/entities/enemy/EnragedAttackStrategy.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/entities/enemy/EnragedAttackStrategy.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/model/playerstate/ExploringState.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/playerstate/ExploringState.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/resources/saves/save.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/resources/saves/save.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/model/entities/weapon/OutskirtsWeapon.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/entities/weapon/OutskirtsWeapon.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/scratch.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/scratch.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/entities/enemy/EnragedAttackStrategy.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/entities/enemy/EnragedAttackStrategy.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/playerstate/ExploringState.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/playerstate/ExploringState.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -120,7 +116,7 @@
       <workItem from="1774409977229" duration="8786000" />
       <workItem from="1775772826456" duration="14823000" />
       <workItem from="1778052329732" duration="708000" />
-      <workItem from="1778053051971" duration="3781000" />
+      <workItem from="1778053051971" duration="7643000" />
     </task>
     <servers />
   </component>

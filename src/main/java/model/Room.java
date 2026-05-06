@@ -109,6 +109,12 @@ public class Room implements Serializable {
 
     public List<TerminalRecipe> getTerminalRecipes(){return terminalRecipes;}
 
+    private int minEnemies;
+    private int maxEnemies;
+
+    public int getMinEnemies(){return minEnemies;}
+    public int getMaxEnemies(){return maxEnemies;}
+
     public void setRoomEnemies(List<Enemy> roomEnemies){
         this.roomEnemies = roomEnemies;
         assignRoomIdToEnemies();
@@ -120,8 +126,12 @@ public class Room implements Serializable {
             int roll = (int) ((Math.random() * 100) + 1);
             if (enemyChance >= roll){
                 EntityFactory factory = EntityUtility.createFactory(this.roomTheme);
-                // arbitrarily adding three enemies, this can be changed to be based on a different value
-                for (int i = 0; i <= 2; i++){
+                // Currently, the scaling is a bit off, but we can get random Enemies numbers.
+                // Scaling is done withing the JSON. - Andrew
+                int min = this.getMinEnemies();
+                int max = this.getMaxEnemies();
+                int enemyCount = min + (int)(Math.random() * ((max - min) + 1));
+                for (int i = 0; i <= enemyCount; i++){
                     roomEnemies.add(factory.createEnemy());
                 }
                 assignRoomIdToEnemies();

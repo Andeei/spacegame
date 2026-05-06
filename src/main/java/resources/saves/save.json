@@ -3,11 +3,19 @@
     "equippedWeapon" : null,
     "equippedHelmet" : null,
     "equippedSuit" : null,
-    "inventory" : [ ],
+    "inventory" : [ {
+      "type" : "armor",
+      "name" : "kevlar suit",
+      "weight" : 2.0,
+      "description" : "A kevlar suit.",
+      "heldDescription" : "Feels warm.",
+      "defenseBonus" : 1,
+      "slot" : "SUIT"
+    } ],
     "attackPower" : 1,
     "defensePower" : 0,
-    "currentDescription" : "You are in a dark hallway with flickering torches.\nThis pipe is rusty.\n\nThere is a creature that looks like a large, mutated ant.\nThere is a creature that looks like a large, mutated ant.\nThere is a creature that looks like a large, mutated ant.\n",
-    "inventoryDisplay" : "Inventory:\n - nothing\n\nEquipped:\n - Weapon: none\n - Helmet: none\n - Suit: none\n",
+    "currentDescription" : "You are in a dark hallway with flickering torches.\nA hot dog?!? A glizzy.\n\nThere is a creature that looks like a large, mutated ant.\nThere is a creature that looks like a large, mutated ant.\nThere is a creature that looks like a large, mutated ant.\n",
+    "inventoryDisplay" : "Inventory:\n - kevlar suit\n\nEquipped:\n - Weapon: none\n - Helmet: none\n - Suit: none\n",
     "currentRoomName" : "hall",
     "health" : 20,
     "baseAttack" : 1,
@@ -15,6 +23,8 @@
     "XP" : 0
   },
   "rooms" : [ {
+    "minEnemies" : 0,
+    "maxEnemies" : 0,
     "roomName" : "start",
     "roomTheme" : "OUTSKIRTS",
     "viewedCutScene" : true,
@@ -41,14 +51,6 @@
       "heldDescription" : "Feels protective.",
       "defenseBonus" : 2,
       "slot" : "HELMET"
-    }, {
-      "type" : "armor",
-      "name" : "kevlar suit",
-      "weight" : 2.0,
-      "description" : "A kevlar suit.",
-      "heldDescription" : "Feels warm.",
-      "defenseBonus" : 1,
-      "slot" : "SUIT"
     } ],
     "roomExits" : {
       "north" : {
@@ -81,6 +83,8 @@
       "cost" : 1
     } ]
   }, {
+    "minEnemies" : 1,
+    "maxEnemies" : 3,
     "roomName" : "hall",
     "roomTheme" : "OUTSKIRTS",
     "viewedCutScene" : true,
@@ -88,12 +92,12 @@
     "roomDescription" : "You are in a dark hallway with flickering torches.",
     "roomItems" : [ {
       "type" : "weapon",
-      "name" : "rusted pipe",
-      "weight" : 3.0,
-      "description" : "This pipe is rusty.",
-      "heldDescription" : "You feel weight on your hands.",
-      "baseDamage" : 3,
-      "bonusDamage" : 2
+      "name" : "A glizzy",
+      "weight" : 1.0,
+      "description" : "A hot dog?!? A glizzy.",
+      "heldDescription" : "....",
+      "baseDamage" : 1,
+      "bonusDamage" : 0
     } ],
     "roomExits" : {
       "south" : {
@@ -112,17 +116,8 @@
       "name" : "Worker Insect",
       "description" : "There is a creature that looks like a large, mutated ant.",
       "health" : 3,
-      "attack" : 2,
-      "defense" : 2,
-      "dropCount" : 2,
-      "roomId" : "hall"
-    }, {
-      "alive" : true,
-      "name" : "Worker Insect",
-      "description" : "There is a creature that looks like a large, mutated ant.",
-      "health" : 3,
-      "attack" : 3,
-      "defense" : 4,
+      "attack" : 4,
+      "defense" : 3,
       "dropCount" : 2,
       "roomId" : "hall"
     }, {
@@ -130,13 +125,24 @@
       "name" : "Worker Insect",
       "description" : "There is a creature that looks like a large, mutated ant.",
       "health" : 2,
-      "attack" : 3,
+      "attack" : 4,
+      "defense" : 3,
+      "dropCount" : 2,
+      "roomId" : "hall"
+    }, {
+      "alive" : true,
+      "name" : "Worker Insect",
+      "description" : "There is a creature that looks like a large, mutated ant.",
+      "health" : 4,
+      "attack" : 2,
       "defense" : 3,
       "dropCount" : 2,
       "roomId" : "hall"
     } ],
     "terminalRecipes" : [ ]
   }, {
+    "minEnemies" : 0,
+    "maxEnemies" : 0,
     "roomName" : "treasure",
     "roomTheme" : "OUTSKIRTS",
     "viewedCutScene" : false,

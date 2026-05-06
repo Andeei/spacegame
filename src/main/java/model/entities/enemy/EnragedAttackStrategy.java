@@ -8,6 +8,6 @@ public class EnragedAttackStrategy implements EnemyAttackStrategy {
 
     @Override
     public String getDescription(String baseDescription, String name) {
-        return "Enraged "+ baseDescription + " is now extra powerful!";
+        return baseDescription + " It is now extra powerful!";
     }
 }

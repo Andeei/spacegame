@@ -7,6 +7,8 @@ import model.entities.enemy.RandEnemy;
 import model.items.Consumable;
 import model.items.Item;
 
+import java.util.Random;
+
 /*
     ExploringState indicates that the player is not in
     a specific menu that requires menu-specific inputs. This
@@ -43,11 +45,11 @@ public class ExploringState extends PlayerState{
         }
 
         // Enemy context switch based on enemy count.
-        int triggerCount = 2;
+        int triggerCount = 1 + new Random().nextInt(3);
         if (currentRoom.getRoomEnemies().size() == triggerCount) {
             for (Enemy remainingEnemy : currentRoom.getRoomEnemies()) {
                 remainingEnemy.setStrategy(new EnragedAttackStrategy());
-                player.getModel().getView().printMessage(remainingEnemy.getName() + " is now enraged!");
+                player.getModel().getView().printMessage(remainingEnemy.getName() + " now enraged!");
             }
         }
 
