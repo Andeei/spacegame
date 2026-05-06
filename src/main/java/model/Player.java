@@ -55,13 +55,11 @@ public class Player extends GameModel implements Serializable {
     @JsonProperty("baseDefense")
     private int baseDefense = 0;
 
-    @JsonIgnore
+
     private Weapon equippedWeapon;
 
-    @JsonIgnore
     private Armor equippedHelmet;
 
-    @JsonIgnore
     private Armor equippedSuit;
 
     public int getHealth() {
