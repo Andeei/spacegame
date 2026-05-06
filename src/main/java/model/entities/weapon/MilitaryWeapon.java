@@ -1,5 +1,7 @@
 package model.entities.weapon;
 
+import java.util.concurrent.ThreadLocalRandom;
+
 public class MilitaryWeapon extends RandWeapon {
 
     public MilitaryWeapon(){
@@ -10,4 +12,11 @@ public class MilitaryWeapon extends RandWeapon {
         this.setBaseDamage(5);
         this.setBonusDamage(3);
     }
+
+    public int getAttackDamage() {
+        int MIN_ATTACK = this.getBaseDamage();
+        int MAX_ATTACK = this.getBaseDamage() + this.getBonusDamage();
+        return (int) (ThreadLocalRandom.current().nextInt(0, 100)/100 * (MAX_ATTACK - MIN_ATTACK + 1)) + MIN_ATTACK;
+    }
+
 }

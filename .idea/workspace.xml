@@ -5,41 +5,33 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b2f734ce-46a3-4962-8e63-ac61bdd88233" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/commands/UpgradeCommand.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/model/LevelUpChoiceGenerator.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/model/StatUpgradeOption.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/commands/StatsCommand.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/handlers/StatsHandler.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/handlers/HandlerChain.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/handlers/HandlerChain.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/model/CombatSystem.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/CombatSystem.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/LevelUpChoiceGenerator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/LevelUpChoiceGenerator.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/model/Player.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/Player.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/Stats.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/PlayerStats.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/PlayerStats.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/PlayerStats.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/model/entities/enemy/ColonyEnemy.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/entities/enemy/ColonyEnemy.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/entities/enemy/Enemy.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/entities/enemy/Enemy.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/model/entities/enemy/MilitaryEnemy.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/entities/enemy/MilitaryEnemy.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/model/entities/enemy/OutskirtsEnemy.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/entities/enemy/OutskirtsEnemy.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/entities/weapon/ColonyWeapon.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/entities/weapon/ColonyWeapon.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/entities/weapon/MilitaryWeapon.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/entities/weapon/MilitaryWeapon.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/model/entities/weapon/OutskirtsWeapon.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/entities/weapon/OutskirtsWeapon.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/entities/weapon/RandWeapon.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/entities/weapon/RandWeapon.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/model/items/Weapon.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/items/Weapon.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/playerstate/EquippingState.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/playerstate/EquippingState.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/playerstate/ExploringState.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/playerstate/ExploringState.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/playerstate/PlayerState.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/playerstate/PlayerState.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/playerstate/ShoppingState.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/playerstate/ShoppingState.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/view/GameView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/GameView.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/handlers/HandlerChain.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/handlers/HandlerChain.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/view/SoundEffect.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/SoundEffect.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/commands/UpgradeCommand.class" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/model/CombatSystem.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/CombatSystem.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/LevelUpChoiceGenerator.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/LevelUpChoiceGenerator.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/model/Player.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/Player.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/model/Stats.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/model/entities/enemy/ColonyEnemy.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/entities/enemy/ColonyEnemy.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/model/entities/enemy/Enemy.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/entities/enemy/Enemy.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/model/entities/enemy/MilitaryEnemy.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/entities/enemy/MilitaryEnemy.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/model/entities/enemy/OutskirtsEnemy.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/entities/enemy/OutskirtsEnemy.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/PlayerStats.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/PlayerStats.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/entities/weapon/ColonyWeapon.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/entities/weapon/ColonyWeapon.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/entities/weapon/MilitaryWeapon.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/entities/weapon/MilitaryWeapon.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/model/entities/weapon/OutskirtsWeapon.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/entities/weapon/OutskirtsWeapon.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/model/items/Weapon.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/items/Weapon.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/model/playerstate/EquippingState.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/playerstate/EquippingState.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/model/playerstate/ExploringState.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/playerstate/ExploringState.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/model/playerstate/PlayerState.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/playerstate/PlayerState.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/model/playerstate/ShoppingState.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/playerstate/ShoppingState.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/view/GameView.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/view/GameView.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/view/SoundEffect.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/view/SoundEffect.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -153,7 +145,7 @@
       <workItem from="1776975502672" duration="11873000" />
       <workItem from="1777246753317" duration="1085000" />
       <workItem from="1778034986372" duration="6733000" />
-      <workItem from="1778044376107" duration="22793000" />
+      <workItem from="1778044376107" duration="33283000" />
     </task>
     <servers />
   </component>
@@ -188,7 +180,7 @@
       <breakpoints>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/view/SoundEffect.java</url>
-          <line>58</line>
+          <line>63</line>
           <option name="timeStamp" value="1" />
         </line-breakpoint>
       </breakpoints>

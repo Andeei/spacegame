@@ -30,12 +30,12 @@ public class CombatSystem {
 
             // System.out.println("now: " + now);
             // test attack speeds, will change later
-            int playerAttackMs = 1500;
+            int playerAttackMs = player.calculateAttackSpeed();
             int enemyAttackMs = 2100;
 
             // Apply player damage to enemy
             if (!firstLoop && !playerAttacked && ((now % playerAttackMs) == 0)) {
-                int playerDamage = Math.max(1, playerAttack - enemy.getDefense());
+                int playerDamage = player.calculateDamage(enemy);
                 enemy.takeDamage(playerDamage);
                 // System.out.println("now: " + now);
                 printCombat(player, enemy, ("You hit ") + (enemy.getName())

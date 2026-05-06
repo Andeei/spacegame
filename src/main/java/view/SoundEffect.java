@@ -50,6 +50,11 @@ public class SoundEffect {
         playSound("sounds/sfx/hitHurt2.wav");
     }
 
+    public void playUpgradeSound() {
+        playSound("sounds/sfx/powerUp1.wav");
+    }
+
+
     public void playLaserSound() {
         playSound("sounds/sfx/laser1.wav");
     }

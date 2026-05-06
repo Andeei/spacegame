@@ -2,6 +2,8 @@ package model.entities.enemy;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
+import java.util.concurrent.ThreadLocalRandom;
+
 public class ColonyEnemy extends RandEnemy{
 
     @JsonIgnore
@@ -23,9 +25,9 @@ public class ColonyEnemy extends RandEnemy{
 
     public ColonyEnemy(){
         this.setName("Flying Carrion Creature");
-        this.setHealth((int) ((Math.random() * (MAX_HEALTH - MIN_HEALTH + 1)) + MIN_HEALTH));
-        this.setAttack((int) ((Math.random() * (MAX_ATTACK - MIN_ATTACK + 1)) + MIN_ATTACK));
-        this.setDefense((int) ((Math.random() * (MAX_DEFENSE - MIN_DEFENSE + 1)) + MIN_DEFENSE));
+        this.setHealth((int) (ThreadLocalRandom.current().nextInt(0, 100)/100 * (MAX_HEALTH - MIN_HEALTH + 1)) + MIN_HEALTH);
+        this.setAttack((int) (ThreadLocalRandom.current().nextInt(0, 100)/100 * (MAX_ATTACK - MIN_ATTACK + 1)) + MIN_ATTACK);
+        this.setDefense((int) (ThreadLocalRandom.current().nextInt(0, 100)/100 * (MAX_DEFENSE - MIN_DEFENSE + 1)) + MIN_DEFENSE);
         this.setDropCount(MAX_ATTACK);
         this.xpValue = 20;
     }
