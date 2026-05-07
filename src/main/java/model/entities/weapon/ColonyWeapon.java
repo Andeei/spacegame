@@ -11,6 +11,7 @@ public class ColonyWeapon extends RandWeapon {
         this.setHeldDescription("Feels good for swinging!");
         this.setBaseDamage(5);
         this.setBonusDamage(3);
+        this.setAttackSpeed(2);
     }
 
     @Override

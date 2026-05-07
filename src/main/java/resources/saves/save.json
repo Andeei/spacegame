@@ -3,11 +3,12 @@
     "equippedWeapon" : {
       "type" : "weapon",
       "attackDamage" : 2,
-      "attackSpeed" : 0.0,
-      "name" : "broken bottle",
+      "attackSpeed" : 2.0,
+      "extraDescription" : "",
+      "name" : "rock",
       "weight" : 1.0,
-      "description" : "It's sharp. A broken bottle.",
-      "heldDescription" : "Feels like desperation..",
+      "description" : "There's a rock. ",
+      "heldDescription" : "The rock fits well in your hand.",
       "baseDamage" : 2,
       "bonusDamage" : 2
     },
@@ -15,46 +16,64 @@
     "equippedSuit" : null,
     "inventory" : [ {
       "type" : "weapon",
-      "attackDamage" : 2,
+      "attackDamage" : 0,
       "attackSpeed" : 0.0,
-      "name" : "broken bottle",
+      "extraDescription" : "",
+      "name" : "plasma-cutter",
+      "weight" : 3.0,
+      "description" : "A plasma sword used for cutting.",
+      "heldDescription" : "The sword hums and is warm to use",
+      "baseDamage" : 12,
+      "bonusDamage" : 0
+    }, {
+      "type" : "weapon",
+      "attackDamage" : 2,
+      "attackSpeed" : 2.0,
+      "extraDescription" : "",
+      "name" : "rock",
       "weight" : 1.0,
-      "description" : "It's sharp. A broken bottle.",
-      "heldDescription" : "Feels like desperation..",
+      "description" : "There's a rock. ",
+      "heldDescription" : "The rock fits well in your hand.",
       "baseDamage" : 2,
       "bonusDamage" : 2
+    }, {
+      "type" : "misc",
+      "name" : "plastasteel",
+      "weight" : 0.1,
+      "description" : "A chunk of plastasteel",
+      "heldDescription" : "Highly durable space material."
     } ],
     "playerStats" : {
       "maxHP" : 15,
       "armor" : 0,
-      "rangedDmg" : 0,
+      "rangedDmg" : 2,
       "damagePercent" : 0,
-      "critPercent" : 0,
+      "critPercent" : 4,
       "healthRegen" : 1,
       "attackSpeed" : 0,
-      "meleeDmg" : 0,
-      "dodge" : 0
+      "meleeDmg" : 4,
+      "dodge" : 4
     },
-    "currentDescription" : "You've reached the exterior walls, you are shocked at the state of affairs......\nNo signs of life, no sign of military personnel, no sign of anything.\nYou hear load bangs in the distances.\n\nThere is a creature that looks like a large, mutated ant.\nThere is a creature that looks like a large, mutated ant.\nThere is a creature that looks like a large, mutated ant.\n",
-    "inventoryDisplay" : "Inventory:\n - broken bottle\n\nEquipped:\n - Weapon: broken bottle\n - Helmet: none\n - Suit: none\n",
-    "currentRoomName" : "colony-wall",
-    "health" : 15,
+    "currentDescription" : "You are in a dark room with a glowing [terminal] in a corner.\nThe portal you entered hums behind you.\nYou spot a pile of dead military personnel near the exit.\nThe bodies are in rough shape, but you might be able to salvage some armour.\nOne soldier is two-thirds missing but still has his bump helmet.\nA soldier is missing his head but left behind a kevlar suit.\n\nNo enemies in this room.",
+    "inventoryDisplay" : "Inventory:\n - plasma-cutter\n - rock\n - plastasteel\n\nEquipped:\n - Weapon: rock\n - Helmet: none\n - Suit: none\n",
+    "currentRoomName" : "start",
+    "health" : 6,
     "baseAttack" : 1,
     "baseDefense" : 0,
-    "XP" : 0,
+    "XP" : 15,
     "playerActivity" : {
-      "kills" : 0,
-      "currencySpent" : 0
+      "kills" : 1,
+      "currencySpent" : 2
     },
     "achievementSystem" : {
       "achieves" : [ {
         "type" : "firstKill",
-        "earned" : false,
-        "newlyEarned" : true
+        "earned" : true,
+        "newlyEarned" : false
       }, {
         "type" : "spendTenCurrency",
-        "earned" : false,
-        "newlyEarned" : true
+        "earned" : true,
+        "newlyEarned" : false
       } ]
     }
   },
@@ -65,25 +84,12 @@
     "roomTheme" : "OUTSKIRTS",
     "viewedCutScene" : true,
     "roomCutScene" : [ ],
-    "roomDescription" : "You are in a dark room with a glowing [terminal] in a corner.",
+    "roomDescription" : "You are in a dark room with a glowing [terminal] in a corner.\nThe portal you entered hums behind you.\nYou spot a pile of dead military personnel near the exit.\nThe bodies are in rough shape, but you might be able to salvage some armour.",
     "roomItems" : [ {
-      "type" : "misc",
-      "name" : "lamp",
-      "weight" : 2.0,
-      "description" : "There is an old rusty lamp here.",
-      "heldDescription" : "It sounds like there is some oil left"
-    }, {
-      "type" : "key",
-      "name" : "key",
-      "weight" : 1.0,
-      "description" : "There is a shiny key on the ground here.",
-      "heldDescription" : "A small gold key",
-      "keyId" : "treasureKey"
-    }, {
       "type" : "armor",
       "name" : "bump helmet",
       "weight" : 3.0,
-      "description" : "A bump helmet.",
+      "description" : "One soldier is two-thirds missing but still has his bump helmet.",
       "heldDescription" : "Feels protective.",
       "defenseBonus" : 2,
       "slot" : "HELMET"
@@ -91,14 +97,14 @@
       "type" : "armor",
       "name" : "kevlar suit",
       "weight" : 2.0,
-      "description" : "A kevlar suit.",
+      "description" : "A soldier is missing his head but left behind a kevlar suit.",
       "heldDescription" : "Feels warm.",
       "defenseBonus" : 1,
       "slot" : "SUIT"
     } ],
     "roomExits" : {
       "north" : {
-        "target" : "hall",
+        "target" : "colony-approach",
         "locked" : false,
         "exitKeyId" : ""
       }
@@ -109,6 +115,7 @@
         "type" : "weapon",
         "attackDamage" : 0,
         "attackSpeed" : 0.0,
+        "extraDescription" : "",
         "name" : "plasma-cutter",
         "weight" : 3.0,
         "description" : "A plasma sword used for cutting.",
@@ -131,88 +138,15 @@
   }, {
     "minEnemies" : 1,
     "maxEnemies" : 3,
-    "roomName" : "hall",
-    "roomTheme" : "OUTSKIRTS",
-    "viewedCutScene" : true,
-    "roomCutScene" : [ ],
-    "roomDescription" : "You are in a dark hallway with flickering torches.",
-    "roomItems" : [ {
-      "type" : "weapon",
-      "attackDamage" : 1,
-      "attackSpeed" : 0.0,
-      "name" : "A glizzy",
-      "weight" : 1.0,
-      "description" : "A hot dog?!? A glizzy.",
-      "heldDescription" : "....",
-      "baseDamage" : 1,
-      "bonusDamage" : 0
-    } ],
-    "roomExits" : {
-      "south" : {
-        "target" : "start",
-        "locked" : false,
-        "exitKeyId" : ""
-      },
-      "north" : {
-        "target" : "colony-approach",
-        "locked" : false,
-        "exitKeyId" : ""
-      }
-    },
-    "roomEnemies" : [ {
-      "xpvalue" : 15,
-      "alive" : true,
-      "name" : "Worker Insect",
-      "description" : "There is a creature that looks like a large, mutated ant.",
-      "health" : 8,
-      "attack" : 1,
-      "defense" : 0,
-      "dropCount" : 3,
-      "roomId" : "hall"
-    }, {
-      "xpvalue" : 15,
-      "alive" : true,
-      "name" : "Worker Insect",
-      "description" : "There is a creature that looks like a large, mutated ant.",
-      "health" : 8,
-      "attack" : 1,
-      "defense" : 0,
-      "dropCount" : 3,
-      "roomId" : "hall"
-    }, {
-      "xpvalue" : 15,
-      "alive" : true,
-      "name" : "Worker Insect",
-      "description" : "There is a creature that looks like a large, mutated ant.",
-      "health" : 8,
-      "attack" : 1,
-      "defense" : 0,
-      "dropCount" : 3,
-      "roomId" : "hall"
-    } ],
-    "terminalRecipes" : [ ]
-  }, {
-    "minEnemies" : 2,
-    "maxEnemies" : 4,
     "roomName" : "colony-approach",
     "roomTheme" : "OUTSKIRTS",
     "viewedCutScene" : true,
     "roomCutScene" : [ ],
-    "roomDescription" : "You step out onto the cracked roadway leading toward the distant colony walls.\nThe air is still, but the smell of decay hangs heavy......\nScattered along the route are the partially eaten remains of what used to be a military security team — armor torn open,\ngear strewn across the asphalt. Something attacked them recently.................High above, near the colony walls,\nlarge insect-like shapes drift lazily in the air, watching but not yet approaching.",
-    "roomItems" : [ {
-      "type" : "weapon",
-      "attackDamage" : 1,
-      "attackSpeed" : 0.0,
-      "name" : "A glizzy",
-      "weight" : 1.0,
-      "description" : "A hot dog?!? A glizzy.",
-      "heldDescription" : "....",
-      "baseDamage" : 1,
-      "bonusDamage" : 0
-    } ],
+    "roomDescription" : "You step out onto the cracked roadway leading toward the distant colony walls.\nThe air is still, but the smell of decay hangs heavy......\nScattered along the route are more partially eaten remains of what used to be a military security team — armor torn open,\ngear strewn across the asphalt. Something attacked them recently.................High above, near the colony walls,\nlarge insect-like shapes drift lazily in the air, watching but not yet approaching.",
+    "roomItems" : [ ],
     "roomExits" : {
       "south" : {
-        "target" : "hall",
+        "target" : "start",
         "locked" : false,
         "exitKeyId" : ""
       },
@@ -227,37 +161,7 @@
         "exitKeyId" : "treasureKey"
       }
     },
-    "roomEnemies" : [ {
-      "xpvalue" : 15,
-      "alive" : true,
-      "name" : "Worker Insect",
-      "description" : "There is a creature that looks like a large, mutated ant.",
-      "health" : 8,
-      "attack" : 1,
-      "defense" : 0,
-      "dropCount" : 3,
-      "roomId" : "colony-approach"
-    }, {
-      "xpvalue" : 15,
-      "alive" : true,
-      "name" : "Worker Insect",
-      "description" : "There is a creature that looks like a large, mutated ant.",
-      "health" : 8,
-      "attack" : 1,
-      "defense" : 0,
-      "dropCount" : 3,
-      "roomId" : "colony-approach"
-    }, {
-      "xpvalue" : 15,
-      "alive" : true,
-      "name" : "Worker Insect",
-      "description" : "There is a creature that looks like a large, mutated ant.",
-      "health" : 8,
-      "attack" : 1,
-      "defense" : 0,
-      "dropCount" : 3,
-      "roomId" : "colony-approach"
-    } ],
+    "roomEnemies" : [ ],
     "terminalRecipes" : [ ]
   }, {
     "minEnemies" : 0,
@@ -271,6 +175,7 @@
       "type" : "weapon",
       "attackDamage" : 0,
       "attackSpeed" : 0.0,
+      "extraDescription" : "",
       "name" : "riot baton",
       "weight" : 3.0,
       "description" : "A reinforced polymer baton used by colony security.",
@@ -279,13 +184,14 @@
       "bonusDamage" : 0
     }, {
       "type" : "weapon",
-      "attackDamage" : 3,
-      "attackSpeed" : 0.0,
-      "name" : "pipe",
-      "weight" : 3.0,
-      "description" : "You see a broken pipe.",
-      "heldDescription" : "This pipe is rusty",
-      "baseDamage" : 3,
+      "attackDamage" : 2,
+      "attackSpeed" : 2.0,
+      "extraDescription" : "",
+      "name" : "broken bottle",
+      "weight" : 1.0,
+      "description" : "A broken bottle. ",
+      "heldDescription" : "Feels like desperation..",
+      "baseDamage" : 2,
       "bonusDamage" : 2
     } ],
     "roomExits" : {
@@ -307,10 +213,21 @@
     "maxEnemies" : 5,
     "roomName" : "colony-wall",
     "roomTheme" : "OUTSKIRTS",
-    "viewedCutScene" : true,
+    "viewedCutScene" : false,
     "roomCutScene" : [ ],
     "roomDescription" : "You've reached the exterior walls, you are shocked at the state of affairs......\nNo signs of life, no sign of military personnel, no sign of anything.\nYou hear load bangs in the distances.",
-    "roomItems" : [ ],
+    "roomItems" : [ {
+      "type" : "weapon",
+      "attackDamage" : 3,
+      "attackSpeed" : 2.0,
+      "extraDescription" : "",
+      "name" : "pipe",
+      "weight" : 3.0,
+      "description" : "You see a pipe. ",
+      "heldDescription" : "This pipe is rusty.",
+      "baseDamage" : 3,
+      "bonusDamage" : 2
+    } ],
     "roomExits" : {
       "east" : {
         "target" : "Colony-Entrance",
@@ -353,6 +270,26 @@
       "defense" : 0,
       "dropCount" : 3,
       "roomId" : "colony-wall"
+    }, {
+      "xpvalue" : 15,
+      "alive" : true,
+      "name" : "Worker Insect",
+      "description" : "There is a creature that looks like a large, mutated ant.",
+      "health" : 8,
+      "attack" : 1,
+      "defense" : 0,
+      "dropCount" : 3,
+      "roomId" : "colony-wall"
+    }, {
+      "xpvalue" : 15,
+      "alive" : true,
+      "name" : "Worker Insect",
+      "description" : "There is a creature that looks like a large, mutated ant.",
+      "health" : 8,
+      "attack" : 1,
+      "defense" : 0,
+      "dropCount" : 3,
+      "roomId" : "colony-wall"
     } ],
     "terminalRecipes" : [ ]
   }, {
@@ -366,10 +303,11 @@
     "roomItems" : [ {
       "type" : "weapon",
       "attackDamage" : 5,
-      "attackSpeed" : 0.0,
-      "name" : "CrowBar",
+      "attackSpeed" : 2.0,
+      "extraDescription" : "",
+      "name" : "crowbar",
       "weight" : 2.0,
-      "description" : "A broken off piece of CrowBar is on the ground.",
+      "description" : "A crowbar is on the ground.",
       "heldDescription" : "Feels good for swinging!",
       "baseDamage" : 5,
       "bonusDamage" : 3
@@ -391,7 +329,17 @@
         "exitKeyId" : ""
       }
     },
-    "roomEnemies" : [ ],
+    "roomEnemies" : [ {
+      "xpvalue" : 20,
+      "alive" : true,
+      "name" : "Flying Carrion Creature",
+      "description" : "A large, flying creature is standing in the room.",
+      "health" : 12,
+      "attack" : 3,
+      "defense" : 1,
+      "dropCount" : 5,
+      "roomId" : "Colony-Entrance"
+    } ],
     "terminalRecipes" : [ ]
   }, {
     "minEnemies" : 1,
@@ -403,14 +351,27 @@
     "roomDescription" : "You walk into the building and find a stockpile of supplies. And a terminal crafting station. ",
     "roomItems" : [ {
       "type" : "weapon",
-      "attackDamage" : 5,
-      "attackSpeed" : 0.0,
-      "name" : "CrowBar",
+      "attackDamage" : 3,
+      "attackSpeed" : 1.0,
+      "extraDescription" : "It's a bit damaged. ",
+      "name" : "worn crowbar",
       "weight" : 2.0,
-      "description" : "A broken off piece of CrowBar is on the ground.",
-      "heldDescription" : "Feels good for swinging!",
-      "baseDamage" : 5,
-      "bonusDamage" : 3
+      "description" : "There is a worn crowbar. It's a bit damaged. ",
+      "heldDescription" : "Still usable.",
+      "baseDamage" : 3,
+      "bonusDamage" : 3,
+      "wrappedWeapon" : {
+        "type" : "weapon",
+        "attackDamage" : 5,
+        "attackSpeed" : 2.0,
+        "extraDescription" : "",
+        "name" : "crowbar",
+        "weight" : 2.0,
+        "description" : "A crowbar is on the ground.",
+        "heldDescription" : "Feels good for swinging!",
+        "baseDamage" : 5,
+        "bonusDamage" : 3
+      }
     } ],
     "roomExits" : {
       "west" : {
@@ -430,6 +391,7 @@
         "type" : "weapon",
         "attackDamage" : 0,
         "attackSpeed" : 0.0,
+        "extraDescription" : "",
         "name" : "plasma-cutter",
         "weight" : 3.0,
         "description" : "A plasma sword used for cutting.",

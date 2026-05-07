@@ -11,6 +11,7 @@ public class MilitaryWeapon extends RandWeapon {
         this.setHeldDescription("You see that the gun still has ammo.");
         this.setBaseDamage(5);
         this.setBonusDamage(3);
+        this.setAttackSpeed(2);
     }
 
     @Override

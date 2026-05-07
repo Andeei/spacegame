@@ -20,6 +20,7 @@ public class OutskirtsWeapon extends RandWeapon {
                 this.setHeldDescription("The rock fits well in your hand.");
                 this.setBaseDamage(2);
                 this.setBonusDamage(2);
+                this.setAttackSpeed(2);
                 break;
 
             case 1:
@@ -29,6 +30,7 @@ public class OutskirtsWeapon extends RandWeapon {
                 this.setHeldDescription("This pipe is rusty.");
                 this.setBaseDamage(3);
                 this.setBonusDamage(2);
+                this.setAttackSpeed(2);
                 break;
 
             case 2:
@@ -38,6 +40,7 @@ public class OutskirtsWeapon extends RandWeapon {
                 this.setHeldDescription("Feels like desperation..");
                 this.setBaseDamage(2);
                 this.setBonusDamage(2);
+                this.setAttackSpeed(2);
                 break;
 
             case 3:
@@ -47,6 +50,7 @@ public class OutskirtsWeapon extends RandWeapon {
                 this.setHeldDescription("....");
                 this.setBaseDamage(1);
                 this.setBonusDamage(0);
+                this.setAttackSpeed(2);
                 break;
         }
 

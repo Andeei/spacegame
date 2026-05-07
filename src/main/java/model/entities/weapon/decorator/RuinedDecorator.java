@@ -13,6 +13,7 @@ public class RuinedDecorator extends WeaponDecorator implements QualityDecorator
         this.setHeldDescription("It might not do as much.");
         this.setBaseDamage(wrappedWeapon.getBaseDamage());
         this.setBonusDamage(wrappedWeapon.getBonusDamage());
+        this.setAttackSpeed(1);
     }
 
     @Override

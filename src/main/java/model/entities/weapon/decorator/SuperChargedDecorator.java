@@ -14,6 +14,7 @@ public class SuperChargedDecorator extends WeaponDecorator {
         this.setHeldDescription("Even more power, for even more dubious reasons.");
         this.setBaseDamage(wrappedWeapon.getBaseDamage() * 2);
         this.setBonusDamage(wrappedWeapon.getBonusDamage() * 2 + 5);
+        this.setAttackSpeed(5);
     }
 
     @Override
