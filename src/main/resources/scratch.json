@@ -1,7 +1,7 @@
 {
   "rooms": [
     {
-      "roomName": "portal-room",
+      "roomName": "start",
       "roomTheme": "OUTSKIRTS",
       "viewedCutScene": false,
       "roomCutScene": [
