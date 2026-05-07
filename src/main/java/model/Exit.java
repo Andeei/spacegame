@@ -17,17 +17,14 @@ public class Exit implements Serializable {
     @JsonProperty("locked")
     // since most doors will probably not be locked hopefully this defaults
     // them to being unlocked
-    private boolean locked = false;
+    private boolean locked;
 
     // which key opens the door
     @JsonProperty("exitKeyId")
-    private String exitKeyId = "";
+    private String exitKeyId;
 
 
     public Exit() {
-        this.target = target;
-        this.locked = locked;
-        this.exitKeyId = exitKeyId;
     }
 
 

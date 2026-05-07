@@ -173,7 +173,7 @@ public class GameView {
                 try {
                     // wait time calculated based on num of characters
                     long waitTime = ((line.length() / 24) + 2) * 1000L;
-                    Thread.sleep(1);
+                    Thread.sleep(waitTime);
                 } catch (InterruptedException e) {
                     e.printStackTrace();
                 }

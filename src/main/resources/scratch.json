@@ -3,7 +3,7 @@
     {
       "roomName": "start",
       "roomTheme": "OUTSKIRTS",
-      "viewedCutScene": false,
+      "viewedCutScene": true,
       "roomCutScene": [
         "Date: 25 Jan. 42026",
         "You were resting in your cell when you heard the jangling of keys. An officer opens your door.",
@@ -80,7 +80,7 @@
     {
       "roomName": "colony-approach",
       "roomTheme": "OUTSKIRTS",
-      "roomDescription": "You step out onto the cracked roadway leading toward the distant colony walls.\nThe air is still, but the smell of decay hangs heavy......\nScattered along the route are more partially eaten remains of what used to be a military security team — armor torn open,\ngear strewn across the asphalt. Something attacked them recently.................High above, near the colony walls,\nlarge insect-like shapes drift lazily in the air, watching but not yet approaching.",
+      "roomDescription": "You step out onto the cracked roadway leading toward the distant colony walls in the north.\nThe air is still, but the smell of decay hangs heavy......\nScattered along the route are more partially eaten remains of what used to be a military security team — armor torn open,\ngear strewn across the asphalt. Something attacked them recently.................High above, near the colony walls,\nlarge insect-like shapes drift lazily in the air, watching but not yet approaching.\n\n\"I didn't know this moon had other living things on it... were they always here?\"\n",
       "weaponChance" : 100,
       "roomItems": [],
       "enemyChance" : 100,
@@ -94,47 +94,24 @@
         },
         "north": {
           "target": "colony-wall"
-        },
-        "east": {
-          "target": "security-checkpoint",
-          "locked": true,
-          "exitKeyId": "treasureKey"
-        }
-      }
-    },
-    {
-      "roomName": "security-checkpoint",
-      "roomTheme": "OUTSKIRTS",
-      "roomDescription": "You found the loot! Might be useful later!",
-      "weaponChance": 100,
-      "enemyChance": 0,
-      "minEnemies": 0,
-      "maxEnemies": 0,
-      "roomItems": [
-        {
-          "type": "weapon",
-          "name": "riot baton",
-          "weight": 3.0,
-          "description": "A reinforced polymer baton used by colony security.",
-          "heldDescription": "Solid and impact-ready.",
-          "baseDamage": 5
-        }
-      ],
-      "roomExits": {
-        "west": {
-          "target": "colony-approach"
-        },
-        "east": {
-          "target": "colony-walls"
         }
       }
     },
     {
       "roomName": "colony-wall",
       "roomTheme": "OUTSKIRTS",
-      "roomDescription": "You've reached the exterior walls, you are shocked at the state of affairs......\nNo signs of life, no sign of military personnel, no sign of anything.\nYou hear load bangs in the distances.",
+      "roomDescription": "You've reached the exterior walls, you are shocked at the state of affairs......\nUp close, the walls are worn, damaged, with missing chunks. You spot the entrance at the east part of the wall.\nLoud bangs can be heard in that direction.\nMore corpses are scattered around.",
       "weaponChance": 100,
-      "roomItems": [],
+      "roomItems": [
+        {
+          "type": "key",
+          "name": "ID card",
+          "weight": 0.2,
+          "description": "You bend down and see an identification card. General Wallace Cooper.",
+          "heldDescription": "A keycard for authorized personnel.",
+          "keyId": "checkpoint_keycard"
+        }
+      ],
       "enemyChance": 100,
       "minEnemies": 2,
       "maxEnemies": 5,
@@ -142,9 +119,9 @@
         "east": {
           "target": "Colony-Entrance",
           "locked": true,
-          "exitKeyId": "boss1Key"
+          "exitKeyId": "checkpoint_keycard"
         },
-        "west": {
+        "south": {
           "target": "colony-approach"
         }
       }
@@ -152,7 +129,7 @@
     {
       "roomName": "Colony-Entrance",
       "roomTheme": "COLONY",
-      "roomDescription": "You step in exhausted. You can see various buildings in the distance; dormitories to the east, and an supply building to the south. ",
+      "roomDescription": "From the entrance, you can see various buildings in the distance; dormitories to the east, and an supply building to the north. ",
       "weaponChance": 100,
       "roomItems": [],
       "enemyChance": 50,
@@ -160,12 +137,12 @@
       "maxEnemies": 2,
       "roomExits": {
         "east": {
-          "target": "Dormitories"
-        },
-        "west": {
-          "target": "colony-wall"
+          "target": "dormitories"
         },
         "south": {
+          "target": "colony-wall"
+        },
+        "north": {
           "target": "Supply-Building"
         }
       }
@@ -173,38 +150,75 @@
     {
       "roomName": "Supply-Building",
       "roomTheme": "COLONY",
-      "roomDescription": "You walk into the building and find a stockpile of supplies. And a terminal crafting station. ",
+      "roomDescription": "You walk into the building and find a stockpile of supplies and a [terminal] crafting station.",
       "weaponChance": 100,
       "enemyChance": 25,
       "minEnemies": 1,
       "maxEnemies": 2,
-      "roomItems": [],
+      "roomItems": [
+        {
+          "type": "armor",
+          "name": "aegis Helmet",
+          "weight": 4.0,
+          "description": "A reinforced combat aegis helmet.",
+          "heldDescription": "Feels protective.",
+          "defenseBonus": 4,
+          "slot": "HELMET"
+        }
+      ,
+        {
+          "type": "armor",
+          "name": "m-9 pressure suit",
+          "weight": 6.0,
+          "description": "A heavily reinforced EVA m-9 pressure suit adapted for combat.",
+          "heldDescription": "It's heavy.",
+          "defenseBonus": 5,
+          "slot": "SUIT"
+        },
+        {
+          "type": "armor",
+          "name": "respiratory mask",
+          "weight": 2.0,
+          "description": "A respiratory mask. Not very defensive.",
+          "heldDescription": "not much to it.",
+          "defenseBonus": 0,
+          "slot": "HELMET"
+        },
+        {
+          "type": "consumable",
+          "name": "nano-vial",
+          "weight": 0.5,
+          "description": "A health nano-vial filled with medical nanobots.",
+          "heldDescription": "Disposable vial heals 10 hp.",
+          "healingAmount": 10
+        }
+      ],
       "terminalRecipes": [
         {
-          "cost": 2,
+          "cost": 35,
           "item": {
             "type": "weapon",
-            "name": "plasma-cutter",
-            "weight": 3.0,
-            "description": "A plasma sword used for cutting.",
-            "heldDescription": "The sword hums and is warm to use",
-            "baseDamage" :  12
+            "name": "plasma arc lance",
+            "weight": 4.0,
+            "description": "A charged lance.",
+            "heldDescription": "It buzzes.",
+            "baseDamage" :  16
           }
         },
         {
-          "cost": 1,
+          "cost": 10,
           "item": {
             "type": "consumable",
-            "name": "nano-vial",
+            "name": "potent nano vial",
             "weight": 0.5,
-            "description": "A health vial filled with medical nanobots.",
-            "heldDescription": "Disposable vial heals 10 hp.",
-            "healingAmount": 10
+            "description": "A health vial filled with medical nanobots. It is especially effective.",
+            "heldDescription": "Disposable vial heals 17 hp.",
+            "healingAmount": 17
           }
         }
       ],
       "roomExits": {
-        "west": {
+        "south": {
           "target": "Colony-Entrance"
         },
         "east": {
@@ -212,6 +226,84 @@
         }
 
       }
+    },
+    {
+      "roomName": "dormitories",
+      "roomTheme": "COLONY",
+      "roomDescription": "Upon approaching the dormitories, you realize its infested with strange flying creatures.\nPeeking into one of the buildings, you see hexagonal structures with what looks to be eggs and larvae nested inside.\nYou stand up, and further north, you see the drilling area, with a strange yellow cloud around it.",
+      "roomItems": [],
+      "enemyChance": 100,
+      "minEnemies": 5,
+      "maxEnemies": 8,
+      "roomExits": {
+        "west": {
+          "target": "Supply-Building"
+        },
+        "south": {
+          "target": "colony-entrance"
+        },
+        "north": {
+          "target": "drilling-zone"
+        }
+      }
+    },
+    {
+      "roomName": "drilling-zone",
+      "roomTheme": "COLONY",
+      "roomDescription": "You start to approach the drilling zone, but notice corpses scattered around within the yellow fog.\nThey're wearing masks, but it doesn't look like it helped. There are strange fungal-looking growths on the bodies.\nYou look around, and see the military zone to the east, which should contain the log room.",
+      "roomItems": [],
+      "roomExits": {
+        "west": {
+          "target": "Supply-Building"
+        },
+        "south": {
+          "target": "dormitories"
+        },
+        "east": {
+          "target": "military-zone"
+        }
+      }
+    },
+    {
+      "roomName": "military-zone",
+      "roomTheme": "MILITARY",
+      "roomDescription": "Upon entering the military zone, you see zombie-like soldiers moving around.\nThey have the same fungal growths as the corpses from before, except, they seem less dead.\nJust beyond the group of infected soldiers, you see what looks to be the log room.",
+      "weaponChance": 100,
+      "enemyChance": 100,
+      "minEnemies": 3,
+      "maxEnemies": 4,
+      "roomItems": [],
+      "roomExits": {
+        "north": {
+          "target": "log-room"
+        }
+      }
+    },
+    {
+      "roomName": "log-room",
+      "roomTheme": "MILITARY",
+      "viewedCutScene": false,
+      "roomCutScene": [
+        "blah blah",
+        "yo"
+      ],
+      "roomDescription": "",
+      "roomItems": [],
+      "roomExits": {
+        "south": {
+          "target": "end"
+        }
+      }
+    },
+    {
+      "roomName": "end",
+      "roomTheme": "MILITARY",
+      "viewedCutScene": false,
+      "roomCutScene": [
+        "blah blah",
+        "yo"
+      ],
+      "roomDescription": "\nType \"exit\" to quit the game."
     }
   ]
 }

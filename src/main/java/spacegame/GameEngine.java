@@ -94,13 +94,13 @@ public enum GameEngine {
             }
             if (Set.of("exit", "quit", "esc").contains(input)) {
                 model.setQuitRequested(true);
+            } else {
+                // update current room
+                if (shouldRenderCurrentScreen) {
+                    renderCurrentScreen();
+                    controller.flushInput();
+                }
             }
-            // update current room
-            if (shouldRenderCurrentScreen) {
-                renderCurrentScreen();
-                controller.flushInput();
-            }
-
         }
     }
     // print description of current room

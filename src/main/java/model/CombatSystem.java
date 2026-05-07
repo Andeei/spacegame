@@ -11,7 +11,7 @@ public class CombatSystem {
         }
 
         // StringBuilder out = new StringBuilder();
-        System.out.println(("A wild") + (enemy.getName()) + (" appears!\n"));
+        System.out.println(("A wild ") + (enemy.getName()) + (" appears!\n"));
 
         boolean firstLoop = true;
 
