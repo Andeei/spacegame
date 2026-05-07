@@ -7,9 +7,11 @@
     <list default="true" id="b2f734ce-46a3-4962-8e63-ac61bdd88233" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/model/CombatSystem.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/CombatSystem.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/entities/weapon/ColonyWeapon.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/entities/weapon/ColonyWeapon.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/resources/saves/save.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/resources/saves/save.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/entities/enemy/Enemy.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/entities/enemy/Enemy.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/scratch.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/scratch.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/model/CombatSystem.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/CombatSystem.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/entities/enemy/Enemy.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/entities/enemy/Enemy.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/scratch.json" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/scratch.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

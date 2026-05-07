@@ -2,26 +2,26 @@
   "player" : {
     "equippedWeapon" : {
       "type" : "weapon",
-      "attackDamage" : 2,
+      "attackDamage" : 3,
       "attackSpeed" : 0.0,
-      "name" : "broken bottle",
-      "weight" : 1.0,
-      "description" : "It's sharp. A broken bottle.",
-      "heldDescription" : "Feels like desperation..",
-      "baseDamage" : 2,
+      "name" : "pipe",
+      "weight" : 3.0,
+      "description" : "You see a broken pipe.",
+      "heldDescription" : "This pipe is rusty",
+      "baseDamage" : 3,
       "bonusDamage" : 2
     },
     "equippedHelmet" : null,
     "equippedSuit" : null,
     "inventory" : [ {
       "type" : "weapon",
-      "attackDamage" : 2,
+      "attackDamage" : 3,
       "attackSpeed" : 0.0,
-      "name" : "broken bottle",
-      "weight" : 1.0,
-      "description" : "It's sharp. A broken bottle.",
-      "heldDescription" : "Feels like desperation..",
-      "baseDamage" : 2,
+      "name" : "pipe",
+      "weight" : 3.0,
+      "description" : "You see a broken pipe.",
+      "heldDescription" : "This pipe is rusty",
+      "baseDamage" : 3,
       "bonusDamage" : 2
     } ],
     "playerStats" : {
@@ -35,22 +35,22 @@
       "meleeDmg" : 0,
       "dodge" : 0
     },
-    "currentDescription" : "You've reached the exterior walls, you are shocked at the state of affairs......\nNo signs of life, no sign of military personnel, no sign of anything.\nYou hear load bangs in the distances.\n\nThere is a creature that looks like a large, mutated ant.\nThere is a creature that looks like a large, mutated ant.\nThere is a creature that looks like a large, mutated ant.\n",
-    "inventoryDisplay" : "Inventory:\n - broken bottle\n\nEquipped:\n - Weapon: broken bottle\n - Helmet: none\n - Suit: none\n",
+    "inventoryDisplay" : "Inventory:\n - pipe\n\nEquipped:\n - Weapon: pipe\n - Helmet: none\n - Suit: none\n",
+    "currentDescription" : "You've reached the exterior walls, you are shocked at the state of affairs......\nNo signs of life, no sign of military personnel, no sign of anything.\nYou hear load bangs in the distances.\nA hot dog?!? A glizzy.\nA security 'red-key-card' used to access the colony interior.\nA chunk of plastasteel\nA chunk of plastasteel\nA chunk of plastasteel\n\nNo enemies in this room.",
     "currentRoomName" : "colony-wall",
     "health" : 15,
     "baseAttack" : 1,
     "baseDefense" : 0,
     "XP" : 0,
     "playerActivity" : {
-      "kills" : 0,
+      "kills" : 1,
       "currencySpent" : 0
     },
     "achievementSystem" : {
       "achieves" : [ {
         "type" : "firstKill",
-        "earned" : false,
-        "newlyEarned" : true
+        "earned" : true,
+        "newlyEarned" : false
       }, {
         "type" : "spendTenCurrency",
         "earned" : false,
@@ -138,14 +138,14 @@
     "roomDescription" : "You are in a dark hallway with flickering torches.",
     "roomItems" : [ {
       "type" : "weapon",
-      "attackDamage" : 1,
+      "attackDamage" : 2,
       "attackSpeed" : 0.0,
-      "name" : "A glizzy",
+      "name" : "rock",
       "weight" : 1.0,
-      "description" : "A hot dog?!? A glizzy.",
-      "heldDescription" : "....",
-      "baseDamage" : 1,
-      "bonusDamage" : 0
+      "description" : "There's a rock.",
+      "heldDescription" : "The rock fits well in your hand.",
+      "baseDamage" : 2,
+      "bonusDamage" : 2
     } ],
     "roomExits" : {
       "south" : {
@@ -162,33 +162,51 @@
     "roomEnemies" : [ {
       "xpvalue" : 15,
       "alive" : true,
+      "idrops" : null,
       "name" : "Worker Insect",
       "description" : "There is a creature that looks like a large, mutated ant.",
       "health" : 8,
       "attack" : 1,
       "defense" : 0,
       "dropCount" : 3,
-      "roomId" : "hall"
+      "roomId" : "hall",
+      "drops" : null
     }, {
       "xpvalue" : 15,
       "alive" : true,
+      "idrops" : null,
       "name" : "Worker Insect",
       "description" : "There is a creature that looks like a large, mutated ant.",
       "health" : 8,
       "attack" : 1,
       "defense" : 0,
       "dropCount" : 3,
-      "roomId" : "hall"
+      "roomId" : "hall",
+      "drops" : null
     }, {
       "xpvalue" : 15,
       "alive" : true,
+      "idrops" : null,
       "name" : "Worker Insect",
       "description" : "There is a creature that looks like a large, mutated ant.",
       "health" : 8,
       "attack" : 1,
       "defense" : 0,
       "dropCount" : 3,
-      "roomId" : "hall"
+      "roomId" : "hall",
+      "drops" : null
+    }, {
+      "xpvalue" : 15,
+      "alive" : true,
+      "idrops" : null,
+      "name" : "Worker Insect",
+      "description" : "There is a creature that looks like a large, mutated ant.",
+      "health" : 8,
+      "attack" : 1,
+      "defense" : 0,
+      "dropCount" : 3,
+      "roomId" : "hall",
+      "drops" : null
     } ],
     "terminalRecipes" : [ ]
   }, {
@@ -199,17 +217,7 @@
     "viewedCutScene" : true,
     "roomCutScene" : [ ],
     "roomDescription" : "You step out onto the cracked roadway leading toward the distant colony walls.\nThe air is still, but the smell of decay hangs heavy......\nScattered along the route are the partially eaten remains of what used to be a military security team — armor torn open,\ngear strewn across the asphalt. Something attacked them recently.................High above, near the colony walls,\nlarge insect-like shapes drift lazily in the air, watching but not yet approaching.",
-    "roomItems" : [ {
-      "type" : "weapon",
-      "attackDamage" : 1,
-      "attackSpeed" : 0.0,
-      "name" : "A glizzy",
-      "weight" : 1.0,
-      "description" : "A hot dog?!? A glizzy.",
-      "heldDescription" : "....",
-      "baseDamage" : 1,
-      "bonusDamage" : 0
-    } ],
+    "roomItems" : [ ],
     "roomExits" : {
       "south" : {
         "target" : "hall",
@@ -230,33 +238,63 @@
     "roomEnemies" : [ {
       "xpvalue" : 15,
       "alive" : true,
+      "idrops" : null,
       "name" : "Worker Insect",
       "description" : "There is a creature that looks like a large, mutated ant.",
       "health" : 8,
       "attack" : 1,
       "defense" : 0,
       "dropCount" : 3,
-      "roomId" : "colony-approach"
+      "roomId" : "colony-approach",
+      "drops" : null
     }, {
       "xpvalue" : 15,
       "alive" : true,
+      "idrops" : null,
       "name" : "Worker Insect",
       "description" : "There is a creature that looks like a large, mutated ant.",
       "health" : 8,
       "attack" : 1,
       "defense" : 0,
       "dropCount" : 3,
-      "roomId" : "colony-approach"
+      "roomId" : "colony-approach",
+      "drops" : null
     }, {
       "xpvalue" : 15,
       "alive" : true,
+      "idrops" : null,
       "name" : "Worker Insect",
       "description" : "There is a creature that looks like a large, mutated ant.",
       "health" : 8,
       "attack" : 1,
       "defense" : 0,
       "dropCount" : 3,
-      "roomId" : "colony-approach"
+      "roomId" : "colony-approach",
+      "drops" : null
+    }, {
+      "xpvalue" : 15,
+      "alive" : true,
+      "idrops" : null,
+      "name" : "Worker Insect",
+      "description" : "There is a creature that looks like a large, mutated ant.",
+      "health" : 8,
+      "attack" : 1,
+      "defense" : 0,
+      "dropCount" : 3,
+      "roomId" : "colony-approach",
+      "drops" : null
+    }, {
+      "xpvalue" : 15,
+      "alive" : true,
+      "idrops" : null,
+      "name" : "Worker Insect",
+      "description" : "There is a creature that looks like a large, mutated ant.",
+      "health" : 8,
+      "attack" : 1,
+      "defense" : 0,
+      "dropCount" : 3,
+      "roomId" : "colony-approach",
+      "drops" : null
     } ],
     "terminalRecipes" : [ ]
   }, {
@@ -310,12 +348,47 @@
     "viewedCutScene" : true,
     "roomCutScene" : [ ],
     "roomDescription" : "You've reached the exterior walls, you are shocked at the state of affairs......\nNo signs of life, no sign of military personnel, no sign of anything.\nYou hear load bangs in the distances.",
-    "roomItems" : [ ],
+    "roomItems" : [ {
+      "type" : "weapon",
+      "attackDamage" : 1,
+      "attackSpeed" : 0.0,
+      "name" : "A glizzy",
+      "weight" : 1.0,
+      "description" : "A hot dog?!? A glizzy.",
+      "heldDescription" : "....",
+      "baseDamage" : 1,
+      "bonusDamage" : 0
+    }, {
+      "type" : "key",
+      "name" : "red-key-card",
+      "weight" : 0.1,
+      "description" : "A security 'red-key-card' used to access the colony interior.",
+      "heldDescription" : "A cracked but functional keycard with faded military markings. A child's photo is on the back..",
+      "keyId" : null
+    }, {
+      "type" : "misc",
+      "name" : "plastasteel",
+      "weight" : 0.1,
+      "description" : "A chunk of plastasteel",
+      "heldDescription" : "Highly durable space material."
+    }, {
+      "type" : "misc",
+      "name" : "plastasteel",
+      "weight" : 0.1,
+      "description" : "A chunk of plastasteel",
+      "heldDescription" : "Highly durable space material."
+    }, {
+      "type" : "misc",
+      "name" : "plastasteel",
+      "weight" : 0.1,
+      "description" : "A chunk of plastasteel",
+      "heldDescription" : "Highly durable space material."
+    } ],
     "roomExits" : {
       "east" : {
         "target" : "Colony-Entrance",
         "locked" : true,
-        "exitKeyId" : "boss1Key"
+        "exitKeyId" : "red-key-card"
       },
       "west" : {
         "target" : "colony-approach",
@@ -323,53 +396,23 @@
         "exitKeyId" : ""
       }
     },
-    "roomEnemies" : [ {
-      "xpvalue" : 15,
-      "alive" : true,
-      "name" : "Worker Insect",
-      "description" : "There is a creature that looks like a large, mutated ant.",
-      "health" : 8,
-      "attack" : 1,
-      "defense" : 0,
-      "dropCount" : 3,
-      "roomId" : "colony-wall"
-    }, {
-      "xpvalue" : 15,
-      "alive" : true,
-      "name" : "Worker Insect",
-      "description" : "There is a creature that looks like a large, mutated ant.",
-      "health" : 8,
-      "attack" : 1,
-      "defense" : 0,
-      "dropCount" : 3,
-      "roomId" : "colony-wall"
-    }, {
-      "xpvalue" : 15,
-      "alive" : true,
-      "name" : "Worker Insect",
-      "description" : "There is a creature that looks like a large, mutated ant.",
-      "health" : 8,
-      "attack" : 1,
-      "defense" : 0,
-      "dropCount" : 3,
-      "roomId" : "colony-wall"
-    } ],
+    "roomEnemies" : [ ],
     "terminalRecipes" : [ ]
   }, {
     "minEnemies" : 1,
     "maxEnemies" : 2,
     "roomName" : "Colony-Entrance",
     "roomTheme" : "COLONY",
-    "viewedCutScene" : false,
+    "viewedCutScene" : true,
     "roomCutScene" : [ ],
     "roomDescription" : "You step in exhausted. You can see various buildings in the distance; dormitories to the east, and an supply building to the south. ",
     "roomItems" : [ {
       "type" : "weapon",
       "attackDamage" : 5,
       "attackSpeed" : 0.0,
-      "name" : "CrowBar",
+      "name" : "crowbar",
       "weight" : 2.0,
-      "description" : "A broken off piece of CrowBar is on the ground.",
+      "description" : "A broken off piece of crowbar is on the ground.",
       "heldDescription" : "Feels good for swinging!",
       "baseDamage" : 5,
       "bonusDamage" : 3
@@ -405,9 +448,9 @@
       "type" : "weapon",
       "attackDamage" : 5,
       "attackSpeed" : 0.0,
-      "name" : "CrowBar",
+      "name" : "crowbar",
       "weight" : 2.0,
-      "description" : "A broken off piece of CrowBar is on the ground.",
+      "description" : "A broken off piece of crowbar is on the ground.",
       "heldDescription" : "Feels good for swinging!",
       "baseDamage" : 5,
       "bonusDamage" : 3
@@ -424,7 +467,31 @@
         "exitKeyId" : ""
       }
     },
-    "roomEnemies" : [ ],
+    "roomEnemies" : [ {
+      "xpvalue" : 20,
+      "alive" : true,
+      "idrops" : null,
+      "name" : "Flying Carrion Creature",
+      "description" : "A large, flying creature is standing in the room.",
+      "health" : 12,
+      "attack" : 3,
+      "defense" : 1,
+      "dropCount" : 5,
+      "roomId" : "Supply-Building",
+      "drops" : null
+    }, {
+      "xpvalue" : 20,
+      "alive" : true,
+      "idrops" : null,
+      "name" : "Flying Carrion Creature",
+      "description" : "A large, flying creature is standing in the room.",
+      "health" : 12,
+      "attack" : 3,
+      "defense" : 1,
+      "dropCount" : 5,
+      "roomId" : "Supply-Building",
+      "drops" : null
+    } ],
     "terminalRecipes" : [ {
       "item" : {
         "type" : "weapon",
