@@ -25,7 +25,7 @@
         "In front of you is a glowing portal. Although humanity has made many advances in space-travel, \nyou and the rest of the public were told that portals were an impossible concept to actualize.",
         "You enter the portal."
       ],
-      "roomDescription": "You are in a dark room with a glowing [terminal] in a corner.",
+      "roomDescription": "You are in a dark room with a glowing [terminal] in a corner.\nThe portal you entered hums behind you.\nYou spot a pile of dead military personnel near the exit.\nThe bodies are in rough shape, but you might be able to salvage some armour.",
       "terminalRecipes": [
         {
           "cost": 2,
@@ -52,25 +52,10 @@
       ],
       "roomItems": [
         {
-          "type": "misc",
-          "name": "lamp",
-          "weight": 2.0,
-          "description": "There is an old rusty lamp here.",
-          "heldDescription": "It sounds like there is some oil left"
-        },
-        {
-          "type": "key",
-          "name": "key",
-          "weight": 1.0,
-          "description": "There is a shiny key on the ground here.",
-          "heldDescription": "A small gold key",
-          "keyId": "treasureKey"
-        },
-        {
           "type": "armor",
           "name": "bump helmet",
           "weight": 3.0,
-          "description": "A bump helmet.",
+          "description": "One soldier is two-thirds missing but still has his bump helmet.",
           "heldDescription": "Feels protective.",
           "defenseBonus": 2,
           "slot": "HELMET"
@@ -80,34 +65,13 @@
           "type": "armor",
           "name": "kevlar suit",
           "weight": 2.0,
-          "description": "A kevlar suit.",
+          "description": "A soldier is missing his head but left behind a kevlar suit.",
           "heldDescription": "Feels warm.",
           "defenseBonus": 1,
           "slot": "SUIT"
         }
       ],
       "roomExits": {
-        "north": {
-          "target": "hall"
-        }
-      }
-    },
-    {
-      "roomName": "hall",
-      "roomTheme": "OUTSKIRTS",
-      "roomDescription": "You are in a dark hallway with flickering torches.",
-      "weaponChance" : 100,
-      "roomItems": [],
-      "enemyChance" : 100,
-      "minEnemies": 1,
-      "maxEnemies": 3,
-      "roomEnemies": [
-
-      ],
-      "roomExits": {
-        "south": {
-          "target": "start"
-        },
         "north": {
           "target": "colony-approach"
         }
@@ -116,18 +80,17 @@
     {
       "roomName": "colony-approach",
       "roomTheme": "OUTSKIRTS",
-      "roomDescription": "You step out onto the cracked roadway leading toward the distant colony walls.\nThe air is still, but the smell of decay hangs heavy......\nScattered along the route are the partially eaten remains of what used to be a military security team — armor torn open,\ngear strewn across the asphalt. Something attacked them recently.................High above, near the colony walls,\nlarge insect-like shapes drift lazily in the air, watching but not yet approaching.",
+      "roomDescription": "You step out onto the cracked roadway leading toward the distant colony walls.\nThe air is still, but the smell of decay hangs heavy......\nScattered along the route are more partially eaten remains of what used to be a military security team — armor torn open,\ngear strewn across the asphalt. Something attacked them recently.................High above, near the colony walls,\nlarge insect-like shapes drift lazily in the air, watching but not yet approaching.",
       "weaponChance" : 100,
       "roomItems": [],
       "enemyChance" : 100,
-      "minEnemies": 2,
-      "maxEnemies": 4,
-
+      "minEnemies": 1,
+      "maxEnemies": 3,
 
       "roomEnemies": [],
       "roomExits": {
         "south": {
-          "target": "hall"
+          "target": "start"
         },
         "north": {
           "target": "colony-wall"

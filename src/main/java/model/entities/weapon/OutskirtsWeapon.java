@@ -16,42 +16,47 @@ public class OutskirtsWeapon extends RandWeapon {
             case 0:
                 this.setName("rock");
                 this.setWeight(1.0f);
-                this.setDescription("There's a rock.");
+                this.setDescription("There's a " + this.getName() + ". ");
                 this.setHeldDescription("The rock fits well in your hand.");
                 this.setBaseDamage(2);
                 this.setBonusDamage(2);
+                this.setAttackSpeed(2);
                 break;
 
             case 1:
                 this.setName("pipe");
                 this.setWeight(3.0f);
-                this.setDescription("You see a broken pipe.");
-                this.setHeldDescription("This pipe is rusty");
+                this.setDescription("You see a " + this.getName() + ". ");
+                this.setHeldDescription("This pipe is rusty.");
                 this.setBaseDamage(3);
                 this.setBonusDamage(2);
+                this.setAttackSpeed(2);
                 break;
 
             case 2:
                 this.setName("broken bottle");
                 this.setWeight(1.0f);
-                this.setDescription("It's sharp. A broken bottle.");
+                this.setDescription("A " + this.getName() + ". ");
                 this.setHeldDescription("Feels like desperation..");
                 this.setBaseDamage(2);
                 this.setBonusDamage(2);
+                this.setAttackSpeed(2);
                 break;
 
             case 3:
-                this.setName("A glizzy");
+                this.setName("glizzy");
                 this.setWeight(1.0f);
-                this.setDescription("A hot dog?!? A glizzy.");
+                this.setDescription("A hot dog?!? A " + this.getName() + ". ");
                 this.setHeldDescription("....");
                 this.setBaseDamage(1);
                 this.setBonusDamage(0);
+                this.setAttackSpeed(2);
                 break;
         }
 
     }
 
+    @Override
     public int getAttackDamage() {
         int MIN_ATTACK = this.getBaseDamage();
         int MAX_ATTACK = this.getBaseDamage() + this.getBonusDamage();

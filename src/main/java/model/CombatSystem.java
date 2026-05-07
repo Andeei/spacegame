@@ -33,7 +33,7 @@ public class CombatSystem {
             int enemyAttackMs = 2100;
 
             // Apply player damage to enemy
-            if (!firstLoop && playerAttackMs == 0) {
+            if (!firstLoop && (now % playerAttackMs) == 0) {
                 int playerDamage = player.calculateDamage(enemy);
                 enemy.takeDamage(playerDamage);
                 // System.out.println("now: " + now);
@@ -97,7 +97,7 @@ public class CombatSystem {
             }
 
             // Apply enemy damage to player
-            if (!firstLoop && now % enemyAttackMs == 0) {
+            if (!firstLoop && (now % enemyAttackMs) == 0) {
 
                 // System.out.println("now: " + now);
                 int enemyDamage = enemy.getAttackValue();
@@ -116,7 +116,7 @@ public class CombatSystem {
             }
 
             // first loop complete
-            if (firstLoop) {
+            if (firstLoop && now > 0) {
                 firstLoop = false;
             }
 

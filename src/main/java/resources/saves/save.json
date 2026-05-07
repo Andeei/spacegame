@@ -1,27 +1,18 @@
 {
   "player" : {
-    "equippedWeapon" : {
-      "type" : "weapon",
-      "attackDamage" : 3,
-      "attackSpeed" : 0.0,
-      "name" : "pipe",
-      "weight" : 3.0,
-      "description" : "You see a broken pipe.",
-      "heldDescription" : "This pipe is rusty",
-      "baseDamage" : 3,
-      "bonusDamage" : 2
-    },
+    "equippedWeapon" : null,
     "equippedHelmet" : null,
     "equippedSuit" : null,
     "inventory" : [ {
       "type" : "weapon",
-      "attackDamage" : 3,
-      "attackSpeed" : 0.0,
-      "name" : "pipe",
-      "weight" : 3.0,
-      "description" : "You see a broken pipe.",
-      "heldDescription" : "This pipe is rusty",
-      "baseDamage" : 3,
+      "attackDamage" : 2,
+      "attackSpeed" : 2.0,
+      "extraDescription" : "",
+      "name" : "rock",
+      "weight" : 1.0,
+      "description" : "There's a rock. ",
+      "heldDescription" : "The rock fits well in your hand.",
+      "baseDamage" : 2,
       "bonusDamage" : 2
     } ],
     "playerStats" : {
@@ -35,22 +26,22 @@
       "meleeDmg" : 0,
       "dodge" : 0
     },
-    "inventoryDisplay" : "Inventory:\n - pipe\n\nEquipped:\n - Weapon: pipe\n - Helmet: none\n - Suit: none\n",
-    "currentDescription" : "You've reached the exterior walls, you are shocked at the state of affairs......\nNo signs of life, no sign of military personnel, no sign of anything.\nYou hear load bangs in the distances.\nA hot dog?!? A glizzy.\nA security 'red-key-card' used to access the colony interior.\nA chunk of plastasteel\nA chunk of plastasteel\nA chunk of plastasteel\n\nNo enemies in this room.",
-    "currentRoomName" : "colony-wall",
+    "inventoryDisplay" : "Inventory:\n - rock\n\nEquipped:\n - Weapon: none\n - Helmet: none\n - Suit: none\n",
+    "currentDescription" : "You step out onto the cracked roadway leading toward the distant colony walls.\nThe air is still, but the smell of decay hangs heavy......\nScattered along the route are more partially eaten remains of what used to be a military security team — armor torn open,\ngear strewn across the asphalt. Something attacked them recently.................High above, near the colony walls,\nlarge insect-like shapes drift lazily in the air, watching but not yet approaching.\n\nThere is a creature that looks like a large, mutated ant.\n",
+    "currentRoomName" : "colony-approach",
     "health" : 15,
     "baseAttack" : 1,
     "baseDefense" : 0,
     "XP" : 0,
     "playerActivity" : {
-      "kills" : 1,
+      "kills" : 0,
       "currencySpent" : 0
     },
     "achievementSystem" : {
       "achieves" : [ {
         "type" : "firstKill",
-        "earned" : true,
-        "newlyEarned" : false
+        "earned" : false,
+        "newlyEarned" : true
       }, {
         "type" : "spendTenCurrency",
         "earned" : false,
@@ -65,25 +56,12 @@
     "roomTheme" : "OUTSKIRTS",
     "viewedCutScene" : true,
     "roomCutScene" : [ ],
-    "roomDescription" : "You are in a dark room with a glowing [terminal] in a corner.",
+    "roomDescription" : "You are in a dark room with a glowing [terminal] in a corner.\nThe portal you entered hums behind you.\nYou spot a pile of dead military personnel near the exit.\nThe bodies are in rough shape, but you might be able to salvage some armour.",
     "roomItems" : [ {
-      "type" : "misc",
-      "name" : "lamp",
-      "weight" : 2.0,
-      "description" : "There is an old rusty lamp here.",
-      "heldDescription" : "It sounds like there is some oil left"
-    }, {
-      "type" : "key",
-      "name" : "key",
-      "weight" : 1.0,
-      "description" : "There is a shiny key on the ground here.",
-      "heldDescription" : "A small gold key",
-      "keyId" : "treasureKey"
-    }, {
       "type" : "armor",
       "name" : "bump helmet",
       "weight" : 3.0,
-      "description" : "A bump helmet.",
+      "description" : "One soldier is two-thirds missing but still has his bump helmet.",
       "heldDescription" : "Feels protective.",
       "defenseBonus" : 2,
       "slot" : "HELMET"
@@ -91,14 +69,14 @@
       "type" : "armor",
       "name" : "kevlar suit",
       "weight" : 2.0,
-      "description" : "A kevlar suit.",
+      "description" : "A soldier is missing his head but left behind a kevlar suit.",
       "heldDescription" : "Feels warm.",
       "defenseBonus" : 1,
       "slot" : "SUIT"
     } ],
     "roomExits" : {
       "north" : {
-        "target" : "hall",
+        "target" : "colony-approach",
         "locked" : false,
         "exitKeyId" : ""
       }
@@ -109,6 +87,7 @@
         "type" : "weapon",
         "attackDamage" : 0,
         "attackSpeed" : 0.0,
+        "extraDescription" : "",
         "name" : "plasma-cutter",
         "weight" : 3.0,
         "description" : "A plasma sword used for cutting.",
@@ -131,96 +110,15 @@
   }, {
     "minEnemies" : 1,
     "maxEnemies" : 3,
-    "roomName" : "hall",
-    "roomTheme" : "OUTSKIRTS",
-    "viewedCutScene" : true,
-    "roomCutScene" : [ ],
-    "roomDescription" : "You are in a dark hallway with flickering torches.",
-    "roomItems" : [ {
-      "type" : "weapon",
-      "attackDamage" : 2,
-      "attackSpeed" : 0.0,
-      "name" : "rock",
-      "weight" : 1.0,
-      "description" : "There's a rock.",
-      "heldDescription" : "The rock fits well in your hand.",
-      "baseDamage" : 2,
-      "bonusDamage" : 2
-    } ],
-    "roomExits" : {
-      "south" : {
-        "target" : "start",
-        "locked" : false,
-        "exitKeyId" : ""
-      },
-      "north" : {
-        "target" : "colony-approach",
-        "locked" : false,
-        "exitKeyId" : ""
-      }
-    },
-    "roomEnemies" : [ {
-      "xpvalue" : 15,
-      "alive" : true,
-      "idrops" : null,
-      "name" : "Worker Insect",
-      "description" : "There is a creature that looks like a large, mutated ant.",
-      "health" : 8,
-      "attack" : 1,
-      "defense" : 0,
-      "dropCount" : 3,
-      "roomId" : "hall",
-      "drops" : null
-    }, {
-      "xpvalue" : 15,
-      "alive" : true,
-      "idrops" : null,
-      "name" : "Worker Insect",
-      "description" : "There is a creature that looks like a large, mutated ant.",
-      "health" : 8,
-      "attack" : 1,
-      "defense" : 0,
-      "dropCount" : 3,
-      "roomId" : "hall",
-      "drops" : null
-    }, {
-      "xpvalue" : 15,
-      "alive" : true,
-      "idrops" : null,
-      "name" : "Worker Insect",
-      "description" : "There is a creature that looks like a large, mutated ant.",
-      "health" : 8,
-      "attack" : 1,
-      "defense" : 0,
-      "dropCount" : 3,
-      "roomId" : "hall",
-      "drops" : null
-    }, {
-      "xpvalue" : 15,
-      "alive" : true,
-      "idrops" : null,
-      "name" : "Worker Insect",
-      "description" : "There is a creature that looks like a large, mutated ant.",
-      "health" : 8,
-      "attack" : 1,
-      "defense" : 0,
-      "dropCount" : 3,
-      "roomId" : "hall",
-      "drops" : null
-    } ],
-    "terminalRecipes" : [ ]
-  }, {
-    "minEnemies" : 2,
-    "maxEnemies" : 4,
     "roomName" : "colony-approach",
     "roomTheme" : "OUTSKIRTS",
     "viewedCutScene" : true,
     "roomCutScene" : [ ],
-    "roomDescription" : "You step out onto the cracked roadway leading toward the distant colony walls.\nThe air is still, but the smell of decay hangs heavy......\nScattered along the route are the partially eaten remains of what used to be a military security team — armor torn open,\ngear strewn across the asphalt. Something attacked them recently.................High above, near the colony walls,\nlarge insect-like shapes drift lazily in the air, watching but not yet approaching.",
+    "roomDescription" : "You step out onto the cracked roadway leading toward the distant colony walls.\nThe air is still, but the smell of decay hangs heavy......\nScattered along the route are more partially eaten remains of what used to be a military security team — armor torn open,\ngear strewn across the asphalt. Something attacked them recently.................High above, near the colony walls,\nlarge insect-like shapes drift lazily in the air, watching but not yet approaching.",
     "roomItems" : [ ],
     "roomExits" : {
       "south" : {
-        "target" : "hall",
+        "target" : "start",
         "locked" : false,
         "exitKeyId" : ""
       },
@@ -247,54 +145,6 @@
       "dropCount" : 3,
       "roomId" : "colony-approach",
       "drops" : null
-    }, {
-      "xpvalue" : 15,
-      "alive" : true,
-      "idrops" : null,
-      "name" : "Worker Insect",
-      "description" : "There is a creature that looks like a large, mutated ant.",
-      "health" : 8,
-      "attack" : 1,
-      "defense" : 0,
-      "dropCount" : 3,
-      "roomId" : "colony-approach",
-      "drops" : null
-    }, {
-      "xpvalue" : 15,
-      "alive" : true,
-      "idrops" : null,
-      "name" : "Worker Insect",
-      "description" : "There is a creature that looks like a large, mutated ant.",
-      "health" : 8,
-      "attack" : 1,
-      "defense" : 0,
-      "dropCount" : 3,
-      "roomId" : "colony-approach",
-      "drops" : null
-    }, {
-      "xpvalue" : 15,
-      "alive" : true,
-      "idrops" : null,
-      "name" : "Worker Insect",
-      "description" : "There is a creature that looks like a large, mutated ant.",
-      "health" : 8,
-      "attack" : 1,
-      "defense" : 0,
-      "dropCount" : 3,
-      "roomId" : "colony-approach",
-      "drops" : null
-    }, {
-      "xpvalue" : 15,
-      "alive" : true,
-      "idrops" : null,
-      "name" : "Worker Insect",
-      "description" : "There is a creature that looks like a large, mutated ant.",
-      "health" : 8,
-      "attack" : 1,
-      "defense" : 0,
-      "dropCount" : 3,
-      "roomId" : "colony-approach",
-      "drops" : null
     } ],
     "terminalRecipes" : [ ]
   }, {
@@ -309,6 +159,7 @@
       "type" : "weapon",
       "attackDamage" : 0,
       "attackSpeed" : 0.0,
+      "extraDescription" : "",
       "name" : "riot baton",
       "weight" : 3.0,
       "description" : "A reinforced polymer baton used by colony security.",
@@ -318,13 +169,26 @@
     }, {
       "type" : "weapon",
       "attackDamage" : 3,
-      "attackSpeed" : 0.0,
-      "name" : "pipe",
+      "attackSpeed" : 2.0,
+      "extraDescription" : "It combusts randomly. ",
+      "name" : "combustible pipe",
       "weight" : 3.0,
-      "description" : "You see a broken pipe.",
-      "heldDescription" : "This pipe is rusty",
+      "description" : "There is a combustible pipe. It combusts randomly. ",
+      "heldDescription" : "The combustion hurt a little.",
       "baseDamage" : 3,
-      "bonusDamage" : 2
+      "bonusDamage" : 4,
+      "wrappedWeapon" : {
+        "type" : "weapon",
+        "attackDamage" : 3,
+        "attackSpeed" : 2.0,
+        "extraDescription" : "",
+        "name" : "pipe",
+        "weight" : 3.0,
+        "description" : "You see a pipe. ",
+        "heldDescription" : "This pipe is rusty.",
+        "baseDamage" : 3,
+        "bonusDamage" : 2
+      }
     } ],
     "roomExits" : {
       "west" : {
@@ -345,44 +209,32 @@
     "maxEnemies" : 5,
     "roomName" : "colony-wall",
     "roomTheme" : "OUTSKIRTS",
-    "viewedCutScene" : true,
+    "viewedCutScene" : false,
     "roomCutScene" : [ ],
     "roomDescription" : "You've reached the exterior walls, you are shocked at the state of affairs......\nNo signs of life, no sign of military personnel, no sign of anything.\nYou hear load bangs in the distances.",
     "roomItems" : [ {
       "type" : "weapon",
       "attackDamage" : 1,
-      "attackSpeed" : 0.0,
-      "name" : "A glizzy",
+      "attackSpeed" : 1.0,
+      "extraDescription" : "It's in bad shape. ",
+      "name" : "ruined broken bottle",
       "weight" : 1.0,
-      "description" : "A hot dog?!? A glizzy.",
-      "heldDescription" : "....",
-      "baseDamage" : 1,
-      "bonusDamage" : 0
-    }, {
-      "type" : "key",
-      "name" : "red-key-card",
-      "weight" : 0.1,
-      "description" : "A security 'red-key-card' used to access the colony interior.",
-      "heldDescription" : "A cracked but functional keycard with faded military markings. A child's photo is on the back..",
-      "keyId" : null
-    }, {
-      "type" : "misc",
-      "name" : "plastasteel",
-      "weight" : 0.1,
-      "description" : "A chunk of plastasteel",
-      "heldDescription" : "Highly durable space material."
-    }, {
-      "type" : "misc",
-      "name" : "plastasteel",
-      "weight" : 0.1,
-      "description" : "A chunk of plastasteel",
-      "heldDescription" : "Highly durable space material."
-    }, {
-      "type" : "misc",
-      "name" : "plastasteel",
-      "weight" : 0.1,
-      "description" : "A chunk of plastasteel",
-      "heldDescription" : "Highly durable space material."
+      "description" : "There is a ruined broken bottle. It's in bad shape. ",
+      "heldDescription" : "It might not do as much.",
+      "baseDamage" : 2,
+      "bonusDamage" : 2,
+      "wrappedWeapon" : {
+        "type" : "weapon",
+        "attackDamage" : 2,
+        "attackSpeed" : 2.0,
+        "extraDescription" : "",
+        "name" : "broken bottle",
+        "weight" : 1.0,
+        "description" : "A broken bottle. ",
+        "heldDescription" : "Feels like desperation..",
+        "baseDamage" : 2,
+        "bonusDamage" : 2
+      }
     } ],
     "roomExits" : {
       "east" : {
@@ -396,26 +248,65 @@
         "exitKeyId" : ""
       }
     },
-    "roomEnemies" : [ ],
+    "roomEnemies" : [ {
+      "alive" : true,
+      "idrops" : [ {
+        "type" : "key",
+        "name" : "red-key-card",
+        "weight" : 0.1,
+        "description" : "A security 'red-key-card' used to access the colony interior.",
+        "heldDescription" : "A cracked but functional keycard with faded military markings. A child's photo is on the back..",
+        "keyId" : null
+      } ],
+      "xpvalue" : 0,
+      "name" : "Arc-Hornet",
+      "description" : "A serious security drone. Seems to be in a state of panic. ",
+      "health" : 8,
+      "attack" : 3,
+      "defense" : 1,
+      "dropCount" : 3,
+      "roomId" : "colony-wall",
+      "drops" : [ {
+        "type" : "key",
+        "name" : "red-key-card",
+        "weight" : 0.1,
+        "description" : "A security 'red-key-card' used to access the colony interior.",
+        "heldDescription" : "A cracked but functional keycard with faded military markings. A child's photo is on the back..",
+        "keyId" : null
+      } ]
+    } ],
     "terminalRecipes" : [ ]
   }, {
     "minEnemies" : 1,
     "maxEnemies" : 2,
     "roomName" : "Colony-Entrance",
     "roomTheme" : "COLONY",
-    "viewedCutScene" : true,
+    "viewedCutScene" : false,
     "roomCutScene" : [ ],
     "roomDescription" : "You step in exhausted. You can see various buildings in the distance; dormitories to the east, and an supply building to the south. ",
     "roomItems" : [ {
       "type" : "weapon",
       "attackDamage" : 5,
-      "attackSpeed" : 0.0,
-      "name" : "crowbar",
+      "attackSpeed" : 1.0,
+      "extraDescription" : "It's unusually cold. ",
+      "name" : "cryo crowbar",
       "weight" : 2.0,
-      "description" : "A broken off piece of crowbar is on the ground.",
-      "heldDescription" : "Feels good for swinging!",
+      "description" : "There is a cryo crowbar. It's unusually cold. ",
+      "heldDescription" : "Holding it stiffens your hand.",
       "baseDamage" : 5,
-      "bonusDamage" : 3
+      "bonusDamage" : 7,
+      "wrappedWeapon" : {
+        "type" : "weapon",
+        "attackDamage" : 5,
+        "attackSpeed" : 2.0,
+        "extraDescription" : "",
+        "name" : "crowbar",
+        "weight" : 2.0,
+        "description" : "A crowbar is on the ground.",
+        "heldDescription" : "Feels good for swinging!",
+        "baseDamage" : 5,
+        "bonusDamage" : 3
+      }
     } ],
     "roomExits" : {
       "east" : {
@@ -434,7 +325,31 @@
         "exitKeyId" : ""
       }
     },
-    "roomEnemies" : [ ],
+    "roomEnemies" : [ {
+      "xpvalue" : 20,
+      "alive" : true,
+      "idrops" : null,
+      "name" : "Flying Carrion Creature",
+      "description" : "A large, flying creature is standing in the room.",
+      "health" : 12,
+      "attack" : 3,
+      "defense" : 1,
+      "dropCount" : 5,
+      "roomId" : "Colony-Entrance",
+      "drops" : null
+    }, {
+      "xpvalue" : 20,
+      "alive" : true,
+      "idrops" : null,
+      "name" : "Flying Carrion Creature",
+      "description" : "A large, flying creature is standing in the room.",
+      "health" : 12,
+      "attack" : 3,
+      "defense" : 1,
+      "dropCount" : 5,
+      "roomId" : "Colony-Entrance",
+      "drops" : null
+    } ],
     "terminalRecipes" : [ ]
   }, {
     "minEnemies" : 1,
@@ -447,10 +362,11 @@
     "roomItems" : [ {
       "type" : "weapon",
       "attackDamage" : 5,
-      "attackSpeed" : 0.0,
+      "attackSpeed" : 2.0,
+      "extraDescription" : "",
       "name" : "crowbar",
       "weight" : 2.0,
-      "description" : "A broken off piece of crowbar is on the ground.",
+      "description" : "A crowbar is on the ground.",
       "heldDescription" : "Feels good for swinging!",
       "baseDamage" : 5,
       "bonusDamage" : 3
@@ -467,36 +383,13 @@
         "exitKeyId" : ""
       }
     },
-    "roomEnemies" : [ {
-      "xpvalue" : 20,
-      "alive" : true,
-      "idrops" : null,
-      "name" : "Flying Carrion Creature",
-      "description" : "A large, flying creature is standing in the room.",
-      "health" : 12,
-      "attack" : 3,
-      "defense" : 1,
-      "dropCount" : 5,
-      "roomId" : "Supply-Building",
-      "drops" : null
-    }, {
-      "xpvalue" : 20,
-      "alive" : true,
-      "idrops" : null,
-      "name" : "Flying Carrion Creature",
-      "description" : "A large, flying creature is standing in the room.",
-      "health" : 12,
-      "attack" : 3,
-      "defense" : 1,
-      "dropCount" : 5,
-      "roomId" : "Supply-Building",
-      "drops" : null
-    } ],
+    "roomEnemies" : [ ],
     "terminalRecipes" : [ {
       "item" : {
         "type" : "weapon",
         "attackDamage" : 0,
         "attackSpeed" : 0.0,
+        "extraDescription" : "",
         "name" : "plasma-cutter",
         "weight" : 3.0,
         "description" : "A plasma sword used for cutting.",

@@ -5,12 +5,52 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b2f734ce-46a3-4962-8e63-ac61bdd88233" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/main/java/model/entities/weapon/decorator/CombustibleDecorator.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/model/entities/weapon/decorator/CryoDecorator.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/model/entities/weapon/decorator/DecoratorFactory.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/model/entities/weapon/decorator/DecoratorUtility.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/model/entities/weapon/decorator/ElementalDecorator.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/model/entities/weapon/decorator/ElementalFactory.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/model/entities/weapon/decorator/MilitaryDecorator.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/model/entities/weapon/decorator/QualityDecorator.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/model/entities/weapon/decorator/QualityFactory.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/model/entities/weapon/decorator/RuinedDecorator.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/model/entities/weapon/decorator/SuperChargedDecorator.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/model/entities/weapon/decorator/WeaponDecorator.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/model/entities/weapon/decorator/WornDecorator.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/model/entities/weapon/decorator/CombustibleDecorator.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/model/entities/weapon/decorator/CryoDecorator.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/model/entities/weapon/decorator/DecoratorFactory.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/model/entities/weapon/decorator/DecoratorUtility.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/model/entities/weapon/decorator/ElementalDecorator.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/model/entities/weapon/decorator/ElementalFactory$1.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/model/entities/weapon/decorator/ElementalFactory.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/model/entities/weapon/decorator/MilitaryDecorator.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/model/entities/weapon/decorator/QualityDecorator.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/model/entities/weapon/decorator/QualityFactory$1.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/model/entities/weapon/decorator/QualityFactory.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/model/entities/weapon/decorator/RuinedDecorator.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/model/entities/weapon/decorator/SuperChargedDecorator.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/model/entities/weapon/decorator/WeaponDecorator.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/model/entities/weapon/decorator/WornDecorator.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/commands/MoveCommand.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/commands/MoveCommand.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/model/CombatSystem.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/CombatSystem.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/entities/enemy/Enemy.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/entities/enemy/Enemy.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/Room.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/Room.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/achievements/SpendTenCurrency.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/achievements/SpendTenCurrency.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/entities/weapon/ColonyWeapon.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/entities/weapon/ColonyWeapon.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/entities/weapon/MilitaryWeapon.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/entities/weapon/MilitaryWeapon.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/entities/weapon/OutskirtsWeapon.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/entities/weapon/OutskirtsWeapon.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/items/Weapon.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/items/Weapon.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/resources/saves/save.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/resources/saves/save.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/scratch.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/scratch.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/commands/MoveCommand.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/commands/MoveCommand.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/model/CombatSystem.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/CombatSystem.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/model/entities/enemy/Enemy.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/entities/enemy/Enemy.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/Room.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/Room.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/entities/weapon/ColonyWeapon.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/entities/weapon/ColonyWeapon.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/entities/weapon/MilitaryWeapon.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/entities/weapon/MilitaryWeapon.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/entities/weapon/OutskirtsWeapon.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/entities/weapon/OutskirtsWeapon.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/model/items/Weapon.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/items/Weapon.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/scratch.json" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/scratch.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -70,7 +110,7 @@
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "Andrew-Terminal",
+    "git-widget-placeholder": "Merging Andrew-Terminal",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
     "node.js.detected.package.eslint": "true",
@@ -126,7 +166,7 @@
       <workItem from="1777246753317" duration="1085000" />
       <workItem from="1778034986372" duration="6733000" />
       <workItem from="1778044376107" duration="36118000" />
-      <workItem from="1778083777052" duration="422000" />
+      <workItem from="1778083777052" duration="6983000" />
     </task>
     <servers />
   </component>
@@ -161,13 +201,9 @@
       <breakpoints>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/view/SoundEffect.java</url>
-          <line>63</line>
+          <line>67</line>
           <option name="timeStamp" value="1" />
         </line-breakpoint>
-        <breakpoint enabled="true" type="java-exception">
-          <properties class="java.lang.ArithmeticException" package="java.lang" />
-          <option name="timeStamp" value="3" />
-        </breakpoint>
       </breakpoints>
     </breakpoint-manager>
   </component>

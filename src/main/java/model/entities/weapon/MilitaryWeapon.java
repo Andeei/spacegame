@@ -7,12 +7,14 @@ public class MilitaryWeapon extends RandWeapon {
     public MilitaryWeapon() {
         this.setName("dropped gun");
         this.setWeight(2.0f);
-        this.setDescription("A dropped gun is on the ground.");
+        this.setDescription("A " + this.getName() + " is on the ground.");
         this.setHeldDescription("You see that the gun still has ammo.");
         this.setBaseDamage(5);
         this.setBonusDamage(3);
+        this.setAttackSpeed(2);
     }
 
+    @Override
     public int getAttackDamage() {
         int MIN_ATTACK = this.getBaseDamage();
         int MAX_ATTACK = this.getBaseDamage() + this.getBonusDamage();
