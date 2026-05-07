@@ -6,7 +6,12 @@ import model.entities.EntityFactory;
 import model.entities.EntityUtility;
 import model.entities.enemy.Enemy;
 import model.entities.enemy.RandEnemy;
+import model.entities.weapon.decorator.CombustibleDecorator;
+import model.entities.weapon.decorator.DecoratorFactory;
+import model.entities.weapon.decorator.DecoratorUtility;
+import model.entities.weapon.decorator.RuinedDecorator;
 import model.items.Item;
+import model.items.Weapon;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -240,8 +245,26 @@ public class Room implements Serializable {
         if (weaponChance >= roll) {
             EntityFactory factory = EntityUtility.createFactory(this.roomTheme);
             // just adds one this can be changed to be based on another factor
-            roomItems.add(factory.createWeapon());
+            Weapon weapon = factory.createWeapon();
+            weapon = decorateWeapon(weapon);
+            roomItems.add(weapon);
         }
+    }
+
+    private Weapon decorateWeapon(Weapon weapon){
+        int roll = (int) ((Math.random() * 100) + 1);
+        // 50% chance to add an elemental decorator
+        if (50 >= roll){
+            DecoratorFactory factory = DecoratorUtility.createFactory("Elemental", this.roomTheme);
+            weapon = factory.createDecorator(weapon);
+        }
+        // 50% chance to add a quality decorator
+        roll = (int) ((Math.random() * 100) + 1);
+        if (50 >= roll) {
+            DecoratorFactory factory = DecoratorUtility.createFactory("Quality", this.roomTheme);
+            weapon = factory.createDecorator(weapon);
+        }
+        return weapon;
     }
 
     @JsonIgnore

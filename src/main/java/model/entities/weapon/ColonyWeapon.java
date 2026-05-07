@@ -7,13 +7,13 @@ public class ColonyWeapon extends RandWeapon {
     public ColonyWeapon() {
         this.setName("crowbar");
         this.setWeight(2.0f);
-        this.setDescription("A broken off piece of crowbar is on the ground.");
+        this.setDescription("A " + this.getName() + " is on the ground.");
         this.setHeldDescription("Feels good for swinging!");
         this.setBaseDamage(5);
         this.setBonusDamage(3);
     }
 
-
+    @Override
     public int getAttackDamage() {
         int MIN_ATTACK = this.getBaseDamage();
         int MAX_ATTACK = this.getBaseDamage() + this.getBonusDamage();

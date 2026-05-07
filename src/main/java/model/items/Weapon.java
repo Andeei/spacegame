@@ -28,6 +28,8 @@ public class Weapon extends Item {
     // base attack speed in seconds
     private double attackSpeed;
 
+    private String extraDescription = "";
+
     public Weapon() {
 
     }
@@ -59,4 +61,7 @@ public class Weapon extends Item {
     public int getAttackDamage() {
         return attackDamage;
     }
+
+    public String getExtraDescription() { return this.extraDescription; }
+    public void setExtraDescription(String extraDescription) { this.extraDescription = extraDescription; }
 }
