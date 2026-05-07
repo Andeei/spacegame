@@ -145,8 +145,8 @@ public class Room implements Serializable {
                 // Scaling is done withing the JSON. - Andrew
                 int min = this.getMinEnemies();
                 int max = this.getMaxEnemies();
-                int enemyCount = min + (int)(Math.random() * ((max - min) + 1));
-                for (int i = 0; i <= enemyCount; i++){
+                int enemyCount =  (int)(Math.random() * ((max - min + 1)) + min);
+                for (int i = 0; i < enemyCount; i++){
                     roomEnemies.add(factory.createEnemy());
                 }
                 assignRoomIdToEnemies();

@@ -22,27 +22,19 @@ public class MoveCommand implements Command {
     }
 
     public void execute() {
+            Room beforeMove = this.room;
             this.executed = this.player.getState().tryMove(player, this.direction);
             // update room again to be able to undo later
-            this.room = player.getCurrentRoom();
+            if (this.executed) this.room =  beforeMove;
     }
 
     public String undo() {
 
         if (this.executed) {
             String goBack = swapDirection(direction);
-            System.out.println("Room: " + room.getRoomName());
-
-            System.out.println("Room contains opposite dir: " + room.getRoomExits().containsKey(goBack));
-            // System.out.println("goBack: " + goBack);
-
-            if (room.getRoomExits().containsKey(goBack)) {
-                player.setCurrentRoom(player.getRoomNameTo(goBack));
-                return "You moved back to the " + goBack + " room.";
+            player.setCurrentRoom(room.getRoomName());
+            return "You moved back to the " + goBack + " room.";
             }
-
-            return "You walked into a wall and hit your head.";
-        }
         return "You didn't move in the first place.";
     }
 
