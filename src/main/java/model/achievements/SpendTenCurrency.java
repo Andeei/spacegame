@@ -11,6 +11,6 @@ public class SpendTenCurrency extends Achievement {
 
     @Override
     public boolean checkEarned(PlayerActivity data) {
-        return data.currencySpent >= 1;
+        return data.currencySpent >= 10;
     }
 }
