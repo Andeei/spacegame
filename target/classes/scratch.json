@@ -172,6 +172,25 @@
       "roomDescription": "You've reached the exterior walls, you are shocked at the state of affairs......\nNo signs of life, no sign of military personnel, no sign of anything.\nYou hear load bangs in the distances.",
       "weaponChance": 100,
       "roomItems": [],
+      "roomEnemies": [
+        {
+          "name": "Arc-Hornet",
+          "description": "A serious security drone. Seems to be in a state of panic. ",
+          "health": 8,
+          "attack": 3,
+          "defense": 1,
+          "dropCount": 3,
+          "drops" : [
+            {
+              "type": "key",
+              "name": "red-key-card",
+              "description": "A security 'red-key-card' used to access the colony interior.",
+              "heldDescription": "A cracked but functional keycard with faded military markings. A child's photo is on the back..",
+              "weight": 0.1
+            }
+          ]
+        }
+        ],
       "enemyChance": 100,
       "minEnemies": 2,
       "maxEnemies": 5,
@@ -179,7 +198,7 @@
         "east": {
           "target": "Colony-Entrance",
           "locked": true,
-          "exitKeyId": "boss1Key"
+          "exitKeyId": "red-key-card"
         },
         "west": {
           "target": "colony-approach"

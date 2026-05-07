@@ -2,8 +2,10 @@ package model.entities.enemy;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import model.items.Item;
 
 import java.io.Serializable;
+import java.util.List;
 
 public class Enemy implements EnemyObserver, Serializable {
     @JsonProperty("name")
@@ -32,6 +34,10 @@ public class Enemy implements EnemyObserver, Serializable {
 
     @JsonIgnore
     private int attackValue;
+
+    // Key and item drops (This drop is separate from the drops (count) in the room)
+    @JsonProperty("drops")
+    private List<Item> Drops;
 
 
     public Enemy() {
@@ -146,6 +152,12 @@ public class Enemy implements EnemyObserver, Serializable {
         this.strategy = strategy;
     }
 
-
+    // Key and item drops (This drop is separate from the drops in the room)
+    public List<Item> getIDrops() {
+        return Drops;
+    }
+    public void setIDrops(List<Item> drops) {
+        this.Drops = drops;
+    }
 
 }
