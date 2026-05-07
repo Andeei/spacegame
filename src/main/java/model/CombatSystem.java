@@ -107,7 +107,7 @@ public class CombatSystem {
             }
 
             // first loop complete
-            if (firstLoop) {
+            if (firstLoop && playerAttackMs != 0) {
                 firstLoop = false;
             }
 
