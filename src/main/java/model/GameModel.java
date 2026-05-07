@@ -69,7 +69,7 @@ public class GameModel {
                     new File("src/main/resources/scratch.json"),
                     GameModel.class
             );
-            printAllRoomInfo(model);
+            //printAllRoomInfo(model);
 
             rooms = model.getRooms();
             // initialize random enemies and weapons

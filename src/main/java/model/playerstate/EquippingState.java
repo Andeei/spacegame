@@ -48,7 +48,7 @@ public class EquippingState extends PlayerState {
         }
 
         if (item instanceof Armor armor) {
-            if (armor.getArmorSlot() == null) {
+            if (armor.isNull()) {
                 player.getModel().getView().printMessage("That item is not armor.");
                 return false;
             }
@@ -57,11 +57,13 @@ public class EquippingState extends PlayerState {
                 case HELMET -> {
                     player.setEquippedHelmet(armor);
                     player.getModel().getView().printMessage("You equipped " + armor.getName() + ".");
+                    player.updateArmorFromEquipment();
                     return true;
                 }
                 case SUIT -> {
                     player.setEquippedSuit(armor);
                     player.getModel().getView().printMessage("You equipped " + armor.getName() + ".");
+                    player.updateArmorFromEquipment();
                     return true;
                 }
             }

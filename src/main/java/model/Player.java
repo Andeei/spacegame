@@ -10,8 +10,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.databind.DeserializationFeature;
-import commands.Command;
-import model.achievements.Achievement;
 import model.entities.enemy.Enemy;
 import model.items.Item;
 import model.items.Weapon;
@@ -91,25 +89,38 @@ public class Player extends GameModel implements Serializable {
         this.baseAttack = baseAttack;
     }
 
+    private boolean critLastAttack;
+    private boolean missLastAttack;
+    private boolean dodgedLastAttack;
+
 
     @JsonIgnore
     public boolean isAlive() {
         return health > 0;
     }
 
-    public int takeDamage(int amount) {
-        if (this.calculateDodge()) {
-            amount = 0;
-            this.getModel().getView().printMessage("Dodged!");
-        }
-        int totalArmor = 0;
-        if (equippedHelmet != null) totalArmor += equippedHelmet.getDefenseBonus();
-        if (equippedSuit != null) totalArmor += equippedSuit.getDefenseBonus();
-        int dealt = applyArmor(amount, totalArmor);
 
-        this.health = Math.max(0, health - dealt);
-        return dealt;
+
+    public int takeDamage(int amount) {
+        // PLAYER TAKES DAMAGE FROM ENEMY
+        dodgedLastAttack = false;
+
+        // calculate player chance to dodge attack
+        if (ThreadLocalRandom.current().nextInt(0, 100) < getPlayerStats().getDodge() + 5) {
+            amount = 0;
+            dodgedLastAttack = true;
+        }
+
+        int totalArmor = 0;
+        if (getEquippedHelmet() != null) totalArmor += getEquippedHelmet().getDefenseBonus();
+        if (getEquippedSuit() != null) totalArmor += getEquippedSuit().getDefenseBonus();
+        totalArmor += getPlayerStats().getArmor();
+        amount = applyArmor(amount, totalArmor);
+        this.health = Math.max(0, health - amount);
+        return amount;
+
     }
+
 
     // Armor functionality
     public int getBaseDefense() {
@@ -121,7 +132,18 @@ public class Player extends GameModel implements Serializable {
     }
 
     public Weapon getEquippedWeapon() {
-        return equippedWeapon;
+        if (equippedWeapon == null )  {
+            Weapon unarmed = new Weapon();
+            unarmed.setName("unarmed");
+            unarmed.setDescription("do you make a fist or become a fist?");
+            unarmed.setBaseDamage(1);
+            unarmed.setBonusDamage(0);
+            unarmed.setAttackSpeed(2.5);
+            unarmed.setSoundFile("hitHurt4.wav");
+            return unarmed;
+        } else {
+            return equippedWeapon;
+        }
     }
 
     public void setEquippedWeapon(Weapon equippedWeapon) {
@@ -140,7 +162,23 @@ public class Player extends GameModel implements Serializable {
         return equippedSuit;
     }
 
-    public void setEquippedSuit(Armor equippedSuit){this.equippedSuit = equippedSuit;}
+    public void setEquippedSuit(Armor equippedSuit){
+        this.equippedSuit = equippedSuit;
+    }
+
+    public void updateArmorFromEquipment() {
+        // tried to use null object but .. yea
+        int totalArmor = 0;
+        if (this.equippedSuit != null) {
+            totalArmor += this.equippedSuit.getDefenseBonus();
+        }
+        if (this.equippedHelmet != null) {
+            totalArmor += this.equippedHelmet.getDefenseBonus();
+        }
+        totalArmor += stats.getArmor();
+        getPlayerStats().setArmor(totalArmor);
+    }
+
 
     public PlayerActivity getData() { return data; };
 
@@ -403,7 +441,7 @@ public class Player extends GameModel implements Serializable {
 
 
     public int getLevel() {
-        return this.XP / 3;
+        return this.XP / 7;
     }
 
 
@@ -455,37 +493,55 @@ public class Player extends GameModel implements Serializable {
 
     }
 
-    public int calculateDamage(Enemy enemy) {
+    public int getAttackDamage() {
+
+        // get the player's attack damage
         if (equippedWeapon != null) {
             // this will get a RANDOM number - only base weapon damage
-
-            Random rand = new Random(System.currentTimeMillis());
             int baseDamage = this.equippedWeapon.getAttackDamage();
             //System.out.println("Base damage: " + baseDamage);
 
             // apply 5% miss chance
-            if (rand.nextInt(0, 100) < 5) {
+            if (ThreadLocalRandom.current().nextInt(0, 100) < 5) {
                 baseDamage = 0;
-                this.getModel().getView().printMessage("Miss!");
+                missLastAttack = true;
+                //this.getModel().getView().printMessage("Miss!");
             }
             // apply bonus  damage (only ranged for now)
             baseDamage += this.getPlayerStats().getRangedDmg();
+            // apply crit chance
+            if (ThreadLocalRandom.current().nextInt(0,100) < this.getPlayerStats().getCritPercent() + 5) {
+                baseDamage *= 2;
+                critLastAttack = true;
+            }
             // apply bonus % damage
             baseDamage = baseDamage * ((this.getPlayerStats().getAttackSpeed() + 100) / 100);
-            // apply crit chance
-            if (Math.random() * 100 < this.getPlayerStats().getCritPercent()) {
-                baseDamage *= 2;
-            }
-            //System.out.println("Base damage: " + baseDamage);
-
-            // apply enemy defences
-            baseDamage = applyArmor(baseDamage, enemy.getDefense());
 
             //System.out.println("Base damage: " + baseDamage);
             return baseDamage;
 
         } else {
-            return ((int) ((Math.random() * (2)) + 1));
+            int baseDamage = 1;
+            //System.out.println("Base damage: " + baseDamage);
+
+            // apply 5% miss chance
+            if (ThreadLocalRandom.current().nextInt(0, 100) < 5) {
+                baseDamage = 0;
+                missLastAttack = true;
+                //this.getModel().getView().printMessage("Miss!");
+            }
+            // apply bonus  damage (only ranged for now)
+            baseDamage += this.getPlayerStats().getRangedDmg();
+            // apply crit chance
+            if (ThreadLocalRandom.current().nextInt(0,100) < this.getPlayerStats().getCritPercent() + 5) {
+                baseDamage *= 2;
+                critLastAttack = true;
+            }
+            // apply bonus % damage
+            baseDamage = baseDamage * ((this.getPlayerStats().getAttackSpeed() + 100) / 100);
+
+            //System.out.println("Base damage: " + baseDamage);
+            return baseDamage;
         }
     }
 
@@ -495,7 +551,7 @@ public class Player extends GameModel implements Serializable {
             double weaponAttackSpeed = this.equippedWeapon.getAttackSpeed();
             return (int) ((double) 100 / (100 + this.getPlayerStats().getAttackSpeed()) * weaponAttackSpeed) * 1000;
         } else {
-            return (2500);
+            return (int) ((double) 100 / (100 + this.getPlayerStats().getAttackSpeed()) * 2.5) * 1000;
         }
     }
 
@@ -548,5 +604,24 @@ public class Player extends GameModel implements Serializable {
     public AchievementSystem getAchievementSystem() {
         return achievementSystem;
     }
+
+
+    public void playAttackSound() {
+        new view.SoundEffect().playSound(this.getEquippedWeapon().getSoundFile());
+    }
+
+    public boolean wasDodgedLastAttack() {
+        return dodgedLastAttack;
+    }
+
+    public boolean wasMissedLastAttack() {
+        return missLastAttack;
+    }
+
+    public boolean wasCritLastAttack() {
+        return critLastAttack;
+    }
+
+
 
 }

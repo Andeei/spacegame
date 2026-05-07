@@ -2,8 +2,12 @@ package model.entities.enemy;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import model.Player;
+import view.SoundEffect;
 
 import java.io.Serializable;
+import java.util.Random;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class Enemy implements EnemyObserver, Serializable {
     @JsonProperty("name")
@@ -32,6 +36,22 @@ public class Enemy implements EnemyObserver, Serializable {
 
     @JsonIgnore
     private int attackValue;
+
+
+
+    private String soundFile;
+
+    @JsonIgnore
+    private int attackSpeed;
+
+
+    private boolean critLastAttack;
+    private boolean missLastAttack;
+
+
+
+    private boolean dodgedLastAttack;
+
 
 
     public Enemy() {
@@ -115,11 +135,48 @@ public class Enemy implements EnemyObserver, Serializable {
     }
 
     // TODO:Defense and elemental damage needs to be implemented.
-    public int takeDamage(int amount) {
-        int dealt = Math.max(0, amount);
-        this.health = Math.max(0, this.health - dealt);
+    public int takeDamage(Player player) {
+
+        // ENEMY TAKES DAMAGE FROM PLAYER
+        int dealt = player.getAttackDamage();
+
+
+        // enemies have 5% base chance to dodge
+        if (ThreadLocalRandom.current().nextInt(0, 100) < 5) {
+            dodgedLastAttack = true;
+            dealt = 0;
+        }
+
+        // apply enemy defences
+        dealt = applyArmor(dealt, getDefense());
+
+        this.health = Math.max(0, health - dealt);
         return dealt;
     }
+
+
+    public int getAttackDamage() {
+        // get the total damage to player
+            Random rand = new Random(System.currentTimeMillis());
+            int baseDamage = getAttack();
+            //System.out.println("Base damage: " + baseDamage);
+
+            // apply 5% miss chance
+            if (rand.nextInt(0, 100) < 5) {
+                baseDamage = 0;
+                missLastAttack = true;
+            }
+
+            // apply base 10% crit chance
+            if (ThreadLocalRandom.current().nextInt(0, 100) < 10 ) {
+                critLastAttack = true;
+                baseDamage *= 2;
+            }
+
+            //System.out.println("Base damage: " + baseDamage);
+            return baseDamage;
+    }
+
 
     // remove(object) uses .equals to find the correct object to remove
     // overriden version ensures the enemy with no health was removed
@@ -146,6 +203,42 @@ public class Enemy implements EnemyObserver, Serializable {
         this.strategy = strategy;
     }
 
+    public int getAttackSpeed() {
+        return attackSpeed;
+    }
 
+    public void setAttackSpeed(int attackSpeed) {
+        this.attackSpeed = attackSpeed;
+    }
+
+    public String getSoundFile() {
+        return soundFile;
+    }
+
+    public void setSoundFile(String soundFile) {
+        this.soundFile = soundFile;
+    }
+
+    public void playAttackSound() {
+        new SoundEffect().playSound(soundFile);
+    }
+
+    public int applyArmor(int damage, int armor) {
+        if (armor > 75) armor = 75;
+        return (int) (damage - (armor * 0.0666));
+    }
+
+    // the player dodged the attack
+    public boolean wasDodgedLastAttack() {
+        return dodgedLastAttack;
+    }
+    // the enemy crit
+    public boolean wasCritLastAttack() {
+        return critLastAttack;
+    }
+    // the enemy missed
+    public boolean wasMissLastAttack() {
+        return missLastAttack;
+    }
 
 }

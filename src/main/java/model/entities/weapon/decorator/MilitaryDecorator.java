@@ -13,7 +13,7 @@ public class MilitaryDecorator extends WeaponDecorator {
         this.setHeldDescription("Extra power for dubious reasons.");
         this.setBaseDamage(wrappedWeapon.getBaseDamage());
         this.setBonusDamage(wrappedWeapon.getBonusDamage());
-        this.setAttackSpeed(wrappedWeapon.getAttackSpeed() + 2);
+        this.setSoundFile(wrappedWeapon.getSoundFile());
     }
 
     @Override

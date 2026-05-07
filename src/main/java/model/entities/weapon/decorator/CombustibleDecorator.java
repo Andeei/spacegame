@@ -17,7 +17,7 @@ public class CombustibleDecorator extends WeaponDecorator implements ElementalDe
             this.setHeldDescription("The combustion hurt a little.");
             this.setBaseDamage(wrappedWeapon.getBaseDamage());
             this.setBonusDamage(wrappedWeapon.getBonusDamage() * 2);
-            this.setAttackSpeed(2);
+            this.setSoundFile(wrappedWeapon.getSoundFile());
     }
 
     @Override

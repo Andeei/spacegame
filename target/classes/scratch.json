@@ -90,7 +90,7 @@
       "roomEnemies": [],
       "roomExits": {
         "south": {
-          "target": "portal-room"
+          "target": "start"
         },
         "north": {
           "target": "colony-wall"

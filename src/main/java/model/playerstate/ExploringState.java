@@ -57,6 +57,7 @@ public class ExploringState extends PlayerState {
         // Player loses
         if (!player.isAlive()) {
             result += "\nGame Over!";
+            System.exit(0);
         }
 
         player.getModel().getView().printMessage(result);
@@ -70,18 +71,6 @@ public class ExploringState extends PlayerState {
         Room room = player.getCurrentRoom();
         // check if valid direction
         if (room.getRoomExits().containsKey(dir)) {
-            if (room.getRoomExits().get(dir).isLocked()){
-                if (!player.hasItem(player.stringToItem("ID card"))){
-                    player.getModel().getView().printMessage("You are missing an item to enter.");
-                    return false;
-                }
-            }
-            if(room.getRoomTheme() == RoomTheme.MILITARY){
-                if(room.hasAliveEnemies()){
-                    player.getModel().getView().printMessage("You must kill all the soldiers before you can proceed!");
-                    return false;
-                }
-            }
             player.setCurrentRoom(room.getRoomExits().get(dir).getTarget());
             player.getModel().getView().printMessage("You moved " + dir + "." + "\n" +
                     "Current room: " + player.getCurrentRoom().getRoomName());

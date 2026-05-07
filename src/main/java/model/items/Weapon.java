@@ -58,8 +58,21 @@ public class Weapon extends Item {
         this.attackSpeed = attackSpeed;
     }
 
+
+    public boolean isMelee;
+
+    public String soundFile;
+
     public int getAttackDamage() {
         return attackDamage;
+    }
+
+    public void setSoundFile(String soundFile) {
+        this.soundFile = soundFile;
+    }
+
+    public String getSoundFile() {
+        return soundFile;
     }
 
     public String getExtraDescription() { return this.extraDescription; }

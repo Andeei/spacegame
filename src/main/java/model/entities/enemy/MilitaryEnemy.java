@@ -28,6 +28,8 @@ public class MilitaryEnemy extends RandEnemy {
         this.setAttack((int) ((ThreadLocalRandom.current().nextInt(0, 100) / 100 * (MAX_ATTACK - MIN_ATTACK + 1)) + MIN_ATTACK));
         this.setDefense((int) ((ThreadLocalRandom.current().nextInt(0, 100) / 100 * (MAX_DEFENSE - MIN_DEFENSE + 1)) + MIN_DEFENSE));
         this.setDropCount(MAX_ATTACK);
+        this.setAttackSpeed(1500);
+        this.setSoundFile("laser2.wav");
         this.xpValue = 25;
     }
 

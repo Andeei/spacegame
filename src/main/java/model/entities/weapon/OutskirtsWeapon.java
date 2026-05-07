@@ -19,8 +19,9 @@ public class OutskirtsWeapon extends RandWeapon {
                 this.setDescription("There's a " + this.getName() + ". ");
                 this.setHeldDescription("The rock fits well in your hand.");
                 this.setBaseDamage(2);
-                this.setBonusDamage(2);
-                this.setAttackSpeed(2);
+                this.setBonusDamage(1);
+                this.setAttackSpeed(2.3);
+                this.setSoundFile("hitHurt4.wav");
                 break;
 
             case 1:
@@ -28,9 +29,10 @@ public class OutskirtsWeapon extends RandWeapon {
                 this.setWeight(3.0f);
                 this.setDescription("You see a " + this.getName() + ". ");
                 this.setHeldDescription("This pipe is rusty.");
-                this.setBaseDamage(3);
-                this.setBonusDamage(2);
-                this.setAttackSpeed(2);
+                this.setBaseDamage(2);
+                this.setBonusDamage(3);
+                this.setAttackSpeed(3.5);
+                this.setSoundFile("blipSelect.wav");
                 break;
 
             case 2:
@@ -40,7 +42,10 @@ public class OutskirtsWeapon extends RandWeapon {
                 this.setHeldDescription("Feels like desperation..");
                 this.setBaseDamage(2);
                 this.setBonusDamage(2);
-                this.setAttackSpeed(2);
+                this.setAttackSpeed(3.0);
+                this.setSoundFile("beep2.wav");
+
+
                 break;
 
             case 3:
@@ -48,9 +53,10 @@ public class OutskirtsWeapon extends RandWeapon {
                 this.setWeight(1.0f);
                 this.setDescription("A hot dog?!? A " + this.getName() + ". ");
                 this.setHeldDescription("....");
-                this.setBaseDamage(1);
-                this.setBonusDamage(0);
-                this.setAttackSpeed(2);
+                this.setBaseDamage(2);
+                this.setBonusDamage(1);
+                this.setAttackSpeed(1.5);
+                this.setSoundFile("slice2.wav");
                 break;
         }
 

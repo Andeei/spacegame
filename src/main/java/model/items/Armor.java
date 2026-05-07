@@ -4,8 +4,7 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonTypeName("armor")
-public class
-Armor extends Item {
+public class Armor extends Item {
 
     public enum ArmorSlot {
         HELMET,
@@ -35,5 +34,9 @@ Armor extends Item {
 
     public void setArmorSlot(ArmorSlot armorSlot) {
         this.armorSlot = armorSlot;
+    }
+
+    public boolean isNull() {
+        return false;
     }
 }

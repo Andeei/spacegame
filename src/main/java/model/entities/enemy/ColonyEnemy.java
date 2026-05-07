@@ -11,13 +11,13 @@ public class ColonyEnemy extends RandEnemy {
     @JsonIgnore
     private final int MIN_HEALTH = 12;
     @JsonIgnore
-    private final int MAX_ATTACK = 5;
+    private final int MAX_ATTACK = 3;
     @JsonIgnore
-    private final int MIN_ATTACK = 3;
+    private final int MIN_ATTACK = 1;
     @JsonIgnore
-    private final int MAX_DEFENSE = 4;
+    private final int MAX_DEFENSE = 1;
     @JsonIgnore
-    private final int MIN_DEFENSE = 1;
+    private final int MIN_DEFENSE = 0;
 
 
     protected int xpValue;
@@ -29,6 +29,8 @@ public class ColonyEnemy extends RandEnemy {
         this.setAttack((int) (ThreadLocalRandom.current().nextInt(0, 100) / 100 * (MAX_ATTACK - MIN_ATTACK + 1)) + MIN_ATTACK);
         this.setDefense((int) (ThreadLocalRandom.current().nextInt(0, 100) / 100 * (MAX_DEFENSE - MIN_DEFENSE + 1)) + MIN_DEFENSE);
         this.setDropCount(MAX_ATTACK);
+        this.setAttackSpeed(1800);
+        this.setSoundFile("hitHurt4.wav");
         this.xpValue = 20;
     }
 

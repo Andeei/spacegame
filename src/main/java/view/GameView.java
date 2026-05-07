@@ -2,6 +2,7 @@ package view;
 
 import model.Room;
 import model.StatUpgradeOption;
+import model.entities.enemy.Enemy;
 
 import java.util.Objects;
 import java.util.Optional;
@@ -128,21 +129,22 @@ public class GameView {
     public void printStatUpgradeOption(StatUpgradeOption upgrade, int i) {
         String c = switch (upgrade.weight) {
             case 120 -> GREEN;
-            case 40 -> BLUE;
-            case 30 -> PURPLE;
-            case 10 -> RED;
+            case 30 -> BLUE;
+            case 10 -> PURPLE;
+            case 3 -> RED;
             default -> RESET;
         };
         System.out.println(c + i + ") " + upgrade.name + RESET);
     }
 
-
     int count = 0;
+
 
 
     public void printMessage(String message) {
         System.out.println(message);
     }
+
 
 
     public void welcomeMessage(String desc, String items) {
@@ -173,7 +175,7 @@ public class GameView {
                 try {
                     // wait time calculated based on num of characters
                     long waitTime = ((line.length() / 24) + 2) * 1000L;
-                    Thread.sleep(waitTime);
+                    Thread.sleep(1);
                 } catch (InterruptedException e) {
                     e.printStackTrace();
                 }
