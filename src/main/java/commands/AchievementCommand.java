@@ -5,8 +5,11 @@ import model.achievements.Achievement;
 
 import java.util.List;
 
+
+
 public class AchievementCommand implements Command {
     private final Player player;
+
 
     public AchievementCommand( Player player ) {
         this.player = player;

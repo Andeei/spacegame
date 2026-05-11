@@ -58,7 +58,8 @@ public class CombatSystem {
                     printCombat(player, enemy, "Your attack misses.");
                 }
 
-                if (player.wasCritLastAttack() && !printed) {
+                if (player.wasCritLastAttack() && !printed ) {
+
                     printCombat(player, enemy, ("You hit ") + (enemy.getName())
                             + " for " + YELLOW  + (enemy.takeDamage(player)) + (" damage! (Crit)" + RESET));
                     player.playAttackSound();
@@ -137,7 +138,7 @@ public class CombatSystem {
                     printCombat(player, enemy, enemy.getName() + "'s attack misses");
                 }
 
-                if (enemy.wasCritLastAttack() && !printed) {
+                if (enemy.wasCritLastAttack() && !printed && enemyDamage > 0) {
                     printCombat(player, enemy, enemy.getName()
                             + " hits you for for "  + YELLOW + (player.takeDamage(enemyDamage)) + (" damage! (Crit)" + RESET));
                     enemy.playAttackSound();

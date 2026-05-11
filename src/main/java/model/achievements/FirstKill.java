@@ -12,6 +12,6 @@ public class FirstKill extends Achievement {
 
     @Override
     public boolean checkEarned(PlayerActivity data) {
-        return data.kills == 1;
+        return data.kills >= 1;
     }
 }

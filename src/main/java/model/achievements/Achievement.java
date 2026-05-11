@@ -6,6 +6,8 @@ import model.PlayerActivity;
 
 import java.io.Serializable;
 
+
+
 @JsonTypeInfo(
         use = JsonTypeInfo.Id.NAME,
         include = JsonTypeInfo.As.PROPERTY,

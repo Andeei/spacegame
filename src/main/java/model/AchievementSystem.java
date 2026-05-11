@@ -14,6 +14,9 @@ public class AchievementSystem implements Serializable {
 
     @JsonProperty("achieves")
     private List<Achievement> achieves;
+    private static final String YELLOW = "\u001B[33m";
+    private static final String RESET = "\u001B[0m";
+
 
     public AchievementSystem(){}
 
@@ -28,7 +31,7 @@ public class AchievementSystem implements Serializable {
             boolean earned = achievement.checkEarned(data);
             achievement.setEarned(earned);
             if (earned && achievement.isNewlyEarned()) {
-                System.out.println("Achievement Unlocked! Type 'achievements' to view.");
+                System.out.println(YELLOW + "Achievement Unlocked! Type 'achievements' to view."+ RESET );
                 achievement.setNewlyEarned(false);
             }
         }

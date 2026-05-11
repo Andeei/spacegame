@@ -66,11 +66,25 @@ public class ExploringState extends PlayerState {
 
     // Attempt to move in a given direction
     // String dir - the direction to move towards
+    // Attempt to move in a given direction
+    // String dir - the direction to move towards
     @Override
     public boolean tryMove(Player player, String dir) {
         Room room = player.getCurrentRoom();
         // check if valid direction
         if (room.getRoomExits().containsKey(dir)) {
+            if (room.getRoomExits().get(dir).isLocked()){
+                if (!player.hasItem(player.stringToItem("ID card"))){
+                    player.getModel().getView().printMessage("You are missing an item to enter.");
+                    return false;
+                }
+            }
+            if(room.getRoomTheme() == RoomTheme.MILITARY){
+                if(room.hasAliveEnemies()){
+                    player.getModel().getView().printMessage("You must kill all the soldiers before you can proceed!");
+                    return false;
+                }
+            }
             player.setCurrentRoom(room.getRoomExits().get(dir).getTarget());
             player.getModel().getView().printMessage("You moved " + dir + "." + "\n" +
                     "Current room: " + player.getCurrentRoom().getRoomName());

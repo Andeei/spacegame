@@ -266,7 +266,7 @@ public class Player extends GameModel implements Serializable {
         this.currentRoomName = r;
         if (currentRoom != null) {
 
-            System.out.println("Set room to: " + r);
+            // System.out.println("Set room to: " + r);
         } else {
             System.out.println("Error setting room to: " + r);
             System.out.println("You are in purgatory forever. gg.");
@@ -533,7 +533,7 @@ public class Player extends GameModel implements Serializable {
             // apply bonus  damage (only ranged for now)
             baseDamage += this.getPlayerStats().getRangedDmg();
             // apply crit chance
-            if (ThreadLocalRandom.current().nextInt(0,100) < this.getPlayerStats().getCritPercent() + 5) {
+            if (ThreadLocalRandom.current().nextInt(0,100) < this.getPlayerStats().getCritPercent() + 20) {
                 baseDamage *= 2;
                 critLastAttack = true;
             }
@@ -567,11 +567,11 @@ public class Player extends GameModel implements Serializable {
     // regen 1 health ever X ms
     public int calculteHealthRegenMs() {
         int hr = this.getPlayerStats().getHealthRegen();
-        int ms = (int) (float) (5.0 / (1.0 + ((hr - 1) / 2.25))) * 1000;
+        int ms = (int) (float) (5.0 / (1.0 + ((hr - 1) / 2.25))) * 1600;
         if (ms != 0) {
             return ms;
         }
-        return 3000;
+        return 5000;
     }
 
     public void applyHealthRegen() {
