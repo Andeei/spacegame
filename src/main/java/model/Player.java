@@ -106,7 +106,7 @@ public class Player extends GameModel implements Serializable {
         dodgedLastAttack = false;
 
         // calculate player chance to dodge attack
-        if (ThreadLocalRandom.current().nextInt(0, 100) < getPlayerStats().getDodge() + 5) {
+        if (calculateDodge()) {
             amount = 0;
             dodgedLastAttack = true;
         }
@@ -556,22 +556,23 @@ public class Player extends GameModel implements Serializable {
     }
 
     public int applyArmor(int damage, int armor) {
-        if (armor > 75) armor = 75;
-        return (int) (damage - (armor * 0.0666));
+        float damageReductionMultiplier = (float) (armor * 0.0666); //the % of damage reduction
+        if (damageReductionMultiplier > 0.70) damageReductionMultiplier = 0.70f; // max 70% dmg reduction
+        return (int) (damage - (damage * damageReductionMultiplier));
     }
 
     public boolean calculateDodge() {
         return ThreadLocalRandom.current().nextInt(0, 100) < this.getPlayerStats().getDodge();
     }
 
-    // regen 1 health ever X ms
+    // regen 1 health ever X ms (hr -> interval formula from brotato)
     public int calculteHealthRegenMs() {
         int hr = this.getPlayerStats().getHealthRegen();
         int ms = (int) (float) (5.0 / (1.0 + ((hr - 1) / 2.25))) * 1600;
         if (ms != 0) {
             return ms;
         }
-        return 5000;
+        return 8000;
     }
 
     public void applyHealthRegen() {

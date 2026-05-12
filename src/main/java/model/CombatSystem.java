@@ -52,24 +52,24 @@ public class CombatSystem {
 
                 // System.out.println("now: " + now);
 
+                int damageTaken = enemy.takeDamage(player);
+
                 if (enemy.wasDodgedLastAttack()) {
-                    printed = true;
                     printCombat(player, enemy, enemy.getName() + " dodges your attack!");
                 }
-                if (player.wasMissedLastAttack() && !printed) {
-                    printed = true;
+                if (player.wasMissedLastAttack()) {
                     printCombat(player, enemy, "Your attack misses.");
                 }
 
-                if (player.wasCritLastAttack() && !printed ) {
+                if (player.wasCritLastAttack() ) {
 
                     printCombat(player, enemy, ("You hit ") + (enemy.getName())
-                            + " for " + YELLOW  + (enemy.takeDamage(player)) + (" damage! (Crit)" + RESET));
+                            + " for " + YELLOW  + (damageTaken) + (" damage! (Crit)" + RESET));
                     player.playAttackSound();
 
                 } else {
                     printCombat(player, enemy, ("You hit ") + (enemy.getName())
-                            + " for " + (enemy.takeDamage(player)) + (" damage!"));
+                            + " for " + (damageTaken) + (" damage!"));
                     player.playAttackSound();
 
                 }
@@ -138,25 +138,27 @@ public class CombatSystem {
                 // System.out.println("now: " + now);
                 int enemyDamage = enemy.getAttackValue();
 
+                int damageTaken = player.takeDamage(enemyDamage); // doesnt necessarily apply dmg if we dodge
+
                 boolean printed = false;
                 // player dodged attack
                 if (player.wasDodgedLastAttack()) {
                     printed = true;
                     printCombat(player, enemy, "You dodge " + enemy.getName() + "'s attack!");
                 }
-                if (enemy.wasMissLastAttack() && !printed) {
+                if (enemy.wasMissLastAttack() ) {
                     printed = true;
                     printCombat(player, enemy, enemy.getName() + "'s attack misses");
                 }
 
-                if (enemy.wasCritLastAttack() && !printed && enemyDamage > 0) {
+                if (enemy.wasCritLastAttack()  && enemyDamage > 0) {
                     printCombat(player, enemy, enemy.getName()
-                            + " hits you for for "  + YELLOW + (player.takeDamage(enemyDamage)) + (" damage! (Crit)" + RESET));
+                            + " hits you for for "  + YELLOW + (damageTaken) + (" damage! (Crit)" + RESET));
                     enemy.playAttackSound();
 
                 } else if (!printed) {
                     printCombat(player, enemy, (enemy.getName())
-                            + " hits you for "+ (player.takeDamage(enemyDamage))  + (" damage!"));
+                            + " hits you for "+ (damageTaken)  + (" damage!"));
                     enemy.playAttackSound();
                 }
 

@@ -230,8 +230,9 @@ public class Enemy implements EnemyObserver, Serializable {
     }
 
     public int applyArmor(int damage, int armor) {
-        if (armor > 75) armor = 75;
-        return (int) (damage - (armor * 0.0666));
+        float damageReductionMultiplier = (float)(armor * 0.0666); //the % of damage reduction
+        if (damageReductionMultiplier > 0.70) damageReductionMultiplier = 0.70f; // max 70% dmg reduction
+        return (int) (damage - (damage * damageReductionMultiplier));
     }
 
     // the player dodged the attack

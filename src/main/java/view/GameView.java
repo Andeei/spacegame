@@ -174,7 +174,7 @@ public class GameView {
                 // wait one second in between each cutscene line
                 try {
                     // wait time calculated based on num of characters
-                    long waitTime = ((line.length() / 35) + 2) * 1000L;
+                    long waitTime = ((line.length() / 35) + 2) * 0; // 1000L
                     Thread.sleep(waitTime);
                 } catch (InterruptedException e) {
                     e.printStackTrace();
