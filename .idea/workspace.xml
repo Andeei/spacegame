@@ -6,23 +6,6 @@
   <component name="ChangeListManager">
     <list default="true" id="b2f734ce-46a3-4962-8e63-ac61bdd88233" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/commands/AchievementCommand.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/commands/AchievementCommand.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/AchievementSystem.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/AchievementSystem.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/CombatSystem.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/CombatSystem.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/Player.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/Player.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/achievements/Achievement.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/achievements/Achievement.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/achievements/FirstKill.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/achievements/FirstKill.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/playerstate/ExploringState.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/playerstate/ExploringState.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/spacegame/Spacegame.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/spacegame/Spacegame.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/scratch.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/scratch.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/commands/AchievementCommand.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/commands/AchievementCommand.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/model/AchievementSystem.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/AchievementSystem.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/model/CombatSystem.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/CombatSystem.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/model/Player.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/Player.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/model/achievements/Achievement.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/achievements/Achievement.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/model/achievements/FirstKill.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/achievements/FirstKill.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/model/playerstate/ExploringState.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/model/playerstate/ExploringState.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/scratch.json" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/scratch.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -139,6 +122,7 @@
       <workItem from="1778044376107" duration="36118000" />
       <workItem from="1778083777052" duration="36566000" />
       <workItem from="1778479268487" duration="2600000" />
+      <workItem from="1778483111881" duration="972000" />
     </task>
     <servers />
   </component>
