@@ -75,19 +75,18 @@ public class ExploringState extends PlayerState {
         if (room.getRoomExits().containsKey(dir)) {
             if (room.getRoomExits().get(dir).isLocked()){
                 if (!player.hasItem(player.stringToItem("ID card"))){
-                    player.getModel().getView().printMessage("You are missing an item to enter.");
+                    player.getModel().getView().printMessage("You are missing an item to enter.\n");
                     return false;
                 }
             }
             if(room.getRoomTheme() == RoomTheme.MILITARY){
                 if(room.hasAliveEnemies()){
-                    player.getModel().getView().printMessage("You must kill all the soldiers before you can proceed!");
+                    player.getModel().getView().printMessage("You must kill all the soldiers before you can proceed!\n");
                     return false;
                 }
             }
             player.setCurrentRoom(room.getRoomExits().get(dir).getTarget());
-            player.getModel().getView().printMessage("You moved " + dir + "." + "\n" +
-                    "Current room: " + player.getCurrentRoom().getRoomName());
+            player.getModel().getView().printMessage("You moved " + dir + ".\n");
             return true;
 
         } else {

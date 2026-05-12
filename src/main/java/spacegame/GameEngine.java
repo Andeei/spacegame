@@ -113,6 +113,11 @@ public enum GameEngine {
 
             // comment out if u wanna skip cutscene for testing
             view.printCutScene(currentRoom);
+            // exit game after viewing end cutscene
+            if (currentRoom.getRoomName().equals("end")){
+                view.printMessage("Thanks for playing!");
+                System.exit(0);
+            }
             player.printHealth();
             view.welcomeMessage(
                     currentRoom.getRoomDescription(),

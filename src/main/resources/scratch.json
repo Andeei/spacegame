@@ -3,8 +3,9 @@
     {
       "roomName": "start",
       "roomTheme": "OUTSKIRTS",
-      "viewedCutScene": true,
+      "viewedCutScene": false,
       "roomCutScene": [
+        " ",
         "Date: 25 Jan. 42026",
         "You were resting in your cell when you heard the jangling of keys. An officer opens your door.",
         "“Get up. Someone’s here to speak with you.”",
@@ -12,6 +13,7 @@
         "“Inmate No. 234. Imprisoned for [REDACTED], [REDACTED], [REDACTED], and [REDACTED].”",
         "“... You are worthy of your sentence. But today, I offer you a second chance at life.”",
         "“If you recall, before your imprisonment, there was great anticipation for the drilling \nproject that was about to begin with the Auberion moon mining colony.”",
+        "You nod. You remember seeing on the news talk about a colony being established to research new materials.",
         "“However, we lost contact with the colony right after the drill started, and since then, \nwe have been unable to detect any signs of life.”",
         "“Some teams of military personnel have been sent to investigate, but we too lost contact \nwith them and are no longer detecting bio-signatures from them.”",
         "“This is where you come in. Rather than continue to sacrifice valued personnel, \nwe have decided to utilize death row inmates to investigate what happened to the colony.”",
@@ -25,7 +27,7 @@
         "In front of you is a glowing portal. Although humanity has made many advances in space-travel, \nyou and the rest of the public were told that portals were an impossible concept to actualize.",
         "You enter the portal."
       ],
-      "roomDescription": "You are in a dark room with a glowing [terminal] in a corner.\nThe portal you entered hums behind you.\nYou spot a pile of dead military personnel near the exit.\nThe bodies are in rough shape, but you might be able to salvage some armour.",
+      "roomDescription": "You are in a dark room. The portal hums behind you.\n There is a glowing [terminal] in a corner, which you recognize to be something that produces weapons and other combat-supplies. Strange that they have one here.\nYou spot a pile of dead military personnel near the exit. Probably one of the teams sent in before you.\nThe bodies are in rough shape, but you might be able to salvage some armour.",
       "terminalRecipes": [
         {
           "cost": 2,
@@ -80,7 +82,7 @@
     {
       "roomName": "colony-approach",
       "roomTheme": "OUTSKIRTS",
-      "roomDescription": "You step out onto the cracked roadway leading toward the distant colony walls in the north.\nThe air is still, but the smell of decay hangs heavy......\nScattered along the route are more partially eaten remains of what used to be a military security team — armor torn open,\ngear strewn across the asphalt. Something attacked them recently.................High above, near the colony walls,\nlarge insect-like shapes drift lazily in the air, watching but not yet approaching.\n\n\"I didn't know this moon had other living things on it... were they always here?\"\n",
+      "roomDescription": "You step out onto the cracked roadway leading toward the distant colony walls in the north.\nThe air is still, but the smell of decay hangs heavy......\nScattered along the route are more partially eaten remains of previous military personnel sent before you — armor torn open,\ngear strewn across the asphalt. Something definitely attacked them.................High above, near the colony walls,\nlarge insect-like shapes drift lazily in the air, watching but not yet approaching.\n\n\"I didn't know this moon had other living things on it... were they always here?\"\n",
       "weaponChance" : 100,
       "roomItems": [],
       "enemyChance" : 100,
@@ -107,7 +109,7 @@
           "type": "key",
           "name": "ID card",
           "weight": 0.2,
-          "description": "You bend down and see an identification card. General Wallace Cooper.",
+          "description": "You bend down and see an identification card. General Wallace Cooper. It's strange that they sent a general on one of these missions.",
           "heldDescription": "A keycard for authorized personnel.",
           "keyId": "checkpoint_keycard"
         }
@@ -150,7 +152,7 @@
     {
       "roomName": "Supply-Building",
       "roomTheme": "COLONY",
-      "roomDescription": "You walk into the building and find a stockpile of supplies and a [terminal] crafting station.",
+      "roomDescription": "You walk into the building and find a stockpile of supplies and a [terminal] crafting station.\nOnce again you wonder why there was a need for so much military gear at a mining colony.",
       "weaponChance": 100,
       "enemyChance": 25,
       "minEnemies": 1,
@@ -250,7 +252,7 @@
     {
       "roomName": "drilling-zone",
       "roomTheme": "COLONY",
-      "roomDescription": "You start to approach the drilling zone, but notice corpses scattered around within the yellow fog.\nThey're wearing masks, but it doesn't look like it helped. There are strange fungal-looking growths on the bodies.\nYou look around, and see the military zone to the east, which should contain the log room.",
+      "roomDescription": "You start to approach the drilling zone, but notice corpses scattered around within the yellow fog.\nThey're wearing masks, but it doesn't look like it helped. There are strange fungal-looking growths on the bodies.\nYou look around, and see a walled off zone to the east. You figured the log room might be in there.",
       "roomItems": [],
       "roomExits": {
         "west": {
@@ -267,7 +269,7 @@
     {
       "roomName": "military-zone",
       "roomTheme": "MILITARY",
-      "roomDescription": "Upon entering the military zone, you see zombie-like soldiers moving around.\nThey have the same fungal growths as the corpses from before, except, they seem less dead.\nJust beyond the group of infected soldiers, you see what looks to be the log room.",
+      "roomDescription": "Upon entering the walled-off zone, you see zombie-like soldiers moving around.\nThey have the same fungal growths as the corpses from before, except, they seem less dead.\nJust north of the group of infected soldiers, you see what looks to be the log room, but your way is blocked.",
       "weaponChance": 100,
       "enemyChance": 100,
       "minEnemies": 3,
@@ -284,11 +286,37 @@
       "roomTheme": "MILITARY",
       "viewedCutScene": false,
       "roomCutScene": [
-        "blah blah",
-        "yo"
+        " ",
+        "You enter the log room.",
+        "As expected, the screens are off, but you were given a tool to temporarily provide power to the system to be able to extract the data.",
+        "The screens power on. You insert a device to retrieve the logs, but you are tempted.\nYou were instructed to not read the logs, but after all that you went through to get here, you decide that you deserved to skim at least some of it.",
+        "Besides, maybe the logs could explain why the colony had so many military weapons, or explain all the freaky creatures and weird exploding hot dogs."
       ],
-      "roomDescription": "",
-      "roomItems": [],
+      "roomDescription": "Move south to return to the portal.",
+      "roomItems": [
+        {
+          "type": "misc",
+          "name": "Log 1",
+          "weight": 0.0,
+          "description": "Read Log 1",
+          "heldDescription": "You skimmed over the first log, which outlined the purpose for the colony.\nTo your slight surprise, you learn that a fluid material was found that could be used to develop large-scale, high-energy destructive weapons.\nThe plan was to develop a drill to gather this fluid at high quantities.\nThe rest of the log detailed the reactions involved in harnessing the material, but it's too sciency for you."
+        },
+        {
+          "type": "misc",
+          "name": "Log 13",
+          "weight": 0.0,
+          "description": "Read Log 13",
+          "heldDescription": "You randomly open another log. Some observations about the moon were recorded.\nApparently, there are long, regularly spaced crevices wrapping around the surface.\nAdditionally, colony members noted a constant rhythmic shifting, perhaps caused by something similar to Earth's tectonic plates.\nThey also experienced the same strange elemental occurences that you saw, with chemical reactions seeming to happen out of nowhere."
+
+        },
+        {
+          "type": "misc",
+          "name": "Log 45",
+          "weight": 0.0,
+          "description": "Read Log 45",
+          "heldDescription": "This log recorded the results of some test runs of the drill.\nAfter a certain depth, spurts of a yellow cloud start to be released from below the surface.\nA sample was taken, and this cloud was found to be spores.\nPersonnel working on the drill were required to wear protective masks to continue working.\nIt was reported that they began some research to try to figure out how the moon was supporting life.\nAs the drilling continued, the rhythmic shifting experienced earlier in the colony's lifetime started to become more violent, almost feeling like earthquakes."
+        }
+      ],
       "roomExits": {
         "south": {
           "target": "end"
@@ -300,10 +328,18 @@
       "roomTheme": "MILITARY",
       "viewedCutScene": false,
       "roomCutScene": [
-        "blah blah",
-        "yo"
-      ],
-      "roomDescription": "\nType \"exit\" to quit the game."
+        " ",
+        "When you made it back to the portal and handed the logs over, as promised, you were released from prison.",
+        "With the resources provided to you, you slowly reintegrated back into society.",
+        "Every now and then, you would think back to the things you saw, and wonder what was being done about the colony.\nHowever, you were mostly occupied with trying to adapt to life again.",
+        "Then, one day, you turn on the news and see the image of a familiar moon.",
+        "More prepared teams of military personnel and researchers were sent back to continue investigations.\nThey found that the moon was actually a living creature, and that the drilling project triggered its defense mechanisms.\nThe colony members who were not killed by the spores were killed by the other lifeforms that were attracted by the spores.",
+        "As a result of this discovery, the drilling project was suspended until further notice.",
+        "You notice that no mention of the military weapons development was mentioned. You turn your attention back to the TV as the reporter continues.",
+        "“However, this will open up a new branch of research, as there seems to be an entire ecosystem that exists in the vastness of space,\none much much larger than the ecosystems on a single planet.“",
+        "“Perhaps this ecosystem may even point to a plane of existence above our own that we can barely grasp.“",
+        " "
+      ]
     }
   ]
 }
