@@ -556,7 +556,7 @@ public class Player extends GameModel implements Serializable {
     }
 
     public int applyArmor(int damage, int armor) {
-        float damageReductionMultiplier = (float) (armor * 0.0666); //the % of damage reduction
+        float damageReductionMultiplier = (float) (armor * 0.0333); //the % of damage reduction
         if (damageReductionMultiplier > 0.70) damageReductionMultiplier = 0.70f; // max 70% dmg reduction
         return (int) (damage - (damage * damageReductionMultiplier));
     }
