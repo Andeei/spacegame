@@ -42,6 +42,8 @@ public class Room implements Serializable {
     private List<Enemy> roomEnemies = new ArrayList<>();
     @JsonProperty("terminalRecipes")
     private List<TerminalRecipe> terminalRecipes = new ArrayList<>();
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    private boolean hasBoss;
 
     /**************************************************
      *  [Room]
@@ -135,12 +137,30 @@ public class Room implements Serializable {
         assignRoomIdToEnemies();
     }
 
+    public boolean hasBoss() {
+        return hasBoss;
+    }
+
+    public void setHasBoss(boolean hasBoss) {
+        this.hasBoss = hasBoss;
+    }
+
     public void initializeRandEnemies() {
         // only load in random enemies if they haven't been yet
         if (roomEnemies == null || roomEnemies.isEmpty()) {
+            EntityFactory factory = EntityUtility.createFactory(this.roomTheme);
+
+            if (hasBoss) {
+                Enemy boss = factory.createBoss();
+                if (boss != null) {
+                    roomEnemies.add(boss);
+                    assignRoomIdToEnemies();
+                    return;
+                }
+            }
+
             int roll = (int) ((Math.random() * 100) + 1);
             if (enemyChance >= roll) {
-                EntityFactory factory = EntityUtility.createFactory(this.roomTheme);
                 // Currently, the scaling is a bit off, but we can get random Enemies numbers.
                 // Scaling is done withing the JSON. - Andrew
                 int min = this.getMinEnemies();
@@ -211,6 +231,8 @@ public class Room implements Serializable {
         }
         return null;
     }
+
+
 
     public Item getItem(String itemName) {
         for (Item item : roomItems) {

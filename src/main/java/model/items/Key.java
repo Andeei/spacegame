@@ -11,6 +11,14 @@ public class Key extends Item {
     private String keyId;
 
     public Key() {
+
+    }
+
+    public String getKeyId() {
+        return keyId;
+    }
+
+    public void setKeyId(String keyId) {
         this.keyId = keyId;
     }
 

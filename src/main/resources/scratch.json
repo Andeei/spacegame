@@ -109,7 +109,7 @@
           "type": "key",
           "name": "ID card",
           "weight": 0.2,
-          "description": "You bend down and see an identification card. General Wallace Cooper. It's strange that they sent a general on one of these missions.",
+          "description": "You bend down and see an ID card. General Wallace Cooper. It's strange that they sent a general on one of these missions.",
           "heldDescription": "A keycard for authorized personnel.",
           "keyId": "checkpoint_keycard"
         }
@@ -275,9 +275,14 @@
       "minEnemies": 3,
       "maxEnemies": 4,
       "roomItems": [],
+      "hasBoss": true,
+
+
       "roomExits": {
         "north": {
-          "target": "log-room"
+          "target": "log-room",
+          "locked": true,
+          "exitKeyId": "red-key-card"
         }
       }
     },

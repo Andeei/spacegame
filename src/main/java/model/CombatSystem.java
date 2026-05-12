@@ -1,6 +1,9 @@
 package model;
 
 import model.entities.enemy.Enemy;
+import model.items.Item;
+import model.items.MiscItem;
+import model.playerstate.ExploringState;
 import model.items.MiscItem;
 import view.SoundEffect;
 
@@ -94,6 +97,14 @@ public class CombatSystem {
                 // add XP
                 player.addXP(enemy.getXPVALUE());
                 int levelsGained = (player.getLevel() - tempLevel);
+
+                // Key and item drops.
+                if (enemy.getIDrops() != null) {
+                    for (Item iDrops : enemy.getIDrops()) {
+                        player.getCurrentRoom().getRoomItems().add(iDrops);
+                        System.out.println(("\n") + (iDrops.getName()) + (" dropped!"));
+                    }
+                }
 
                 // Add Plastasteel drops
                 int drops = enemy.getDropCount();

@@ -1,5 +1,7 @@
 package model.entities;
 
+import model.entities.enemy.Enemy;
+import model.entities.enemy.MilitaryBossEnemy;
 import model.entities.enemy.MilitaryEnemy;
 import model.entities.enemy.RandEnemy;
 import model.entities.weapon.MilitaryWeapon;
@@ -14,5 +16,10 @@ public class MilitaryEntityFactory implements EntityFactory {
     @Override
     public RandWeapon createWeapon() {
         return new MilitaryWeapon();
+    }
+
+    @Override
+    public Enemy createBoss() {
+        return new MilitaryBossEnemy();
     }
 }
